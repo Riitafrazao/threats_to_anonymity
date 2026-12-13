@@ -1,0 +1,8 @@
+Pearson Correlation Experiment
+Packets per flow: 1000
+Latency: 40000 us
+Maximum jitter: 2000 us
+Related flows: 0.999503
+Independent flows: -0.017074
+
+Experiment completed successfully.
