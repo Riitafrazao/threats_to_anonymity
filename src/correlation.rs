@@ -79,10 +79,44 @@ pub fn cross_correlation(
         .ok_or("No valid correlation found")
 }
 
-// ============================================================
-// Unit Tests
-// ============================================================
+// Computes the relative difference between two IPATs.
+fn relative_distance(x: u64, y: u64) -> f64 {
+    x.abs_diff(y) as f64 / x.max(y).max(1) as f64
+}
 
+// Measures similarity using flexible temporal alignment.
+pub fn dtw_similarity(x: &[u64], y: &[u64]) -> Result<f64, &'static str> {
+    if x.is_empty() || y.is_empty() {
+        return Err("Sequences must not be empty");
+    }
+
+    let initial: Vec<f64> = std::iter::once(0.0)
+        .chain(std::iter::repeat_n(f64::INFINITY, y.len()))
+        .collect();
+
+    let last_row = x.iter().fold(initial, |previous, &xi| {
+        std::iter::once(f64::INFINITY)
+            .chain(y.iter().enumerate().scan(f64::INFINITY, |left, (j, &yj)| {
+                let cost = relative_distance(xi, yj);
+
+                let best = previous[j].min(previous[j + 1]).min(*left);
+
+                let current = cost + best;
+
+                *left = current;
+
+                Some(current)
+            }))
+            .collect::<Vec<f64>>()
+    });
+
+    let distance = last_row[y.len()];
+    let normalized = distance / x.len().max(y.len()) as f64;
+
+    Ok(1.0 / (1.0 + normalized))
+}
+
+//testes
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -182,4 +216,63 @@ mod tests {
     fn test_cross_correlation_invalid_lag() {
         assert!(cross_correlation(&[1, 2], &[1, 2], -1, 2).is_err());
     }
+
+    // Dynamic Time Warping tests
+
+    #[test]
+    fn test_dtw_identical_sequences() {
+        let x = [20, 50, 30, 80, 40];
+
+        let score = dtw_similarity(&x, &x).unwrap();
+
+        assert!((score - 1.0).abs() < EPSILON);
+    }
+
+    #[test]
+    fn test_dtw_different_lengths() {
+        let x = [20, 50, 30, 80, 40];
+        let y = [20, 50, 50, 30, 80, 40];
+
+        let score = dtw_similarity(&x, &y).unwrap();
+
+        assert!((score - 1.0).abs() < EPSILON);
+    }
+
+    #[test]
+    fn test_dtw_different_sequences() {
+        let x = [10, 20, 30];
+        let y = [80, 90, 100];
+
+        let score = dtw_similarity(&x, &y).unwrap();
+
+        assert!((0.0..1.0).contains(&score));
+    }
+
+    #[test]
+    fn test_dtw_empty_sequence() {
+        assert!(dtw_similarity(&[], &[1, 2]).is_err());
+        assert!(dtw_similarity(&[], &[]).is_err());
+    }
+
+    #[test]
+    fn test_dtw_symmetry() {
+        let x = [20, 50, 30];
+        let y = [20, 50, 50, 30];
+
+        let xy = dtw_similarity(&x, &y).unwrap();
+        let yx = dtw_similarity(&y, &x).unwrap();
+
+        assert!((xy - yx).abs() < EPSILON);
+    }
+
+    #[test]
+    fn test_dtw_zero_values() {
+        let score = dtw_similarity(&[0, 0], &[0, 0]).unwrap();
+
+        assert!((score - 1.0).abs() < EPSILON);
+    }
 }
+
+//guardar este link para report:
+// Herrmann, M., Tan, C. W., & Webb, G. I. (2023). Parameterizing the cost function of dynamic time warping with application to time series classification. Data Mining and Knowledge Discovery, 37, 2024–2045.
+//Scientific paper — DOI: 10.1007/s10618-023-00926-8
