@@ -1,3 +1,4 @@
+mod correlation;
 mod traffic;
 
 use traffic::calculate_ipats;
