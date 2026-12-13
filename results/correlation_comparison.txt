@@ -1,0 +1,27 @@
+=== Pearson Correlation Experiment ===
+Packets per flow: 1000
+Latency: 40000 us
+Maximum jitter: 2000 us
+Related flows: 0.999503
+Independent flows: -0.017074
+
+ Cross-Correlation Experiment
+Maximum lag: 10
+Minimum overlap: 900
+
+Scenario: Related
+Pearson:           0.999503
+Cross-Correlation: 0.999503
+Best lag:          0
+
+Scenario: Shifted
+Pearson:           0.007925
+Cross-Correlation: 0.999503
+Best lag:          1
+
+Scenario: Independent
+Pearson:           -0.017074
+Cross-Correlation: 0.052374
+Best lag:          2
+
+Experiments completed successfully.
