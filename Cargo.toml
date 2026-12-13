@@ -2,11 +2,14 @@
 name = "threats_to_anonymity"
 version = "0.1.0"
 edition = "2024"
+default-run = "threats_to_anonymity"
 
 [dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
 csv = "1.4.0"
 pcap-file = "2.0.0"
 plotters = "0.3.7"
 rand = "0.9"
 rand_distr = "0.6.0"
 serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
