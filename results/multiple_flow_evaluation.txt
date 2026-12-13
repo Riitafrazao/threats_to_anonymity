@@ -1,0 +1,107 @@
+Pearson Correlation Experiment
+Packets per flow: 1000
+Latency: 40000 us
+Maximum jitter: 2000 us
+Related flows: 0.999503
+Independent flows: -0.017074
+
+ Cross-Correlation Experiment
+Maximum lag: 10
+Minimum overlap: 900
+
+Scenario: Related
+Pearson:           0.999503
+Cross-Correlation: 0.999503
+Best lag:          0
+
+Scenario: Shifted
+Pearson:           0.007925
+Cross-Correlation: 0.999503
+Best lag:          1
+
+Scenario: Independent
+Pearson:           -0.017074
+Cross-Correlation: 0.052374
+Best lag:          2
+
+=== Correlation Methods Comparison ===
+
+Scenario: Related
+Pearson:           0.999503
+Cross-Correlation: 0.999503
+DTW Similarity:    0.983865
+Best lag:          0
+
+Scenario: Global shift
+Pearson:           0.007925
+Cross-Correlation: 0.999503
+DTW Similarity:    0.983451
+Best lag:          1
+
+Scenario: Local misalignment
+Pearson:           0.500487
+Cross-Correlation: 0.506826
+DTW Similarity:    0.983653
+Best lag:          1
+
+Scenario: Independent
+Pearson:           -0.017074
+Cross-Correlation: 0.052374
+DTW Similarity:    0.802966
+Best lag:          2
+
+=== Aligned Flows ===
+Total pairs: 400
+
+Method: Pearson
+Top-1 Accuracy: 100.00%
+Threshold: 0.10 | TPR: 100.00% | FPR: 0.53%
+Threshold: 0.30 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.50 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.70 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 100.00% | FPR: 0.00%
+
+Method: Cross-Correlation
+Top-1 Accuracy: 100.00%
+Threshold: 0.10 | TPR: 100.00% | FPR: 1.58%
+Threshold: 0.30 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.50 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.70 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 100.00% | FPR: 0.00%
+
+Method: DTW
+Top-1 Accuracy: 100.00%
+Threshold: 0.80 | TPR: 100.00% | FPR: 71.05%
+Threshold: 0.85 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.95 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.98 | TPR: 100.00% | FPR: 0.00%
+
+=== Locally Misaligned Flows ===
+Total pairs: 400
+
+Method: Pearson
+Top-1 Accuracy: 100.00%
+Threshold: 0.10 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.30 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.50 | TPR: 50.00% | FPR: 0.00%
+Threshold: 0.70 | TPR: 0.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 0.00% | FPR: 0.00%
+
+Method: Cross-Correlation
+Top-1 Accuracy: 100.00%
+Threshold: 0.10 | TPR: 100.00% | FPR: 1.84%
+Threshold: 0.30 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.50 | TPR: 75.00% | FPR: 0.00%
+Threshold: 0.70 | TPR: 0.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 0.00% | FPR: 0.00%
+
+Method: DTW
+Top-1 Accuracy: 100.00%
+Threshold: 0.80 | TPR: 100.00% | FPR: 70.26%
+Threshold: 0.85 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.95 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.98 | TPR: 100.00% | FPR: 0.00%
+
+Experiments completed successfully.

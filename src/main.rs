@@ -3,9 +3,13 @@ mod evaluation;
 mod pcap;
 mod traffic;
 
-fn main() {
-    match evaluation::evaluate_pearson().and_then(|_| evaluation::evaluate_cross_correlation()) {
-        Ok(()) => println!("\nExperiments completed successfully."),
-        Err(error) => eprintln!("Experiment failed: {}", error),
-    }
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    evaluation::evaluate_pearson()?;
+    evaluation::evaluate_cross_correlation()?;
+    evaluation::evaluate_correlation_methods()?;
+    evaluation::evaluate_multiple_flows()?;
+
+    println!("\nExperiments completed successfully.");
+
+    Ok(())
 }
