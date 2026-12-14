@@ -1,0 +1,19 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/bin/client.rs (target/debug/deps/client-303e4fda0c72f256)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/threats_to_anonymity-c0f7b25bc784f091)
+
+running 6 tests
+test mix::tests::test_batch_size_overflow ... ok
+test mix::tests::test_baseline_batch ... ok
+test mix::tests::test_dummy_generation ... ok
+test mix::tests::test_invalid_threshold ... ok
+test mix::tests::test_threshold_not_reached ... ok
+test mix::tests::test_multiple_batches ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 68 filtered out; finished in 0.00s
+

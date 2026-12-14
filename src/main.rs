@@ -1,6 +1,14 @@
 mod correlation;
 mod dataset;
+#[cfg(test)]
+mod defense;
+#[cfg(test)]
+mod defense_evaluation;
 mod evaluation;
+#[cfg(test)]
+mod heartbeat;
+#[cfg(test)]
+mod mix;
 mod padding;
 mod padding_evaluation;
 mod pcap;
