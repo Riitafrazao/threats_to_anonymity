@@ -1,0 +1,39 @@
+=== Docker Tor Network Captures (data/pcaps/docker) ===
+session-01: 127 client IPATs, 174 exit IPATs
+session-02: 119 client IPATs, 174 exit IPATs
+session-03: 122 client IPATs, 174 exit IPATs
+session-04: 129 client IPATs, 174 exit IPATs
+session-05: 128 client IPATs, 174 exit IPATs
+session-06: 124 client IPATs, 174 exit IPATs
+session-07: 126 client IPATs, 174 exit IPATs
+session-08: 135 client IPATs, 174 exit IPATs
+session-09: 128 client IPATs, 174 exit IPATs
+session-10: 128 client IPATs, 174 exit IPATs
+
+=== Docker Tor Network Sessions ===
+Total pairs: 100
+
+Method: Pearson
+Top-1 Accuracy: 10.00%
+Threshold: -0.1196 | TPR: 90.00% | FPR: 90.00%
+Threshold: -0.0344 | TPR: 70.00% | FPR: 70.00%
+Threshold: -0.0022 | TPR: 40.00% | FPR: 51.11%
+Threshold: 0.0254 | TPR: 10.00% | FPR: 33.33%
+Threshold: 0.0620 | TPR: 0.00% | FPR: 12.22%
+
+Method: Cross-Correlation
+Top-1 Accuracy: 0.00%
+Threshold: 0.0861 | TPR: 60.00% | FPR: 93.33%
+Threshold: 0.1068 | TPR: 40.00% | FPR: 73.33%
+Threshold: 0.1225 | TPR: 30.00% | FPR: 52.22%
+Threshold: 0.1435 | TPR: 10.00% | FPR: 33.33%
+Threshold: 0.1787 | TPR: 10.00% | FPR: 11.11%
+
+Method: DTW
+Top-1 Accuracy: 100.00%
+Threshold: 0.5837 | TPR: 100.00% | FPR: 88.89%
+Threshold: 0.5874 | TPR: 100.00% | FPR: 66.67%
+Threshold: 0.5894 | TPR: 100.00% | FPR: 44.44%
+Threshold: 0.5912 | TPR: 90.00% | FPR: 24.44%
+Threshold: 0.5943 | TPR: 80.00% | FPR: 3.33%
+

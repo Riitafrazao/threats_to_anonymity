@@ -1,6 +1,15 @@
 use pcap_file::pcap::PcapReader;
 use std::error::Error;
-use std::io::Read;
+use std::fs::File;
+use std::io::{BufReader, Read};
+use std::path::Path;
+
+// Extracts packet arrival timestamps in microseconds from a PCAP file.
+pub fn read_timestamps_from_file(path: &Path) -> Result<Vec<u64>, Box<dyn Error>> {
+    let file = File::open(path).map_err(|e| format!("{}: {}", path.display(), e))?;
+
+    read_timestamps(BufReader::new(file))
+}
 
 // Extracts packet arrival timestamps in microseconds from a PCAP.
 pub fn read_timestamps(source: impl Read) -> Result<Vec<u64>, Box<dyn Error>> {

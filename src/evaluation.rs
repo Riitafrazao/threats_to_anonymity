@@ -1,5 +1,7 @@
 use crate::correlation::{cross_correlation, dtw_similarity, pearson_correlation};
+use crate::dataset::load_captured_flows;
 use crate::traffic::{calculate_ipats, generate_flow, simulate_network};
+use std::path::Path;
 
 const PACKET_COUNT: usize = 1_000;
 const LATENCY: u64 = 40_000;
@@ -145,6 +147,12 @@ impl PairScore {
     }
 }
 
+// Cross-correlation requires 90% of the shorter flow to overlap: 900 IPATs
+// for the 999-IPAT synthetic flows, as MIN_OVERLAP.
+fn min_overlap(x: &[u64], y: &[u64]) -> usize {
+    (x.len().min(y.len()) * 9).div_ceil(10)
+}
+
 // Compares every client against every exit.
 fn evaluate_pairs(
     clients: &[Vec<u64>],
@@ -153,9 +161,17 @@ fn evaluate_pairs(
     (0..clients.len())
         .flat_map(|i| (0..exits.len()).map(move |j| (i, j)))
         .map(|(i, j)| {
-            let pearson = pearson_correlation(&clients[i], &exits[j])?;
+            // Real flows differ in length: Pearson compares the common prefix.
+            let shorter = clients[i].len().min(exits[j].len());
 
-            let (_, cross) = cross_correlation(&clients[i], &exits[j], MAX_LAG, MIN_OVERLAP)?;
+            let pearson = pearson_correlation(&clients[i][..shorter], &exits[j][..shorter])?;
+
+            let (_, cross) = cross_correlation(
+                &clients[i],
+                &exits[j],
+                MAX_LAG,
+                min_overlap(&clients[i], &exits[j]),
+            )?;
 
             let dtw = dtw_similarity(&clients[i], &exits[j])?;
 
@@ -207,12 +223,42 @@ fn top1_accuracy(pairs: &[PairScore], method: usize) -> f64 {
     correct as f64 / total as f64
 }
 
+// How the decision thresholds of a dataset are chosen.
+#[derive(Clone, Copy)]
+enum Thresholds {
+    // Fixed values suited to the score ranges of the synthetic flows.
+    Fixed,
+    // The 10th to 90th percentiles of the observed scores, for real traces
+    // whose score range is not known in advance.
+    Percentiles,
+}
+
+fn fixed_thresholds(method: usize) -> Vec<f64> {
+    match method {
+        2 => vec![0.80, 0.85, 0.90, 0.95, 0.98],
+        _ => vec![0.10, 0.30, 0.50, 0.70, 0.90],
+    }
+}
+
+// Returns the 10th, 30th, 50th, 70th and 90th percentiles of a method's scores.
+fn score_percentiles(pairs: &[PairScore], method: usize) -> Vec<f64> {
+    let mut scores: Vec<f64> = pairs.iter().map(|pair| pair.scores[method]).collect();
+
+    scores.sort_by(f64::total_cmp);
+
+    [0.1, 0.3, 0.5, 0.7, 0.9]
+        .iter()
+        .map(|q| scores[((scores.len() - 1) as f64 * q).round() as usize])
+        .collect()
+}
+
 // Evaluates a dataset and exports individual correlation scores.
 fn report_dataset(
     name: &str,
     path: &str,
     clients: &[Vec<u64>],
     exits: &[Vec<u64>],
+    thresholds: Thresholds,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let pairs = evaluate_pairs(clients, exits)?;
 
@@ -249,16 +295,17 @@ fn report_dataset(
         println!("\nMethod: {}", method);
         println!("Top-1 Accuracy: {:.2}%", accuracy * 100.0);
 
-        let thresholds = match index {
-            2 => [0.80, 0.85, 0.90, 0.95, 0.98],
-            _ => [0.10, 0.30, 0.50, 0.70, 0.90],
+        let (values, precision) = match thresholds {
+            Thresholds::Fixed => (fixed_thresholds(index), 2),
+            Thresholds::Percentiles => (score_percentiles(&pairs, index), 4),
         };
 
-        thresholds.iter().for_each(|&threshold| {
+        values.iter().for_each(|&threshold| {
             let (tpr, fpr) = classification_rates(&pairs, index, threshold);
 
             println!(
-                "Threshold: {:.2} | TPR: {:.2}% | FPR: {:.2}%",
+                "Threshold: {:.*} | TPR: {:.2}% | FPR: {:.2}%",
+                precision,
                 threshold,
                 tpr * 100.0,
                 fpr * 100.0
@@ -310,6 +357,7 @@ pub fn evaluate_multiple_flows() -> Result<(), Box<dyn std::error::Error>> {
         "results/aligned_scores.csv",
         &clients,
         &exits,
+        Thresholds::Fixed,
     )?;
 
     report_dataset(
@@ -317,7 +365,137 @@ pub fn evaluate_multiple_flows() -> Result<(), Box<dyn std::error::Error>> {
         "results/misaligned_scores.csv",
         &clients,
         &misaligned_exits,
+        Thresholds::Fixed,
     )?;
+
+    Ok(())
+}
+
+const DOCKER_CAPTURES: &str = "data/pcaps/docker";
+
+// Evaluates the flows captured from the Docker Tor network: each session's
+// client trace against every session's exit trace.
+pub fn evaluate_docker_flows() -> Result<(), Box<dyn std::error::Error>> {
+    let flows = load_captured_flows(Path::new(DOCKER_CAPTURES))?;
+
+    println!(
+        "\n=== Docker Tor Network Captures ({}) ===",
+        DOCKER_CAPTURES
+    );
+
+    flows.iter().for_each(|flow| {
+        println!(
+            "{}: {} client IPATs, {} exit IPATs",
+            flow.session,
+            flow.client.len(),
+            flow.exit.len()
+        );
+    });
+
+    let clients: Vec<Vec<u64>> = flows.iter().map(|flow| flow.client.clone()).collect();
+    let exits: Vec<Vec<u64>> = flows.iter().map(|flow| flow.exit.clone()).collect();
+
+    report_dataset(
+        "Docker Tor Network Sessions",
+        "results/docker_scores.csv",
+        &clients,
+        &exits,
+        Thresholds::Percentiles,
+    )
+}
+
+// Compares the three methods session by session on the Docker captures:
+// each client against its own exit and against every other session's exit.
+// This is the real-traffic counterpart of the synthetic related/independent
+// experiments.
+pub fn evaluate_docker_sessions() -> Result<(), Box<dyn std::error::Error>> {
+    let flows = load_captured_flows(Path::new(DOCKER_CAPTURES))?;
+
+    let clients: Vec<Vec<u64>> = flows.iter().map(|flow| flow.client.clone()).collect();
+    let exits: Vec<Vec<u64>> = flows.iter().map(|flow| flow.exit.clone()).collect();
+
+    let pairs = evaluate_pairs(&clients, &exits)?;
+
+    println!("\n=== Docker Sessions: True Exit vs Other Exits ===");
+    println!("Score of the client's own exit / mean score of the other exits,");
+    println!(
+        "and the rank of the own exit among all {} exits.",
+        exits.len()
+    );
+    println!(
+        "\n{:<12} {:>24} {:>32} {:>24}",
+        "Session", "Pearson", "Cross-Correlation (lag)", "DTW"
+    );
+
+    let mut ranks = [0usize; 3];
+
+    flows.iter().enumerate().try_for_each(|(i, flow)| {
+        let own: Vec<&PairScore> = pairs.iter().filter(|p| p.client == i).collect();
+
+        let columns: Vec<(f64, f64, usize)> = (0..METHODS.len())
+            .map(|method| {
+                let matching = own
+                    .iter()
+                    .find(|p| p.is_matching())
+                    .map(|p| p.scores[method])
+                    .unwrap_or(f64::NAN);
+
+                let others: Vec<f64> = own
+                    .iter()
+                    .filter(|p| !p.is_matching())
+                    .map(|p| p.scores[method])
+                    .collect();
+
+                let rank = 1 + others.iter().filter(|&&score| score > matching).count();
+
+                (matching, others.iter().sum::<f64>() / others.len() as f64, rank)
+            })
+            .collect();
+
+        let (lag, _) = cross_correlation(
+            &clients[i],
+            &exits[i],
+            MAX_LAG,
+            min_overlap(&clients[i], &exits[i]),
+        )?;
+
+        columns
+            .iter()
+            .enumerate()
+            .for_each(|(method, &(_, _, rank))| ranks[method] += (rank == 1) as usize);
+
+        let [p, c, d] = [columns[0], columns[1], columns[2]];
+
+        println!(
+            "{:<12} {:>7.4} / {:>7.4}  #{:<2} {:>7.4} ({:>3}) / {:>7.4}  #{:<2} {:>7.4} / {:>7.4}  #{:<2}",
+            flow.session, p.0, p.1, p.2, c.0, lag, c.1, c.2, d.0, d.1, d.2
+        );
+
+        Ok::<(), &'static str>(())
+    })?;
+
+    println!();
+
+    METHODS.iter().enumerate().for_each(|(method, name)| {
+        let mean = |matching: bool| {
+            let scores: Vec<f64> = pairs
+                .iter()
+                .filter(|p| p.is_matching() == matching)
+                .map(|p| p.scores[method])
+                .collect();
+
+            scores.iter().sum::<f64>() / scores.len() as f64
+        };
+
+        println!(
+            "{:<18} mean own exit {:>7.4} | mean other exits {:>7.4} | own exit ranked first in {}/{} sessions",
+            name,
+            mean(true),
+            mean(false),
+            ranks[method],
+            flows.len()
+        );
+    });
 
     Ok(())
 }
