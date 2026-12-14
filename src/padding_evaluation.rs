@@ -1,6 +1,8 @@
 use crate::correlation::{correlation_at_lag, cross_correlation, dtw_similarity};
 
-use crate::padding::{adaptive_padding, constant_rate_padding, random_padding};
+use crate::padding::{
+    adaptive_padding, constant_rate_delays, constant_rate_padding, random_padding,
+};
 
 use crate::traffic::{calculate_ipats, generate_flow, simulate_network};
 
@@ -21,7 +23,10 @@ const METHODS: [(&str, f64); 3] = [
     ("DTW", 0.90),
 ];
 
-// Represents the available padding strategies.
+// ============================================================
+// Padding Strategies
+// ============================================================
+
 #[derive(Clone, Copy)]
 enum Padding {
     None,
@@ -31,6 +36,7 @@ enum Padding {
 }
 
 impl Padding {
+    // Applies the selected padding strategy.
     fn apply(self, timestamps: &[u64], seed: u64) -> Result<Vec<u64>, &'static str> {
         match self {
             Self::None => Ok(timestamps.to_vec()),
@@ -44,9 +50,21 @@ impl Padding {
             Self::Adaptive(min, max) => adaptive_padding(timestamps, min, max, seed),
         }
     }
+
+    // Returns the additional delay of each original packet.
+    fn delays(self, timestamps: &[u64]) -> Result<Vec<u64>, &'static str> {
+        match self {
+            Self::ConstantRate(interval) => constant_rate_delays(timestamps, interval),
+
+            _ => Ok(vec![0; timestamps.len()]),
+        }
+    }
 }
 
-// Stores the correlation scores of a client-exit pair.
+// ============================================================
+// Evaluation Structures
+// ============================================================
+
 struct PairScore {
     client: usize,
     exit: usize,
@@ -59,7 +77,6 @@ impl PairScore {
     }
 }
 
-// Stores classification and identification metrics.
 struct Metrics {
     tpr: f64,
     fpr: f64,
@@ -67,7 +84,11 @@ struct Metrics {
     coverage: f64,
 }
 
-// Evaluates all three methods for every client-exit pair.
+// ============================================================
+// Synthetic Flow Evaluation
+// ============================================================
+
+// Evaluates existing correlation methods on synthetic flow pairs.
 fn evaluate_pairs(
     clients: &[Vec<u64>],
     exits: &[Vec<u64>],
@@ -98,6 +119,10 @@ fn evaluate_pairs(
         })
         .collect()
 }
+
+// ============================================================
+// Classification Metrics
+// ============================================================
 
 // Computes classification metrics, including undefined scores.
 fn calculate_metrics(pairs: &[PairScore], method: usize, threshold: f64) -> Metrics {
@@ -144,15 +169,39 @@ fn calculate_metrics(pairs: &[PairScore], method: usize, threshold: f64) -> Metr
     }
 }
 
-// Evaluates padding effectiveness and exports the results.
+// ============================================================
+// Latency Metrics
+// ============================================================
+
+// Calculates mean and maximum added latency in milliseconds.
+fn latency_metrics(delays: &[u64]) -> (f64, f64) {
+    if delays.is_empty() {
+        return (0.0, 0.0);
+    }
+
+    let total: u128 = delays.iter().map(|&delay| u128::from(delay)).sum();
+
+    let mean = total as f64 / delays.len() as f64;
+
+    let maximum = delays.iter().copied().max().unwrap_or(0);
+
+    (mean / 1000.0, maximum as f64 / 1000.0)
+}
+
+// ============================================================
+// Traffic Padding Evaluation
+// ============================================================
+
+// Evaluates padding on synthetic traffic and exports the results.
 pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
     std::fs::create_dir_all("results")?;
 
+    // Generates reproducible synthetic traffic flows.
     let original: Vec<Vec<u64>> = (0..FLOW_COUNT)
         .map(|id| generate_flow(PACKET_COUNT, 1_000 + id as u64))
         .collect();
 
-    // Exit traffic remains unchanged by client-side padding.
+    // Exit traffic remains unchanged in this synthetic model.
     let exits = original
         .iter()
         .enumerate()
@@ -175,6 +224,7 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
         ("Adaptive", "15-30ms", Padding::Adaptive(15_000, 30_000)),
     ];
 
+    // Creates the CSV containing the aggregated metrics.
     let mut writer = csv::Writer::from_path("results/padding_evaluation.csv")?;
 
     writer.write_record([
@@ -182,6 +232,8 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
         "configuration",
         "method",
         "overhead_percent",
+        "mean_added_latency_ms",
+        "max_added_latency_ms",
         "threshold",
         "tpr",
         "fpr",
@@ -189,6 +241,7 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
         "coverage",
     ])?;
 
+    // Creates the CSV containing individual synthetic scores.
     let mut raw_writer = csv::Writer::from_path("results/padding_scores.csv")?;
 
     raw_writer.write_record([
@@ -208,18 +261,32 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
 
     settings.iter().try_for_each(
         |&(strategy, configuration, padding)| -> Result<(), Box<dyn Error>> {
+            // Applies padding to synthetic client flows.
             let padded = original
                 .iter()
                 .enumerate()
                 .map(|(id, flow)| padding.apply(flow, 3_000 + id as u64))
                 .collect::<Result<Vec<_>, _>>()?;
 
+            // Calculates packet overhead.
             let padded_count: usize = padded.iter().map(Vec::len).sum();
 
             let dummy_count = padded_count - original_count;
 
             let overhead = 100.0 * dummy_count as f64 / original_count as f64;
 
+            // Calculates the additional delay of original packets.
+            let delays = original
+                .iter()
+                .map(|flow| padding.delays(flow))
+                .collect::<Result<Vec<_>, _>>()?
+                .into_iter()
+                .flatten()
+                .collect::<Vec<_>>();
+
+            let (mean_latency, max_latency) = latency_metrics(&delays);
+
+            // Extracts inter-packet arrival times.
             let clients = padded
                 .iter()
                 .map(|flow| calculate_ipats(flow))
@@ -235,6 +302,11 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
             println!("Dummy packets: {}", dummy_count);
             println!("Overhead: {:.2}%", overhead);
 
+            println!("Mean added latency: {:.2} ms", mean_latency);
+
+            println!("Max added latency: {:.2} ms", max_latency);
+
+            // Exports individual synthetic scores.
             pairs.iter().try_for_each(|pair| {
                 raw_writer.serialize((
                     strategy,
@@ -248,6 +320,7 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
                 ))
             })?;
 
+            // Calculates and exports aggregated metrics.
             METHODS
                 .iter()
                 .enumerate()
@@ -256,7 +329,7 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
 
                     println!(
                         "{} | TPR: {:.2}% | FPR: {:.2}% \
-                         | Top-1: {:.2}% | Coverage: {:.2}%",
+                             | Top-1: {:.2}% | Coverage: {:.2}%",
                         method,
                         metrics.tpr * 100.0,
                         metrics.fpr * 100.0,
@@ -269,6 +342,8 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
                         configuration,
                         method,
                         overhead,
+                        mean_latency,
+                        max_latency,
                         threshold,
                         metrics.tpr,
                         metrics.fpr,
@@ -287,6 +362,10 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+// ============================================================
+// Unit Tests
+// ============================================================
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -298,6 +377,10 @@ mod tests {
             scores: [score; 3],
         }
     }
+
+    // --------------------------------------------------------
+    // Classification Metrics Tests
+    // --------------------------------------------------------
 
     #[test]
     fn test_perfect_classification() {
@@ -338,5 +421,82 @@ mod tests {
         assert_eq!(metrics.fpr, 1.0);
         assert_eq!(metrics.top1, 0.0);
         assert_eq!(metrics.coverage, 1.0);
+    }
+
+    // --------------------------------------------------------
+    // Latency Metrics Tests
+    // --------------------------------------------------------
+
+    #[test]
+    fn test_latency_metrics() {
+        let delays = [0, 10_000, 20_000, 20_000];
+
+        assert_eq!(latency_metrics(&delays), (12.5, 20.0));
+    }
+
+    #[test]
+    fn test_empty_latency_metrics() {
+        assert_eq!(latency_metrics(&[]), (0.0, 0.0));
+    }
+
+    #[test]
+    fn test_non_delaying_padding() {
+        let timestamps = [0, 20_000, 70_000, 100_000];
+
+        let strategies = [
+            Padding::None,
+            Padding::Random(50),
+            Padding::Adaptive(10_000, 20_000),
+        ];
+
+        strategies.iter().for_each(|&padding| {
+            assert_eq!(padding.delays(&timestamps), Ok(vec![0; 4]));
+        });
+    }
+    #[test]
+    #[ignore = "Generates synthetic PCAP files on demand"]
+    fn export_synthetic_padding_pcaps() {
+        use crate::pcap::{read_timestamps_from_file, write_synthetic_pcap_to_file};
+
+        use std::path::Path;
+
+        let output = Path::new("results/padding_pcaps/synthetic");
+
+        std::fs::create_dir_all(output).unwrap();
+
+        let original = generate_flow(PACKET_COUNT, 1_000);
+
+        let settings = [
+            ("baseline", Padding::None),
+            ("random_25", Padding::Random(25)),
+            ("random_50", Padding::Random(50)),
+            ("random_100", Padding::Random(100)),
+            ("constant_40ms", Padding::ConstantRate(40_000)),
+            ("constant_30ms", Padding::ConstantRate(30_000)),
+            ("constant_20ms", Padding::ConstantRate(20_000)),
+            ("adaptive_50_80ms", Padding::Adaptive(50_000, 80_000)),
+            ("adaptive_30_50ms", Padding::Adaptive(30_000, 50_000)),
+            ("adaptive_15_30ms", Padding::Adaptive(15_000, 30_000)),
+        ];
+
+        settings.iter().for_each(|&(name, padding)| {
+            let padded = padding.apply(&original, 3_000).unwrap();
+
+            let path = output.join(format!("{name}.pcap"));
+
+            write_synthetic_pcap_to_file(&path, &padded).unwrap();
+
+            // Verifies that all timestamps survive the PCAP round trip.
+            let restored = read_timestamps_from_file(&path).unwrap();
+
+            assert_eq!(restored, padded);
+
+            println!(
+                "{} | Original: {} | Exported: {} | Verified",
+                name,
+                original.len(),
+                restored.len()
+            );
+        });
     }
 }

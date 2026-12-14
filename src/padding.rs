@@ -38,8 +38,8 @@ pub fn random_padding(
 // Constant-Rate Padding
 // ============================================================
 
-/// Schedules real and dummy packets at fixed time intervals.
-pub fn constant_rate_padding(timestamps: &[u64], interval: u64) -> Result<Vec<u64>, &'static str> {
+/// Schedules the transmission of each original packet.
+fn constant_rate_schedule(timestamps: &[u64], interval: u64) -> Result<Vec<u64>, &'static str> {
     if interval == 0 {
         return Err("Interval must be positive");
     }
@@ -53,28 +53,54 @@ pub fn constant_rate_padding(timestamps: &[u64], interval: u64) -> Result<Vec<u6
         None => return Ok(vec![]),
     };
 
-    // Determines the slot occupied by the last real packet.
-    let last_slot = timestamps
+    timestamps
         .iter()
         .skip(1)
-        .try_fold(0u64, |previous, &timestamp| {
-            let earliest = (timestamp - start).div_ceil(interval);
+        .try_fold(vec![start], |mut scheduled, &timestamp| {
+            let earliest = (timestamp - start)
+                .div_ceil(interval)
+                .checked_mul(interval)
+                .and_then(|offset| start.checked_add(offset))
+                .ok_or("Timestamp overflow")?;
 
-            previous
-                .checked_add(1)
-                .map(|next| next.max(earliest))
-                .ok_or("Slot index overflow")
-        })?;
+            let next = scheduled
+                .last()
+                .unwrap()
+                .checked_add(interval)
+                .ok_or("Timestamp overflow")?
+                .max(earliest);
 
-    // Checks whether the final timestamp can be represented.
-    last_slot
-        .checked_mul(interval)
-        .and_then(|offset| start.checked_add(offset))
-        .ok_or("Timestamp overflow")?;
+            scheduled.push(next);
 
-    // Generates all transmission slots.
-    Ok((0..=last_slot)
-        .map(|slot| start + slot * interval)
+            Ok(scheduled)
+        })
+}
+
+/// Generates all real and dummy transmission slots.
+pub fn constant_rate_padding(timestamps: &[u64], interval: u64) -> Result<Vec<u64>, &'static str> {
+    let scheduled = constant_rate_schedule(timestamps, interval)?;
+
+    match (scheduled.first(), scheduled.last()) {
+        (Some(&start), Some(&end)) => {
+            let last_slot = (end - start) / interval;
+
+            Ok((0..=last_slot)
+                .map(|slot| start + slot * interval)
+                .collect())
+        }
+
+        _ => Ok(vec![]),
+    }
+}
+
+/// Calculates the additional delay of each original packet.
+pub fn constant_rate_delays(timestamps: &[u64], interval: u64) -> Result<Vec<u64>, &'static str> {
+    let scheduled = constant_rate_schedule(timestamps, interval)?;
+
+    Ok(scheduled
+        .iter()
+        .zip(timestamps)
+        .map(|(&scheduled, &original)| scheduled - original)
         .collect())
 }
 
@@ -239,7 +265,45 @@ mod tests {
 
     #[test]
     fn test_constant_rate_overflow() {
-        assert!(constant_rate_padding(&[u64::MAX - 5, u64::MAX], 10,).is_err());
+        assert!(constant_rate_padding(&[u64::MAX - 5, u64::MAX], 10).is_err());
+    }
+
+    // --------------------------------------------------------
+    // Constant-Rate Latency Tests
+    // --------------------------------------------------------
+
+    #[test]
+    fn test_constant_rate_delays() {
+        let timestamps = [0, 20_000, 70_000, 100_000];
+
+        assert_eq!(
+            constant_rate_delays(&timestamps, 30_000),
+            Ok(vec![0, 10_000, 20_000, 20_000])
+        );
+    }
+
+    #[test]
+    fn test_constant_rate_queue_delays() {
+        let timestamps = [0, 0, 5_000];
+
+        assert_eq!(
+            constant_rate_delays(&timestamps, 10_000),
+            Ok(vec![0, 10_000, 15_000])
+        );
+    }
+
+    #[test]
+    fn test_constant_rate_empty_delays() {
+        assert_eq!(constant_rate_delays(&[], 10_000), Ok(vec![]));
+    }
+
+    #[test]
+    fn test_constant_rate_invalid_delays() {
+        assert!(constant_rate_delays(&[0, 100], 0).is_err());
+
+        assert!(constant_rate_delays(&[100, 50], 10).is_err());
+
+        assert!(constant_rate_delays(&[u64::MAX - 5, u64::MAX], 10).is_err());
     }
 
     // --------------------------------------------------------
