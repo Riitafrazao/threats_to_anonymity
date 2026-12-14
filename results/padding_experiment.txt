@@ -1,0 +1,179 @@
+Pearson Correlation Experiment
+Packets per flow: 1000
+Latency: 40000 us
+Maximum jitter: 2000 us
+Related flows: 0.999503
+Independent flows: -0.017074
+
+ Cross-Correlation Experiment
+Maximum lag: 10
+Minimum overlap: 900
+
+Scenario: Related
+Pearson:           0.999503
+Cross-Correlation: 0.999503
+Best lag:          0
+
+Scenario: Shifted
+Pearson:           0.007925
+Cross-Correlation: 0.999503
+Best lag:          1
+
+Scenario: Independent
+Pearson:           -0.017074
+Cross-Correlation: 0.052374
+Best lag:          2
+
+=== Correlation Methods Comparison ===
+
+Scenario: Related
+Pearson:           0.999503
+Cross-Correlation: 0.999503
+DTW Similarity:    0.983865
+Best lag:          0
+
+Scenario: Global shift
+Pearson:           0.007925
+Cross-Correlation: 0.999503
+DTW Similarity:    0.983451
+Best lag:          1
+
+Scenario: Local misalignment
+Pearson:           0.500487
+Cross-Correlation: 0.506826
+DTW Similarity:    0.983653
+Best lag:          1
+
+Scenario: Independent
+Pearson:           -0.017074
+Cross-Correlation: 0.052374
+DTW Similarity:    0.802966
+Best lag:          2
+
+=== Aligned Flows ===
+Total pairs: 400
+
+Method: Pearson
+Top-1 Accuracy: 100.00%
+Threshold: 0.10 | TPR: 100.00% | FPR: 0.53%
+Threshold: 0.30 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.50 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.70 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 100.00% | FPR: 0.00%
+
+Method: Cross-Correlation
+Top-1 Accuracy: 100.00%
+Threshold: 0.10 | TPR: 100.00% | FPR: 1.58%
+Threshold: 0.30 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.50 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.70 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 100.00% | FPR: 0.00%
+
+Method: DTW
+Top-1 Accuracy: 100.00%
+Threshold: 0.80 | TPR: 100.00% | FPR: 71.05%
+Threshold: 0.85 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.95 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.98 | TPR: 100.00% | FPR: 0.00%
+
+=== Locally Misaligned Flows ===
+Total pairs: 400
+
+Method: Pearson
+Top-1 Accuracy: 100.00%
+Threshold: 0.10 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.30 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.50 | TPR: 50.00% | FPR: 0.00%
+Threshold: 0.70 | TPR: 0.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 0.00% | FPR: 0.00%
+
+Method: Cross-Correlation
+Top-1 Accuracy: 100.00%
+Threshold: 0.10 | TPR: 100.00% | FPR: 1.84%
+Threshold: 0.30 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.50 | TPR: 75.00% | FPR: 0.00%
+Threshold: 0.70 | TPR: 0.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 0.00% | FPR: 0.00%
+
+Method: DTW
+Top-1 Accuracy: 100.00%
+Threshold: 0.80 | TPR: 100.00% | FPR: 70.26%
+Threshold: 0.85 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.90 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.95 | TPR: 100.00% | FPR: 0.00%
+Threshold: 0.98 | TPR: 100.00% | FPR: 0.00%
+
+=== Traffic Padding Evaluation ===
+
+Strategy: Baseline | Configuration: None
+Dummy packets: 0
+Overhead: 0.00%
+Pearson | TPR: 100.00% | FPR: 0.00% | Top-1: 100.00% | Coverage: 100.00%
+Cross-Correlation | TPR: 100.00% | FPR: 0.00% | Top-1: 100.00% | Coverage: 100.00%
+DTW | TPR: 100.00% | FPR: 0.00% | Top-1: 100.00% | Coverage: 100.00%
+
+Strategy: Random | Configuration: 25%
+Dummy packets: 1500
+Overhead: 25.00%
+Pearson | TPR: 0.00% | FPR: 0.00% | Top-1: 10.00% | Coverage: 100.00%
+Cross-Correlation | TPR: 0.00% | FPR: 0.00% | Top-1: 0.00% | Coverage: 100.00%
+DTW | TPR: 0.00% | FPR: 0.00% | Top-1: 100.00% | Coverage: 100.00%
+
+Strategy: Random | Configuration: 50%
+Dummy packets: 3000
+Overhead: 50.00%
+Pearson | TPR: 0.00% | FPR: 0.00% | Top-1: 5.00% | Coverage: 100.00%
+Cross-Correlation | TPR: 0.00% | FPR: 0.00% | Top-1: 0.00% | Coverage: 100.00%
+DTW | TPR: 0.00% | FPR: 0.00% | Top-1: 100.00% | Coverage: 100.00%
+
+Strategy: Random | Configuration: 100%
+Dummy packets: 6000
+Overhead: 100.00%
+Pearson | TPR: 0.00% | FPR: 0.00% | Top-1: 0.00% | Coverage: 100.00%
+Cross-Correlation | TPR: 0.00% | FPR: 0.00% | Top-1: 10.00% | Coverage: 100.00%
+DTW | TPR: 0.00% | FPR: 0.00% | Top-1: 80.00% | Coverage: 100.00%
+
+Strategy: Constant-Rate | Configuration: 40ms
+Dummy packets: 2242
+Overhead: 37.37%
+Pearson | TPR: 0.00% | FPR: 0.00% | Top-1: 0.00% | Coverage: 0.00%
+Cross-Correlation | TPR: 0.00% | FPR: 0.00% | Top-1: 0.00% | Coverage: 0.00%
+DTW | TPR: 0.00% | FPR: 0.00% | Top-1: 5.00% | Coverage: 100.00%
+
+Strategy: Constant-Rate | Configuration: 30ms
+Dummy packets: 4972
+Overhead: 82.87%
+Pearson | TPR: 0.00% | FPR: 0.00% | Top-1: 0.00% | Coverage: 0.00%
+Cross-Correlation | TPR: 0.00% | FPR: 0.00% | Top-1: 0.00% | Coverage: 0.00%
+DTW | TPR: 0.00% | FPR: 0.00% | Top-1: 5.00% | Coverage: 100.00%
+
+Strategy: Constant-Rate | Configuration: 20ms
+Dummy packets: 10446
+Overhead: 174.10%
+Pearson | TPR: 0.00% | FPR: 0.00% | Top-1: 0.00% | Coverage: 0.00%
+Cross-Correlation | TPR: 0.00% | FPR: 0.00% | Top-1: 0.00% | Coverage: 0.00%
+DTW | TPR: 0.00% | FPR: 0.00% | Top-1: 5.00% | Coverage: 100.00%
+
+Strategy: Adaptive | Configuration: 50-80ms
+Dummy packets: 2338
+Overhead: 38.97%
+Pearson | TPR: 0.00% | FPR: 0.00% | Top-1: 0.00% | Coverage: 100.00%
+Cross-Correlation | TPR: 0.00% | FPR: 0.00% | Top-1: 5.00% | Coverage: 100.00%
+DTW | TPR: 0.00% | FPR: 0.00% | Top-1: 100.00% | Coverage: 100.00%
+
+Strategy: Adaptive | Configuration: 30-50ms
+Dummy packets: 5297
+Overhead: 88.28%
+Pearson | TPR: 0.00% | FPR: 0.00% | Top-1: 0.00% | Coverage: 100.00%
+Cross-Correlation | TPR: 0.00% | FPR: 0.00% | Top-1: 5.00% | Coverage: 100.00%
+DTW | TPR: 0.00% | FPR: 0.00% | Top-1: 50.00% | Coverage: 100.00%
+
+Strategy: Adaptive | Configuration: 15-30ms
+Dummy packets: 11671
+Overhead: 194.52%
+Pearson | TPR: 0.00% | FPR: 0.00% | Top-1: 5.00% | Coverage: 100.00%
+Cross-Correlation | TPR: 0.00% | FPR: 0.00% | Top-1: 5.00% | Coverage: 100.00%
+DTW | TPR: 0.00% | FPR: 0.00% | Top-1: 5.00% | Coverage: 100.00%
+
+Experiments completed successfully.
