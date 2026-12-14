@@ -378,10 +378,7 @@ const DOCKER_CAPTURES: &str = "data/pcaps/docker";
 pub fn evaluate_docker_flows() -> Result<(), Box<dyn std::error::Error>> {
     let flows = load_captured_flows(Path::new(DOCKER_CAPTURES))?;
 
-    println!(
-        "\n=== Docker Tor Network Captures ({}) ===",
-        DOCKER_CAPTURES
-    );
+    println!("\n Docker Tor Network Captures ({}) ", DOCKER_CAPTURES);
 
     flows.iter().for_each(|flow| {
         println!(
@@ -416,7 +413,7 @@ pub fn evaluate_docker_sessions() -> Result<(), Box<dyn std::error::Error>> {
 
     let pairs = evaluate_pairs(&clients, &exits)?;
 
-    println!("\n=== Docker Sessions: True Exit vs Other Exits ===");
+    println!("\nDocker Sessions: True Exit vs Other Exits");
     println!("Score of the client's own exit / mean score of the other exits,");
     println!(
         "and the rank of the own exit among all {} exits.",
