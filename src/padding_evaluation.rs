@@ -65,6 +65,7 @@ impl Padding {
 // Evaluation Structures
 // ============================================================
 
+// Stores the scores of a synthetic client-exit pair.
 struct PairScore {
     client: usize,
     exit: usize,
@@ -77,6 +78,7 @@ impl PairScore {
     }
 }
 
+// Stores classification and identification metrics.
 struct Metrics {
     tpr: f64,
     fpr: f64,
@@ -211,6 +213,7 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
         })
         .collect::<Result<Vec<_>, _>>()?;
 
+    // Defines the experimental configurations.
     let settings = [
         ("Baseline", "None", Padding::None),
         ("Random", "25%", Padding::Random(25)),
@@ -268,14 +271,14 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
                 .map(|(id, flow)| padding.apply(flow, 3_000 + id as u64))
                 .collect::<Result<Vec<_>, _>>()?;
 
-            // Calculates packet overhead.
+            // Calculates the packet overhead.
             let padded_count: usize = padded.iter().map(Vec::len).sum();
 
             let dummy_count = padded_count - original_count;
 
             let overhead = 100.0 * dummy_count as f64 / original_count as f64;
 
-            // Calculates the additional delay of original packets.
+            // Calculates additional delays of original packets.
             let delays = original
                 .iter()
                 .map(|flow| padding.delays(flow))
@@ -294,6 +297,7 @@ pub fn evaluate_padding() -> Result<(), Box<dyn Error>> {
 
             let pairs = evaluate_pairs(&clients, &exits)?;
 
+            // Prints the configuration and its costs.
             println!(
                 "\nStrategy: {} | Configuration: {}",
                 strategy, configuration
@@ -453,19 +457,55 @@ mod tests {
             assert_eq!(padding.delays(&timestamps), Ok(vec![0; 4]));
         });
     }
+
+    // --------------------------------------------------------
+    // Synthetic PCAP Export
+    // --------------------------------------------------------
+
     #[test]
     #[ignore = "Generates synthetic PCAP files on demand"]
     fn export_synthetic_padding_pcaps() {
-        use crate::pcap::{read_timestamps_from_file, write_synthetic_pcap_to_file};
+        use crate::pcap::{read_timestamps_from_file, write_padded_synthetic_pcap};
 
+        use pcap_file::DataLink;
+
+        use pcap_file::pcap::{PcapHeader, PcapPacket, PcapReader, PcapWriter};
+
+        use std::fs::File;
         use std::path::Path;
+        use std::time::Duration;
 
         let output = Path::new("results/padding_pcaps/synthetic");
 
         std::fs::create_dir_all(output).unwrap();
 
+        // Generates the original synthetic traffic.
         let original = generate_flow(PACKET_COUNT, 1_000);
 
+        // Creates the original synthetic capture.
+        let header = PcapHeader {
+            datalink: DataLink::from(147u32),
+            ..PcapHeader::default()
+        };
+
+        let mut writer = PcapWriter::with_header(Vec::new(), header).unwrap();
+
+        // Assigns a unique identifier to each synthetic record.
+        original.iter().enumerate().for_each(|(id, &timestamp)| {
+            let mut payload = [0u8; 64];
+
+            payload[0] = 1;
+
+            payload[1..9].copy_from_slice(&(id as u64).to_le_bytes());
+
+            let packet = PcapPacket::new(Duration::from_micros(timestamp), 64, &payload);
+
+            writer.write_packet(&packet).unwrap();
+        });
+
+        let source = writer.into_writer();
+
+        // Defines the padding configurations to export.
         let settings = [
             ("baseline", Padding::None),
             ("random_25", Padding::Random(25)),
@@ -480,21 +520,67 @@ mod tests {
         ];
 
         settings.iter().for_each(|&(name, padding)| {
+            // Applies the selected padding strategy.
             let padded = padding.apply(&original, 3_000).unwrap();
 
+            // Calculates the transmission delay of original records.
+            let delays = padding.delays(&original).unwrap();
+
+            // Computes the scheduled timestamps.
+            let scheduled: Vec<u64> = original
+                .iter()
+                .zip(&delays)
+                .map(|(&timestamp, &delay)| timestamp.checked_add(delay).unwrap())
+                .collect();
+
+            // Creates the padded synthetic capture.
             let path = output.join(format!("{name}.pcap"));
 
-            write_synthetic_pcap_to_file(&path, &padded).unwrap();
+            let file = File::create(&path).unwrap();
 
-            // Verifies that all timestamps survive the PCAP round trip.
+            write_padded_synthetic_pcap(source.as_slice(), file, &scheduled, &padded).unwrap();
+
+            // Verifies the exported timestamps.
             let restored = read_timestamps_from_file(&path).unwrap();
 
             assert_eq!(restored, padded);
 
+            // Reads the exported capture to verify its contents.
+            let mut reader = PcapReader::new(File::open(&path).unwrap()).unwrap();
+
+            let mut original_ids = Vec::new();
+
+            let mut dummy_count = 0;
+
+            while let Some(packet) = reader.next_packet() {
+                let packet = packet.unwrap();
+
+                match packet.data[0] {
+                    1 => {
+                        let id = u64::from_le_bytes(packet.data[1..9].try_into().unwrap());
+
+                        original_ids.push(id);
+                    }
+
+                    0 => dummy_count += 1,
+
+                    _ => panic!("Invalid synthetic record"),
+                }
+            }
+
+            // Verifies that every original record is preserved
+            // exactly once and in the original order.
+            assert_eq!(original_ids, (0..original.len() as u64).collect::<Vec<_>>());
+
+            // Verifies the number of inserted dummy records.
+            assert_eq!(dummy_count, padded.len() - original.len());
+
             println!(
-                "{} | Original: {} | Exported: {} | Verified",
+                "{} | Originals: {} | Dummies: {} \
+                 | Total: {} | Verified",
                 name,
-                original.len(),
+                original_ids.len(),
+                dummy_count,
                 restored.len()
             );
         });

@@ -99,6 +99,86 @@ pub fn write_synthetic_pcap_to_file(path: &Path, timestamps: &[u64]) -> Result<(
 }
 
 // ============================================================
+// Padded Synthetic PCAP Writer
+// ============================================================
+
+// Preserves original synthetic records when exporting padded traffic.
+pub fn write_padded_synthetic_pcap(
+    source: impl Read,
+    destination: impl Write,
+    scheduled_originals: &[u64],
+    padded_timestamps: &[u64],
+) -> Result<(), Box<dyn Error>> {
+    validate_timestamps(scheduled_originals)?;
+    validate_timestamps(padded_timestamps)?;
+
+    let mut reader = PcapReader::new(source)?;
+
+    let header = reader.header();
+
+    // Accepts only the private synthetic link type.
+    if header.datalink != DataLink::from(147u32) {
+        return Err("Expected a synthetic PCAP".into());
+    }
+
+    let mut originals = Vec::new();
+
+    while let Some(packet) = reader.next_packet() {
+        originals.push(packet?.into_owned());
+    }
+
+    if originals.len() != scheduled_originals.len() {
+        return Err("Invalid original packet count".into());
+    }
+
+    // Updates original timestamps without changing packet contents.
+    for (packet, &timestamp) in originals.iter_mut().zip(scheduled_originals) {
+        let scheduled = Duration::from_micros(timestamp);
+
+        if scheduled < packet.timestamp {
+            return Err("Cannot transmit a packet before arrival".into());
+        }
+
+        packet.timestamp = scheduled;
+    }
+
+    let mut originals = originals.into_iter().peekable();
+
+    let mut records = Vec::new();
+
+    let dummy_payload = [0u8; 64];
+
+    for &timestamp in padded_timestamps {
+        let time = Duration::from_micros(timestamp);
+
+        match originals.peek() {
+            Some(packet) if packet.timestamp == time => {
+                records.push(originals.next().unwrap());
+            }
+
+            _ => {
+                records.push(PcapPacket::new_owned(time, 64, dummy_payload.to_vec()));
+            }
+        }
+    }
+
+    // Rejects schedules that omit original packets.
+    if originals.peek().is_some() {
+        return Err("Original packets missing from schedule".into());
+    }
+
+    let mut writer = PcapWriter::with_header(destination, header)?;
+
+    records
+        .iter()
+        .try_for_each(|packet| writer.write_packet(packet).map(|_| ()))?;
+
+    writer.into_writer().flush()?;
+
+    Ok(())
+}
+
+// ============================================================
 // Unit Tests
 // ============================================================
 
@@ -177,7 +257,7 @@ mod tests {
     fn test_write_unordered_timestamps() {
         let mut data = Vec::new();
 
-        assert!(write_synthetic_pcap(&mut data, &[100, 50],).is_err());
+        assert!(write_synthetic_pcap(&mut data, &[100, 50]).is_err());
 
         assert!(data.is_empty());
     }
@@ -200,7 +280,7 @@ mod tests {
     fn test_write_timestamp_overflow() {
         let mut data = Vec::new();
 
-        assert!(write_synthetic_pcap(&mut data, &[u64::MAX],).is_err());
+        assert!(write_synthetic_pcap(&mut data, &[u64::MAX]).is_err());
     }
 
     #[test]
@@ -217,5 +297,95 @@ mod tests {
         );
 
         std::fs::remove_file(path).unwrap();
+    }
+
+    // --------------------------------------------------------
+    // Padded Synthetic PCAP Writer Tests
+    // --------------------------------------------------------
+
+    // Creates a synthetic capture with distinct packet contents.
+    fn create_test_capture() -> Vec<u8> {
+        let header = PcapHeader {
+            datalink: DataLink::from(147u32),
+            ..PcapHeader::default()
+        };
+
+        let mut writer = PcapWriter::with_header(Vec::new(), header).unwrap();
+
+        let packets = [(0, [1u8; 64]), (20_000, [2u8; 64]), (70_000, [3u8; 64])];
+
+        packets.iter().for_each(|(timestamp, payload)| {
+            let packet = PcapPacket::new(Duration::from_micros(*timestamp), 64, payload);
+
+            writer.write_packet(&packet).unwrap();
+        });
+
+        writer.into_writer()
+    }
+
+    #[test]
+    fn test_preserve_original_payloads() {
+        let source = create_test_capture();
+
+        let mut output = Vec::new();
+
+        write_padded_synthetic_pcap(
+            source.as_slice(),
+            &mut output,
+            &[0, 30_000, 90_000],
+            &[0, 30_000, 60_000, 90_000],
+        )
+        .unwrap();
+
+        let mut reader = PcapReader::new(output.as_slice()).unwrap();
+
+        let mut payloads = Vec::new();
+
+        while let Some(packet) = reader.next_packet() {
+            payloads.push(packet.unwrap().data[0]);
+        }
+
+        assert_eq!(payloads, vec![1, 2, 0, 3]);
+
+        assert_eq!(
+            read_timestamps(output.as_slice()).unwrap(),
+            vec![0, 30_000, 60_000, 90_000]
+        );
+    }
+
+    #[test]
+    fn test_reject_missing_original_packets() {
+        let source = create_test_capture();
+
+        let mut output = Vec::new();
+
+        assert!(
+            write_padded_synthetic_pcap(
+                source.as_slice(),
+                &mut output,
+                &[0, 30_000, 90_000],
+                &[0, 30_000, 60_000],
+            )
+            .is_err()
+        );
+
+        assert!(output.is_empty());
+    }
+
+    #[test]
+    fn test_reject_early_transmission() {
+        let source = create_test_capture();
+
+        let mut output = Vec::new();
+
+        assert!(
+            write_padded_synthetic_pcap(
+                source.as_slice(),
+                &mut output,
+                &[0, 10_000, 70_000],
+                &[0, 10_000, 70_000],
+            )
+            .is_err()
+        );
     }
 }
