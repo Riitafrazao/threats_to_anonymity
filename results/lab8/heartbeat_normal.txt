@@ -1,0 +1,6 @@
+[MIX] Listening on 127.0.0.1:9000 | Threshold: 5 | Dummies: 2 | Heartbeat: normal
+[MIX] Batch ready; waiting for heartbeat
+[HEARTBEAT] Probe started
+[HEARTBEAT] Received | RTT: 8.09 ms
+[MIX] Batch 1 released
+[MIX] Originals: 5 | Dummies: 2 | Total: 7 | Overhead: 40.00%

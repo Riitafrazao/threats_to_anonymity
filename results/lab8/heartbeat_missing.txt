@@ -1,0 +1,89 @@
+[MIX] Listening on 127.0.0.1:9000 | Threshold: 5 | Dummies: 2 | Heartbeat: missing
+[MIX] Batch ready; waiting for heartbeat
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 105.06 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 102.61 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 100.25 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 100.61 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 104.61 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 100.23 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 105.14 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 103.45 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 105.04 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 102.79 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 105.07 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 102.32 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 100.68 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 105.15 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 100.92 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 105.06 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 101.65 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 100.07 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 105.12 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 105.13 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 101.88 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 100.14 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 102.73 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 103.98 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 103.90 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 105.07 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 103.00 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 105.06 ms
+[DEFENSE] Batch held
+[HEARTBEAT] Probe started
+[HEARTBEAT] Timeout | Elapsed: 105.09 ms
+[DEFENSE] Batch held
