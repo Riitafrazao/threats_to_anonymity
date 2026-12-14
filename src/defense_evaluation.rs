@@ -24,7 +24,7 @@ fn evaluate_dummy_overhead() {
 fn evaluate_heartbeat_timeouts() {
     let delays = [20, 40, 60, 80, 100, 120, 150, 200];
 
-    println!("\nHeartbeat Evaluation ");
+    println!("\nHeartbeat Evaluation");
 
     [50, 100, 150, 200].iter().for_each(|&timeout| {
         let false_alarms = delays
@@ -44,6 +44,10 @@ fn evaluate_heartbeat_timeouts() {
         );
     });
 }
+
+// ============================================================
+// Evaluation Tests
+// ============================================================
 
 #[cfg(test)]
 mod tests {
@@ -107,6 +111,11 @@ fn test_latency_and_detection_time() {
             assert_eq!(detection_time, expected_detection);
         });
 }
+
+// ============================================================
+// Combined Defense Tests
+// ============================================================
+
 #[cfg(test)]
 mod combined_tests {
     use super::*;
@@ -151,9 +160,7 @@ mod combined_tests {
         let decision = release_decision(&status);
 
         assert_eq!(decision, ReleaseDecision::Wait);
-
         assert!(release_if_allowed(&mut pending, decision).is_none());
-
         assert!(pending.is_some());
     }
 
@@ -166,9 +173,64 @@ mod combined_tests {
         let decision = release_decision(&status);
 
         assert_eq!(decision, ReleaseDecision::HoldAndAlert);
-
         assert!(release_if_allowed(&mut pending, decision).is_none());
-
         assert!(pending.is_some());
+    }
+
+    #[test]
+    fn test_prolonged_interruption() {
+        let mut pending = Some(prepare_batch());
+
+        // The batch must remain pending during an interruption.
+        [120, 200, 500, 1000].iter().for_each(|&current| {
+            let status = check_heartbeat(0, None, current, 100).unwrap();
+
+            let decision = release_decision(&status);
+
+            assert_eq!(decision, ReleaseDecision::HoldAndAlert);
+            assert!(release_if_allowed(&mut pending, decision).is_none());
+            assert!(pending.is_some());
+        });
+
+        let batch = pending.unwrap();
+
+        assert_eq!(batch.original_count, 5);
+        assert_eq!(batch.dummy_count, 2);
+    }
+
+    #[test]
+    fn test_recovery_after_interruption() {
+        let mut pending = Some(prepare_batch());
+
+        // The initial heartbeat times out.
+        let status = check_heartbeat(0, None, 120, 100).unwrap();
+
+        assert_eq!(release_decision(&status), ReleaseDecision::HoldAndAlert);
+
+        assert!(release_if_allowed(&mut pending, release_decision(&status)).is_none());
+
+        // A fresh heartbeat models communication recovery.
+        let recovered = check_heartbeat(200, Some(240), 250, 100).unwrap();
+
+        let released = release_if_allowed(&mut pending, release_decision(&recovered)).unwrap();
+
+        assert_eq!(released.total_messages(), 7);
+        assert!(pending.is_none());
+    }
+
+    #[test]
+    fn test_prevent_duplicate_release() {
+        let mut pending = Some(prepare_batch());
+
+        // A valid heartbeat allows a single release.
+        let status = check_heartbeat(0, Some(40), 60, 100).unwrap();
+
+        let first = release_if_allowed(&mut pending, release_decision(&status));
+
+        let second = release_if_allowed(&mut pending, release_decision(&status));
+
+        assert!(first.is_some());
+        assert!(second.is_none());
+        assert!(pending.is_none());
     }
 }
