@@ -1,0 +1,2 @@
+[MIX] Listening on 127.0.0.1:9000, threshold=5
+[MIX] Batch 1 released (5 messages)
