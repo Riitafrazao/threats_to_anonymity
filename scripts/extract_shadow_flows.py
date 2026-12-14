@@ -14,7 +14,8 @@ sends them to. Exits are all non-client hosts that have a capture (eth0.pcap):
 the experiment generators enable captures only on clients and exits.
 
 Usage: extract_shadow_flows.py [shadow_data_dir] [output_dir]
-Writes <output_dir>/client-NN/{client,exit}.pcap and <output_dir>/flows.csv.
+Writes <output_dir>/client-NN/{client,exit}.pcap and the ground truth
+<output_dir>/flows.csv (which client, guard, server and exits each pair is).
 """
 
 import struct
@@ -87,7 +88,12 @@ def main():
     )
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    rows = ["session,guard,exits,client_packets,exit_packets,start_s,end_s"]
+    # Ground truth: client-i's traffic enters at `guard` and leaves the exits
+    # in `exits` towards server-i; the two traces of a row are the same session.
+    rows = [
+        "session,client_ip,guard,or_port,server,server_ip,exits,"
+        "client_packets,exit_packets,start_s,end_s"
+    ]
     for client_dir in client_dirs:
         n = int(client_dir.name.split("-")[1])
         client_ip, server_ip = f"100.0.3.{n}", f"100.0.4.{n}"
@@ -113,7 +119,8 @@ def main():
         write_pcap(session / "client.pcap", client)
         write_pcap(session / "exit.pcap", exit_side)
         rows.append(
-            f"{client_dir.name},{guard},{'+'.join(exits)},{len(client)},{len(exit_side)},"
+            f"{client_dir.name},{client_ip},{guard},{or_port},server-{n:02},{server_ip},"
+            f"{'+'.join(exits)},{len(client)},{len(exit_side)},"
             f"{start / 1e6:.3f},{(end - GRACE_US) / 1e6:.3f}"
         )
         print(rows[-1])

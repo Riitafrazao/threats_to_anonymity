@@ -1,0 +1,37 @@
+# Output of: ~/.local/venvs/tornettools/bin/python scripts/validate_results.py
+# (SciPy 1.18.1, NumPy 2.5.5)
+
+== docker (data/pcaps/docker)
+  ok   docker: all packets match the capture filters (0 outside)
+  ok   docker: every exit trace holds 25 fetches (HTTP GETs: [25])
+  ok   docker: Pearson matches Rust (max difference 1.9e-16)
+  ok   docker: Pearson top-1 10% and TPR/FPR match the reported numbers
+  ok   docker: Cross-Correlation matches Rust (max difference 8.0e-16)
+  ok   docker: Cross-Correlation top-1 0% and TPR/FPR match the reported numbers
+  ok   docker: DTW matches Rust (max difference 0.0e+00)
+  ok   docker: DTW top-1 100% and TPR/FPR match the reported numbers
+  info cross-correlation over the PDF's full lag range: own exit first in 1/10
+
+== shadow (data/pcaps/shadow)
+  ok   shadow: all packets match the capture filters (0 outside)
+  ok   shadow: every exit trace holds 25 fetches (TCP connections: [25])
+  ok   shadow: Pearson matches Rust (max difference 4.4e-16)
+  ok   shadow: Pearson top-1 0% and TPR/FPR match the reported numbers
+  ok   shadow: Cross-Correlation matches Rust (max difference 5.8e-16)
+  ok   shadow: Cross-Correlation top-1 0% and TPR/FPR match the reported numbers
+  ok   shadow: DTW matches Rust (max difference 0.0e+00)
+  ok   shadow: DTW top-1 20% and TPR/FPR match the reported numbers
+  info cross-correlation over the PDF's full lag range: own exit first in 0/20
+
+== tornet (data/pcaps/tornet)
+  ok   tornet: all packets match the capture filters (0 outside)
+  ok   tornet: every exit trace holds 25 fetches (TCP connections: [25])
+  ok   tornet: Pearson matches Rust (max difference 3.6e-16)
+  ok   tornet: Pearson top-1 0% and TPR/FPR match the reported numbers
+  ok   tornet: Cross-Correlation matches Rust (max difference 6.4e-16)
+  ok   tornet: Cross-Correlation top-1 15% and TPR/FPR match the reported numbers
+  ok   tornet: DTW matches Rust (max difference 0.0e+00)
+  ok   tornet: DTW top-1 15% and TPR/FPR match the reported numbers
+  info cross-correlation over the PDF's full lag range: own exit first in 2/20
+
+All checks passed.

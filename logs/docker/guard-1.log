@@ -1,0 +1,205 @@
+Dec 14 10:42:50.484 [notice] Tor 0.4.9.18 running on Linux with Libevent 2.1.13-stable, OpenSSL 3.5.10, Zlib 1.3.1, Liblzma 5.8.1, Libzstd 1.5.7 and Glibc 2.41 as libc.
+Dec 14 10:42:50.484 [notice] Tor can't help you if you use it wrong! Learn how to be safe at https://support.torproject.org/faq/staying-anonymous/
+Dec 14 10:42:50.485 [notice] Read configuration file "/etc/tor/torrc".
+Dec 14 10:42:50.487 [notice] Based on detected system memory, MaxMemInQueues is set to 5927 MB. You can override this by setting MaxMemInQueues by hand.
+Dec 14 10:42:50.487 [notice] By default, Tor does not run as an exit relay. If you want to be an exit relay, set ExitRelay to 1. To suppress this message in the future, set ExitRelay to 0.
+Dec 14 10:42:50.487 [warn] You have used DirAuthority or AlternateDirAuthority to specify alternate directory authorities in your configuration. This is potentially dangerous: it can make you look different from all other Tor users, and hurt your anonymity. Even if you've specified the same authorities as Tor uses by default, the defaults could change in the future. Be sure you know what you're doing.
+Dec 14 10:42:50.487 [warn] TestingTorNetwork is set. This will make your node almost unusable in the public Tor network, and is therefore only advised if you are building a testing Tor network!
+Dec 14 10:42:50.487 [notice] Opening Control listener on 127.0.0.1:9051
+Dec 14 10:42:50.488 [notice] Opened Control listener connection (ready) on 127.0.0.1:9051
+Dec 14 10:42:50.488 [notice] Opening OR listener on 0.0.0.0:9001
+Dec 14 10:42:50.488 [notice] Opened OR listener connection (ready) on 0.0.0.0:9001
+Dec 14 10:42:50.000 [notice] Parsing GEOIP IPv4 file /usr/share/tor/geoip.
+Dec 14 10:42:50.000 [notice] Parsing GEOIP IPv6 file /usr/share/tor/geoip6.
+Dec 14 10:42:51.000 [notice] Configured to measure statistics. Look for the *-stats files that will first be written to the data directory in 24 hours from now.
+Dec 14 10:42:51.000 [notice] You are running a new relay. Thanks for helping the Tor network! If you wish to know what will happen in the upcoming weeks regarding its usage, have a look at https://blog.torproject.org/lifecycle-of-a-new-relay
+Dec 14 10:42:51.000 [notice] It looks like I need to generate and sign a new medium-term signing key, because I don't have one. To do that, I need to load (or create) the permanent master identity key. If the master identity key was not moved or encrypted with a passphrase, this will be done automatically and no further action is required. Otherwise, provide the necessary data using 'tor --keygen' to do it manually.
+Dec 14 10:42:51.000 [notice] Set list of supported TLS groups to: ?*X25519MLKEM768 / ?SecP256r1MLKEM768 / *P-256:?X25519:?P-224
+Dec 14 10:42:51.000 [notice] Your Tor server's identity key fingerprint is 'guard1 6DBA4C98F4428890690A11393BB8E3B6483AC304'
+Dec 14 10:42:51.000 [notice] Your Tor server's identity key ed25519 fingerprint is 'guard1 0+SFzaNL1bL9OPsFWOsSBDQsK9wabBi7xGp1axwx5SU'
+Dec 14 10:42:51.000 [notice] Bootstrapped 0% (starting): Starting
+Dec 14 10:42:51.000 [notice] Starting with guard context "default"
+Dec 14 10:42:52.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.11:80 while fetching consensus directory.
+Dec 14 10:42:52.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:42:53.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:42:54.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.11:80 while fetching consensus directory.
+Dec 14 10:42:55.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:42:58.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:43:05.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.11:80 while fetching consensus directory.
+Dec 14 10:43:06.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:43:07.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:43:09.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.11:80 while fetching consensus directory.
+Dec 14 10:43:20.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:43:33.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:43:59.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:44:00.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.11:80 while fetching consensus directory.
+Dec 14 10:44:04.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:44:11.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.11:80 while fetching consensus directory.
+Dec 14 10:44:12.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:44:16.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:44:21.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.11:80 while fetching consensus directory.
+Dec 14 10:44:22.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:44:24.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:44:26.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:44:27.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.11:80 while fetching consensus directory.
+Dec 14 10:44:28.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:44:33.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:44:37.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:44:40.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.11:80 while fetching consensus directory.
+Dec 14 10:45:00.000 [notice] Self-testing indicates your ORPort 10.5.1.20:9001 is reachable from the outside. Excellent. Publishing server descriptor.
+Dec 14 10:45:02.000 [notice] I learned some more directory information, but not enough to build a circuit: We have no usable consensus.
+Dec 14 10:45:02.000 [notice] I learned some more directory information, but not enough to build a circuit: We have no usable consensus.
+Dec 14 10:45:07.000 [notice] The current consensus has no exit nodes. Tor can only build internal paths, such as paths to onion services.
+Dec 14 10:45:07.000 [notice] I learned some more directory information, but not enough to build a circuit: We need more microdescriptors: we have 0/6, and can only build 0% of likely paths. (We have 0% of guards bw, 0% of midpoint bw, and 0% of end bw (no exits in consensus, using mid) = 0% of path bw.)
+Dec 14 10:45:07.000 [notice] The current consensus contains exit nodes. Tor can build exit and internal paths.
+Dec 14 10:45:08.000 [notice] Bootstrapped 15% (handshake_done): Handshake with a relay done
+Dec 14 10:45:08.000 [notice] Bootstrapped 75% (enough_dirinfo): Loaded enough directory info to build circuits
+Dec 14 10:45:08.000 [notice] Bootstrapped 90% (ap_handshake_done): Handshake finished with a relay to build circuits
+Dec 14 10:45:08.000 [notice] Bootstrapped 95% (circuit_create): Establishing a Tor circuit
+Dec 14 10:45:08.000 [notice] All current guards excluded by path restriction type 2; using an additional guard.
+Dec 14 10:45:08.000 [notice] Bootstrapped 100% (done): Done
+Dec 14 10:45:52.000 [notice] Performing bandwidth self-test...done.
+Dec 14 10:48:33.000 [notice] All current guards excluded by path restriction type 2; using an additional guard. [2 similar message(s) suppressed in last 240 seconds]
+Dec 14 10:51:39.000 [notice] All current guards excluded by path restriction type 2; using an additional guard. [2 similar message(s) suppressed in last 240 seconds]
+Dec 14 10:51:39.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:39.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:39.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:39.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:39.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:39.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:39.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:39.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:39.000 [warn] Could not find a node that matches the configured _HSLayer2Nodes set
+Dec 14 10:51:39.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:39.000 [notice] Our circuit 0 (id: 42) died due to an invalid selected path, purpose Unlinked conflux circuit. This may be a torrc configuration issue, or a bug.
+Dec 14 10:51:40.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:40.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:40.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:40.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:40.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:40.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:40.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:40.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:40.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:41.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:41.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:41.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:41.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:41.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:41.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:41.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 10:51:41.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:41.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:42.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:43.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:44.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:45.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:51:46.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 10:54:45.000 [notice] All current guards excluded by path restriction type 2; using an additional guard. [11 similar message(s) suppressed in last 240 seconds]
+Dec 14 10:57:51.000 [notice] All current guards excluded by path restriction type 2; using an additional guard. [2 similar message(s) suppressed in last 240 seconds]
+Dec 14 11:00:57.000 [notice] All current guards excluded by path restriction type 2; using an additional guard. [2 similar message(s) suppressed in last 240 seconds]
+Dec 14 11:04:03.000 [notice] All current guards excluded by path restriction type 2; using an additional guard. [2 similar message(s) suppressed in last 240 seconds]
+Dec 14 11:04:03.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:03.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:03.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:03.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:03.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:03.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:03.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:03.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:04.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:04.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:04.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:04.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:04.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:04.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:04.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:04.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:05.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:05.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:05.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:05.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:05.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:05.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:05.000 [warn] No available nodes when trying to choose node. Failing.
+Dec 14 11:04:05.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:34.000 [warn] Could not find a node that matches the configured _HSLayer2Nodes set [7 similar message(s) suppressed in last 780 seconds]
+Dec 14 11:04:34.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:35.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:36.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:37.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:38.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:39.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:40.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:41.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:42.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:43.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:44.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:45.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:46.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:47.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:48.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:49.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:50.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:51.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:52.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:53.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:54.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:55.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:56.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:57.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:58.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:04:59.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:00.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:01.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:02.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:03.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:04.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:05.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:06.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:07.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:08.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:09.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:10.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:11.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:12.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:13.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:14.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:15.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:16.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:17.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:18.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:19.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:20.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:21.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:22.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:23.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:24.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:25.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:26.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:27.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:28.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:29.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:30.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:31.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:32.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:33.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:34.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:35.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:36.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:37.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:38.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:05:39.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:07:09.000 [notice] All current guards excluded by path restriction type 2; using an additional guard. [11 similar message(s) suppressed in last 240 seconds]
+Dec 14 11:37:07.000 [warn] Could not find a node that matches the configured _HSLayer2Nodes set [65 similar message(s) suppressed in last 1980 seconds]
+Dec 14 11:37:07.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:37:08.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:37:09.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:37:10.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:37:11.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:37:12.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:38:09.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:38:10.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:38:11.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 11:38:12.000 [notice] Failed to find node for hop #2 of our path. Discarding this circuit.
+Dec 14 13:05:41.000 [notice] Catching signal TERM, exiting cleanly.

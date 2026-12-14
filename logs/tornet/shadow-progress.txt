@@ -1,0 +1,33 @@
+** Starting Shadow 3.3.0
+Progress: 32% — simulated: 00:03:10.391/00:10:00, realtime: 00:01:00, processes failed: 0
+Progress: 44% — simulated: 00:04:21.037/00:10:00, realtime: 00:02:00, processes failed: 0
+Progress: 52% — simulated: 00:05:11.951/00:10:00, realtime: 00:03:00, processes failed: 0
+Progress: 55% — simulated: 00:05:32.870/00:10:00, realtime: 00:04:00, processes failed: 0
+Progress: 58% — simulated: 00:05:47.032/00:10:00, realtime: 00:05:00, processes failed: 0
+Progress: 60% — simulated: 00:05:58.146/00:10:00, realtime: 00:06:00, processes failed: 0
+Progress: 62% — simulated: 00:06:09.743/00:10:00, realtime: 00:07:00, processes failed: 0
+Progress: 63% — simulated: 00:06:20.751/00:10:00, realtime: 00:08:00, processes failed: 0
+Progress: 65% — simulated: 00:06:31.406/00:10:00, realtime: 00:09:00, processes failed: 0
+Progress: 67% — simulated: 00:06:39.577/00:10:00, realtime: 00:10:00, processes failed: 0
+Progress: 68% — simulated: 00:06:48.125/00:10:00, realtime: 00:11:00, processes failed: 0
+Progress: 69% — simulated: 00:06:56.231/00:10:00, realtime: 00:12:00, processes failed: 0
+Progress: 71% — simulated: 00:07:04.758/00:10:00, realtime: 00:13:00, processes failed: 0
+Progress: 72% — simulated: 00:07:12.657/00:10:00, realtime: 00:14:00, processes failed: 0
+Progress: 73% — simulated: 00:07:19.478/00:10:00, realtime: 00:15:00, processes failed: 0
+Progress: 75% — simulated: 00:07:27.127/00:10:00, realtime: 00:16:00, processes failed: 0
+Progress: 76% — simulated: 00:07:34.797/00:10:00, realtime: 00:17:00, processes failed: 0
+Progress: 77% — simulated: 00:07:41.880/00:10:00, realtime: 00:18:00, processes failed: 0
+Progress: 78% — simulated: 00:07:48.896/00:10:00, realtime: 00:19:00, processes failed: 0
+Progress: 79% — simulated: 00:07:55.959/00:10:00, realtime: 00:20:00, processes failed: 0
+Progress: 81% — simulated: 00:08:03.054/00:10:00, realtime: 00:21:00, processes failed: 0
+Progress: 82% — simulated: 00:08:10.135/00:10:00, realtime: 00:22:00, processes failed: 0
+Progress: 83% — simulated: 00:08:20.072/00:10:00, realtime: 00:23:00, processes failed: 0
+Progress: 85% — simulated: 00:08:31.256/00:10:00, realtime: 00:24:00, processes failed: 0
+Progress: 87% — simulated: 00:08:44.692/00:10:00, realtime: 00:25:00, processes failed: 0
+Progress: 90% — simulated: 00:08:57.430/00:10:00, realtime: 00:26:00, processes failed: 0
+Progress: 91% — simulated: 00:09:08.821/00:10:00, realtime: 00:27:00, processes failed: 0
+Progress: 93% — simulated: 00:09:20.575/00:10:00, realtime: 00:28:00, processes failed: 0
+Progress: 95% — simulated: 00:09:31.995/00:10:00, realtime: 00:29:00, processes failed: 0
+Progress: 97% — simulated: 00:09:42.589/00:10:00, realtime: 00:30:00, processes failed: 0
+Progress: 99% — simulated: 00:09:53.180/00:10:00, realtime: 00:31:00, processes failed: 0
+** Shadow completed successfully

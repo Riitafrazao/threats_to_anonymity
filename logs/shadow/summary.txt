@@ -1,0 +1,24 @@
+Shadow experiment (shadow/shadow.yaml).
+Shadow: ** Shadow completed successfully
+
+host       tor_bootstrapped_100%  fetches_ok   errors
+client-01  Jan 01 00:05:02.362          25        0
+client-02  Jan 01 00:05:02.621          25        0
+client-03  Jan 01 00:05:03.262          25        0
+client-04  Jan 01 00:05:02.322          25        0
+client-05  Jan 01 00:05:03.424          25        0
+client-06  Jan 01 00:05:03.323          25        0
+client-07  Jan 01 00:05:03.385          25        0
+client-08  Jan 01 00:05:03.262          25        0
+client-09  Jan 01 00:05:04.022          25        0
+client-10  Jan 01 00:05:02.403          25        0
+client-11  Jan 01 00:05:03.964          25        0
+client-12  Jan 01 00:05:03.323          25        0
+client-13  Jan 01 00:05:02.180          25        0
+client-14  Jan 01 00:05:03.461          25        0
+client-15  Jan 01 00:05:03.323          25        0
+client-16  Jan 01 00:05:03.262          25        0
+client-17  Jan 01 00:05:02.120          25        0
+client-18  Jan 01 00:05:02.220          25        0
+client-19  Jan 01 00:05:02.240          25        0
+client-20  Jan 01 00:05:03.520          25        0

@@ -1,0 +1,20 @@
+Docker Tor network (docker/compose.yml), logs from docker logs.
+
+Relays in the client's consensus (r line, then flags):
+  exit1: Exit Fast Guard HSDir Running V2Dir Valid
+  da2: Authority Fast Guard HSDir Running Stable V2Dir Valid
+  da1: Authority Fast Guard HSDir Running Stable V2Dir Valid
+  guard1: Fast Guard HSDir Running Stable V2Dir Valid
+  middle1: Fast Guard HSDir Running Stable V2Dir Valid
+  da3: Authority Fast Guard HSDir Running Stable V2Dir Valid
+
+Bootstrap of each Tor process:
+  da-1: Dec 14 10:45:01.000 [notice] Bootstrapped 100% (done): Done
+  da-2: Dec 14 10:45:00.000 [notice] Bootstrapped 100% (done): Done
+  da-3: Dec 14 10:45:00.000 [notice] Bootstrapped 100% (done): Done
+  guard-1: Dec 14 10:45:08.000 [notice] Bootstrapped 100% (done): Done
+  middle-1: Dec 14 10:45:39.000 [notice] Bootstrapped 100% (done): Done
+  exit-1: Dec 14 10:45:19.000 [notice] Bootstrapped 100% (done): Done
+  client-1: Dec 14 10:45:14.000 [notice] Bootstrapped 100% (done): Done
+
+HTTP requests nginx served through Tor: 308

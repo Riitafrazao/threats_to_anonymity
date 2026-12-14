@@ -1,0 +1,36 @@
+DirServer 4uthority1 v3ident=8635806BC336EEAE8A9557D4F0A348D99CE3BDF2 orport=9001 100.0.0.1:8080 EDEE 56B2 47E0 A700 4032 6594 3694 7AA9 E961 938B
+DirServer 4uthority2 v3ident=0CFCF9329FE831EA30BF55284824FE46E6122A68 orport=9001 100.0.0.2:8080 8DCE 9C2D A48D C65B 0CC8 E884 3F79 6BFB AD8A 56AC
+DirServer 4uthority3 v3ident=A71272C981E59F1EF4692D7FBBBE0DCB20CB5A9C orport=9001 100.0.0.3:8080 4B6F C1BF FA7D 63CB FAF7 01E5 5F01 681B 6FF8 8EFA
+TestingTorNetwork 1
+TestingEnableCellStatsEvent 0
+DataDirectory .
+ServerDNSResolvConfFile ../../../conf/shadowresolv.conf
+ServerDNSTestAddresses 4uthority1,4uthority2,4uthority3
+ServerDNSAllowBrokenConfig 1
+ServerDNSDetectHijacking 0
+AssumeReachable 1
+NumCPUs 1
+Log notice stdout
+SafeLogging 0
+LogTimeGranularity 1
+HeartbeatPeriod 1
+ContactInfo https://github.com/shadow/shadow-plugin-tor/issues
+DisableDebuggerAttachment 0
+CellStatistics 0
+PaddingStatistics 0
+DirReqStatistics 0
+EntryStatistics 0
+ExitPortStatistics 0
+ConnDirectionStatistics 0
+HiddenServiceStatistics 0
+ExtraInfoStatistics 0
+CircuitPriorityHalflife 30
+PathBiasUseThreshold 10000
+PathBiasCircThreshold 10000
+DoSCircuitCreationEnabled 0
+DoSConnectionEnabled 0
+DoSRefuseSingleHopClientRendezvous 0
+ControlPort 9051
+GeoIPFile 
+GeoIPV6File
+ProtocolWarnings 1

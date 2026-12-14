@@ -1,0 +1,869 @@
+Dec 14 10:42:51.335 [notice] Tor 0.4.9.18 running on Linux with Libevent 2.1.13-stable, OpenSSL 3.5.10, Zlib 1.3.1, Liblzma 5.8.1, Libzstd 1.5.7 and Glibc 2.41 as libc.
+Dec 14 10:42:51.336 [notice] Tor can't help you if you use it wrong! Learn how to be safe at https://support.torproject.org/faq/staying-anonymous/
+Dec 14 10:42:51.336 [notice] Read configuration file "/etc/tor/torrc".
+Dec 14 10:42:51.338 [notice] Based on detected system memory, MaxMemInQueues is set to 5927 MB. You can override this by setting MaxMemInQueues by hand.
+Dec 14 10:42:51.338 [notice] By default, Tor does not run as an exit relay. If you want to be an exit relay, set ExitRelay to 1. To suppress this message in the future, set ExitRelay to 0.
+Dec 14 10:42:51.338 [warn] You have used DirAuthority or AlternateDirAuthority to specify alternate directory authorities in your configuration. This is potentially dangerous: it can make you look different from all other Tor users, and hurt your anonymity. Even if you've specified the same authorities as Tor uses by default, the defaults could change in the future. Be sure you know what you're doing.
+Dec 14 10:42:51.338 [warn] TestingTorNetwork is set. This will make your node almost unusable in the public Tor network, and is therefore only advised if you are building a testing Tor network!
+Dec 14 10:42:51.339 [notice] Opening Control listener on 127.0.0.1:9051
+Dec 14 10:42:51.339 [notice] Opened Control listener connection (ready) on 127.0.0.1:9051
+Dec 14 10:42:51.339 [notice] Opening OR listener on 0.0.0.0:9001
+Dec 14 10:42:51.339 [notice] Opened OR listener connection (ready) on 0.0.0.0:9001
+Dec 14 10:42:51.339 [notice] Opening Directory listener on 0.0.0.0:80
+Dec 14 10:42:51.339 [notice] Opened Directory listener connection (ready) on 0.0.0.0:80
+Dec 14 10:42:51.000 [notice] Set list of supported TLS groups to: ?*X25519MLKEM768 / ?SecP256r1MLKEM768 / *P-256:?X25519:?P-224
+Dec 14 10:42:51.000 [notice] Your Tor server's identity key fingerprint is 'da2 1F58E4A86091F9E255BE135534BA651BA7854007'
+Dec 14 10:42:51.000 [notice] Your Tor server's identity key ed25519 fingerprint is 'da2 jHPitZ2E2FO0usExvTkn/uiSjCKja6vzh6zfwNgI0wQ'
+Dec 14 10:42:51.000 [warn] Cannot open fingerprint file '/var/lib/tor/.tor/approved-routers'. That's ok.
+Dec 14 10:42:51.000 [notice] Parsing GEOIP IPv4 file /usr/share/tor/geoip.
+Dec 14 10:42:51.000 [notice] Parsing GEOIP IPv6 file /usr/share/tor/geoip6.
+Dec 14 10:42:52.000 [notice] Configured to measure statistics. Look for the *-stats files that will first be written to the data directory in 24 hours from now.
+Dec 14 10:42:52.000 [notice] Bootstrapped 0% (starting): Starting
+Dec 14 10:42:52.000 [notice] Starting with guard context "default"
+Dec 14 10:42:52.000 [warn] Could not open "/var/lib/tor/.tor/sr-state": No such file or directory
+Dec 14 10:42:52.000 [warn] SR: Unable to read SR state file "/var/lib/tor/.tor/sr-state"
+Dec 14 10:42:53.000 [notice] Scheduling voting.  Known authority IDs are 4F5BE90BDEA69E634BC7DCB0E9F4619993A46CCF, A23FF7436BD3161C4AC8F46D36A2D57CD7F2C784, E883249AFC4A9AF7740C7FDDCFEA7A8E97FCDE44. Mine is A23FF7436BD3161C4AC8F46D36A2D57CD7F2C784.
+Dec 14 10:42:53.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:42:53.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:42:53.000 [notice] Self-testing indicates your ORPort 10.5.1.11:9001 is reachable from the outside. Excellent. Publishing server descriptor.
+Dec 14 10:42:55.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:42:55.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:42:56.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:42:57.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:42:58.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:43:05.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:43:08.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:43:38.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:43:52.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:44:14.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:44:18.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.12:80 while fetching consensus directory.
+Dec 14 10:44:20.000 [notice] Time to vote.
+Dec 14 10:44:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 10:45:00: consensus_set=0, last_interval=150
+Dec 14 10:44:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 10:44:20.000 [notice] Vote posted.
+Dec 14 10:44:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 10:44:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 10:44:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 10:44:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 10:44:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 10:44:40.000 [notice] Time to compute a consensus.
+Dec 14 10:44:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=14 M=1 E=1 D=2 T=18
+Dec 14 10:44:40.000 [warn] Bw Weight Failure for Case 3a (E scarce): NStotal 6.965400 != Mtotal 6.034600. G=13 M=0 E=0 D=1 T=14. Wgg=0.535800 Wgd=0.000000 Wmg=0.464200 Wme=0.000000 Wmd=0.000000 Wee=1.000000 Wed=1.000000
+Dec 14 10:44:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=14 M=1 E=1 D=2 T=18
+Dec 14 10:44:40.000 [warn] Bw Weight Failure for Case 3a (E scarce): NStotal 6.965400 != Mtotal 6.034600. G=13 M=0 E=0 D=1 T=14. Wgg=0.535800 Wgd=0.000000 Wmg=0.464200 Wme=0.000000 Wmd=0.000000 Wee=1.000000 Wed=1.000000
+Dec 14 10:44:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 10:44:40.000 [notice] Signature(s) posted.
+Dec 14 10:44:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 10:44:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 10:44:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 10:44:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 10:44:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 10:44:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 10:44:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 10:44:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 10:44:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 10:44:55.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:44:57.000 [warn] Received http status code 404 ("Not found") from server 10.5.1.10:80 while fetching consensus directory.
+Dec 14 10:45:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 10:45:00.000 [notice] Published ns consensus
+Dec 14 10:45:00.000 [notice] Published microdesc consensus
+Dec 14 10:45:00.000 [notice] Bootstrapped 15% (handshake_done): Handshake with a relay done
+Dec 14 10:45:00.000 [notice] Bootstrapped 75% (enough_dirinfo): Loaded enough directory info to build circuits
+Dec 14 10:45:00.000 [notice] Bootstrapped 90% (ap_handshake_done): Handshake finished with a relay to build circuits
+Dec 14 10:45:00.000 [notice] Bootstrapped 95% (circuit_create): Establishing a Tor circuit
+Dec 14 10:45:00.000 [notice] Bootstrapped 100% (done): Done
+Dec 14 10:45:53.000 [notice] Performing bandwidth self-test...done.
+Dec 14 10:49:20.000 [notice] Time to vote.
+Dec 14 10:49:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 10:50:00: consensus_set=1, last_interval=300
+Dec 14 10:49:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 10:49:20.000 [notice] Vote posted.
+Dec 14 10:49:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 10:49:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 10:49:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 10:49:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 10:49:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 10:49:40.000 [notice] Time to compute a consensus.
+Dec 14 10:49:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 10:49:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 10:49:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 10:49:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 10:49:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 10:49:40.000 [notice] Signature(s) posted.
+Dec 14 10:49:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 10:49:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 10:49:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 10:49:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 10:49:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 10:49:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 10:49:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 10:49:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 10:49:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 10:50:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 10:50:00.000 [notice] Published ns consensus
+Dec 14 10:50:00.000 [notice] Published microdesc consensus
+Dec 14 10:54:20.000 [notice] Time to vote.
+Dec 14 10:54:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 10:55:00: consensus_set=1, last_interval=300
+Dec 14 10:54:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 10:54:20.000 [notice] Vote posted.
+Dec 14 10:54:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 10:54:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 10:54:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 10:54:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 10:54:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 10:54:40.000 [notice] Time to compute a consensus.
+Dec 14 10:54:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 10:54:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 10:54:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 10:54:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 10:54:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 10:54:40.000 [notice] Signature(s) posted.
+Dec 14 10:54:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 10:54:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 10:54:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 10:54:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 10:54:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 10:54:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 10:54:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 10:54:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 10:54:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 10:55:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 10:55:00.000 [notice] Published ns consensus
+Dec 14 10:55:00.000 [notice] Published microdesc consensus
+Dec 14 10:59:20.000 [notice] Time to vote.
+Dec 14 10:59:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:00:00: consensus_set=1, last_interval=300
+Dec 14 10:59:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 10:59:20.000 [notice] Vote posted.
+Dec 14 10:59:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 10:59:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 10:59:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 10:59:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 10:59:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 10:59:40.000 [notice] Time to compute a consensus.
+Dec 14 10:59:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 10:59:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 10:59:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 10:59:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 10:59:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 10:59:40.000 [notice] Signature(s) posted.
+Dec 14 10:59:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 10:59:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 10:59:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 10:59:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 10:59:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 10:59:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 10:59:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 10:59:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 10:59:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:00:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:00:00.000 [notice] Published ns consensus
+Dec 14 11:00:00.000 [notice] Published microdesc consensus
+Dec 14 11:04:20.000 [notice] Time to vote.
+Dec 14 11:04:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:05:00: consensus_set=1, last_interval=300
+Dec 14 11:04:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:04:20.000 [notice] Vote posted.
+Dec 14 11:04:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:04:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:04:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:04:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:04:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:04:40.000 [notice] Time to compute a consensus.
+Dec 14 11:04:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:04:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:04:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:04:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:04:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:04:40.000 [notice] Signature(s) posted.
+Dec 14 11:04:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:04:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:04:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:04:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:04:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:04:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:04:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:04:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:04:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:05:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:05:00.000 [notice] Published ns consensus
+Dec 14 11:05:00.000 [notice] Published microdesc consensus
+Dec 14 11:09:20.000 [notice] Time to vote.
+Dec 14 11:09:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:10:00: consensus_set=1, last_interval=300
+Dec 14 11:09:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:09:20.000 [notice] Vote posted.
+Dec 14 11:09:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:09:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:09:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:09:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:09:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:09:40.000 [notice] Time to compute a consensus.
+Dec 14 11:09:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:09:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:09:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:09:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:09:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:09:40.000 [notice] Signature(s) posted.
+Dec 14 11:09:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:09:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:09:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:09:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:09:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:09:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:09:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:09:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:09:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:10:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:10:00.000 [notice] Published ns consensus
+Dec 14 11:10:00.000 [notice] Published microdesc consensus
+Dec 14 11:14:20.000 [notice] Time to vote.
+Dec 14 11:14:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:15:00: consensus_set=1, last_interval=300
+Dec 14 11:14:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:14:20.000 [notice] Vote posted.
+Dec 14 11:14:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:14:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:14:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:14:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:14:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:14:40.000 [notice] Time to compute a consensus.
+Dec 14 11:14:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:14:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:14:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:14:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:14:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:14:40.000 [notice] Signature(s) posted.
+Dec 14 11:14:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:14:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:14:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:14:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:14:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:14:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:14:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:14:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:14:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:15:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:15:00.000 [notice] Published ns consensus
+Dec 14 11:15:00.000 [notice] Published microdesc consensus
+Dec 14 11:19:20.000 [notice] Time to vote.
+Dec 14 11:19:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:20:00: consensus_set=1, last_interval=300
+Dec 14 11:19:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:19:20.000 [notice] Vote posted.
+Dec 14 11:19:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:19:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:19:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:19:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:19:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:19:40.000 [notice] Time to compute a consensus.
+Dec 14 11:19:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:19:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:19:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:19:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:19:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:19:40.000 [notice] Signature(s) posted.
+Dec 14 11:19:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:19:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:19:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:19:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:19:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:19:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:19:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:19:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:19:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:20:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:20:00.000 [notice] Published ns consensus
+Dec 14 11:20:00.000 [notice] Published microdesc consensus
+Dec 14 11:24:20.000 [notice] Time to vote.
+Dec 14 11:24:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:25:00: consensus_set=1, last_interval=300
+Dec 14 11:24:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:24:20.000 [notice] Vote posted.
+Dec 14 11:24:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:24:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:24:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:24:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:24:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:24:40.000 [notice] Time to compute a consensus.
+Dec 14 11:24:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:24:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:24:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:24:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:24:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:24:40.000 [notice] Signature(s) posted.
+Dec 14 11:24:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:24:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:24:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:24:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:24:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:24:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:24:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:24:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:24:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:25:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:25:00.000 [notice] Published ns consensus
+Dec 14 11:25:00.000 [notice] Published microdesc consensus
+Dec 14 11:29:20.000 [notice] Time to vote.
+Dec 14 11:29:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:30:00: consensus_set=1, last_interval=300
+Dec 14 11:29:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:29:20.000 [notice] Vote posted.
+Dec 14 11:29:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:29:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:29:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:29:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:29:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:29:40.000 [notice] Time to compute a consensus.
+Dec 14 11:29:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:29:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:29:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:29:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:29:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:29:40.000 [notice] Signature(s) posted.
+Dec 14 11:29:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:29:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:29:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:29:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:29:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:29:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:29:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:29:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:29:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:30:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:30:00.000 [notice] Published ns consensus
+Dec 14 11:30:00.000 [notice] Published microdesc consensus
+Dec 14 11:34:20.000 [notice] Time to vote.
+Dec 14 11:34:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:35:00: consensus_set=1, last_interval=300
+Dec 14 11:34:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:34:20.000 [notice] Vote posted.
+Dec 14 11:34:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:34:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:34:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:34:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:34:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:34:40.000 [notice] Time to compute a consensus.
+Dec 14 11:34:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:34:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:34:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:34:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:34:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:34:40.000 [notice] Signature(s) posted.
+Dec 14 11:34:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:34:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:34:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:34:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:34:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:34:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:34:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:34:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:34:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:35:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:35:00.000 [notice] Published ns consensus
+Dec 14 11:35:00.000 [notice] Published microdesc consensus
+Dec 14 11:39:20.000 [notice] Time to vote.
+Dec 14 11:39:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:40:00: consensus_set=1, last_interval=300
+Dec 14 11:39:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:39:20.000 [notice] Vote posted.
+Dec 14 11:39:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:39:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:39:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:39:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:39:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:39:40.000 [notice] Time to compute a consensus.
+Dec 14 11:39:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:39:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:39:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:39:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:39:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:39:40.000 [notice] Signature(s) posted.
+Dec 14 11:39:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:39:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:39:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:39:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:39:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:39:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:39:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:39:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:39:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:40:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:40:00.000 [notice] Published ns consensus
+Dec 14 11:40:00.000 [notice] Published microdesc consensus
+Dec 14 11:44:20.000 [notice] Time to vote.
+Dec 14 11:44:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:45:00: consensus_set=1, last_interval=300
+Dec 14 11:44:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:44:20.000 [notice] Vote posted.
+Dec 14 11:44:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:44:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:44:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:44:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:44:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:44:40.000 [notice] Time to compute a consensus.
+Dec 14 11:44:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:44:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:44:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:44:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:44:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:44:40.000 [notice] Signature(s) posted.
+Dec 14 11:44:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:44:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:44:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:44:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:44:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:44:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:44:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:44:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:44:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:45:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:45:00.000 [notice] Published ns consensus
+Dec 14 11:45:00.000 [notice] Published microdesc consensus
+Dec 14 11:49:20.000 [notice] Time to vote.
+Dec 14 11:49:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:50:00: consensus_set=1, last_interval=300
+Dec 14 11:49:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:49:20.000 [notice] Vote posted.
+Dec 14 11:49:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:49:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:49:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:49:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:49:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:49:40.000 [notice] Time to compute a consensus.
+Dec 14 11:49:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:49:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:49:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:49:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:49:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:49:40.000 [notice] Signature(s) posted.
+Dec 14 11:49:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:49:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:49:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:49:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:49:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:49:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:49:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:49:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:49:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:50:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:50:00.000 [notice] Published ns consensus
+Dec 14 11:50:00.000 [notice] Published microdesc consensus
+Dec 14 11:54:20.000 [notice] Time to vote.
+Dec 14 11:54:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 11:55:00: consensus_set=1, last_interval=300
+Dec 14 11:54:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:54:20.000 [notice] Vote posted.
+Dec 14 11:54:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:54:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:54:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:54:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:54:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:54:40.000 [notice] Time to compute a consensus.
+Dec 14 11:54:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:54:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:54:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:54:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:54:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:54:40.000 [notice] Signature(s) posted.
+Dec 14 11:54:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:54:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:54:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:54:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:54:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:54:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:54:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:54:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:54:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 11:55:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 11:55:00.000 [notice] Published ns consensus
+Dec 14 11:55:00.000 [notice] Published microdesc consensus
+Dec 14 11:59:20.000 [notice] Time to vote.
+Dec 14 11:59:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:00:00: consensus_set=1, last_interval=300
+Dec 14 11:59:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 11:59:20.000 [notice] Vote posted.
+Dec 14 11:59:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 11:59:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 11:59:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 11:59:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 11:59:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 11:59:40.000 [notice] Time to compute a consensus.
+Dec 14 11:59:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:59:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:59:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 11:59:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 11:59:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 11:59:40.000 [notice] Signature(s) posted.
+Dec 14 11:59:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 11:59:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 11:59:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 11:59:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 11:59:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 11:59:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 11:59:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 11:59:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 11:59:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:00:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:00:00.000 [notice] Published ns consensus
+Dec 14 12:00:00.000 [notice] Published microdesc consensus
+Dec 14 12:04:20.000 [notice] Time to vote.
+Dec 14 12:04:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:05:00: consensus_set=1, last_interval=300
+Dec 14 12:04:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:04:20.000 [notice] Vote posted.
+Dec 14 12:04:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:04:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:04:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:04:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:04:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:04:40.000 [notice] Time to compute a consensus.
+Dec 14 12:04:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:04:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:04:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:04:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:04:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:04:40.000 [notice] Signature(s) posted.
+Dec 14 12:04:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:04:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:04:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:04:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:04:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:04:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:04:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 12:04:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 12:04:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:05:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:05:00.000 [notice] Published ns consensus
+Dec 14 12:05:00.000 [notice] Published microdesc consensus
+Dec 14 12:09:20.000 [notice] Time to vote.
+Dec 14 12:09:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:10:00: consensus_set=1, last_interval=300
+Dec 14 12:09:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:09:20.000 [notice] Vote posted.
+Dec 14 12:09:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:09:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:09:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:09:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:09:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:09:40.000 [notice] Time to compute a consensus.
+Dec 14 12:09:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:09:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:09:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:09:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:09:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:09:40.000 [notice] Signature(s) posted.
+Dec 14 12:09:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:09:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:09:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:09:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:09:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:09:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:09:40.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 12:09:40.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 12:09:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:10:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:10:00.000 [notice] Published ns consensus
+Dec 14 12:10:00.000 [notice] Published microdesc consensus
+Dec 14 12:14:20.000 [notice] Time to vote.
+Dec 14 12:14:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:15:00: consensus_set=1, last_interval=300
+Dec 14 12:14:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:14:20.000 [notice] Vote posted.
+Dec 14 12:14:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:14:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:14:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:14:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:14:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:14:40.000 [notice] Time to compute a consensus.
+Dec 14 12:14:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:14:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:14:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:14:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:14:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:14:40.000 [notice] Signature(s) posted.
+Dec 14 12:14:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:14:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:14:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:14:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:14:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:14:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:14:41.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 12:14:41.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 12:14:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:15:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:15:00.000 [notice] Published ns consensus
+Dec 14 12:15:00.000 [notice] Published microdesc consensus
+Dec 14 12:19:20.000 [notice] Time to vote.
+Dec 14 12:19:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:20:00: consensus_set=1, last_interval=300
+Dec 14 12:19:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:19:20.000 [notice] Vote posted.
+Dec 14 12:19:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:19:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:19:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:19:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:19:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:19:40.000 [notice] Time to compute a consensus.
+Dec 14 12:19:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:19:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:19:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:19:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:19:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:19:40.000 [notice] Signature(s) posted.
+Dec 14 12:19:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:19:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:19:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:19:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:19:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:19:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:19:41.000 [notice] Got a signature from 10.5.1.10. Adding it to the pending consensus.
+Dec 14 12:19:41.000 [notice] Added a signature for da1 from 10.5.1.10.
+Dec 14 12:19:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:20:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:20:00.000 [notice] Published ns consensus
+Dec 14 12:20:00.000 [notice] Published microdesc consensus
+Dec 14 12:24:20.000 [notice] Time to vote.
+Dec 14 12:24:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:25:00: consensus_set=1, last_interval=300
+Dec 14 12:24:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:24:20.000 [notice] Vote posted.
+Dec 14 12:24:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:24:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:24:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:24:21.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:24:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:24:40.000 [notice] Got a signature from 10.5.1.10. Queuing it for the next consensus.
+Dec 14 12:24:40.000 [notice] Time to compute a consensus.
+Dec 14 12:24:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:24:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:24:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:24:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:24:40.000 [notice] Added a signature for da1 from pending.
+Dec 14 12:24:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:24:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:24:40.000 [notice] Added 2 pending signatures while building consensus.
+Dec 14 12:24:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:24:40.000 [notice] Signature(s) posted.
+Dec 14 12:24:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:24:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:24:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:24:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:24:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:25:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:25:00.000 [notice] Published ns consensus
+Dec 14 12:25:00.000 [notice] Published microdesc consensus
+Dec 14 12:29:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:29:20.000 [notice] Time to vote.
+Dec 14 12:29:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:30:00: consensus_set=1, last_interval=300
+Dec 14 12:29:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:29:20.000 [notice] Vote posted.
+Dec 14 12:29:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:29:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:29:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:29:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:29:40.000 [notice] Got a signature from 10.5.1.10. Queuing it for the next consensus.
+Dec 14 12:29:40.000 [notice] Time to compute a consensus.
+Dec 14 12:29:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:29:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:29:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:29:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:29:40.000 [notice] Added a signature for da1 from pending.
+Dec 14 12:29:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:29:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:29:40.000 [notice] Added 2 pending signatures while building consensus.
+Dec 14 12:29:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:29:40.000 [notice] Signature(s) posted.
+Dec 14 12:29:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:29:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:29:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:29:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:29:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:30:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:30:00.000 [notice] Published ns consensus
+Dec 14 12:30:00.000 [notice] Published microdesc consensus
+Dec 14 12:34:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:34:20.000 [notice] Time to vote.
+Dec 14 12:34:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:35:00: consensus_set=1, last_interval=300
+Dec 14 12:34:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:34:20.000 [notice] Vote posted.
+Dec 14 12:34:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:34:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:34:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:34:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:34:40.000 [notice] Got a signature from 10.5.1.10. Queuing it for the next consensus.
+Dec 14 12:34:40.000 [notice] Time to compute a consensus.
+Dec 14 12:34:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:34:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:34:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:34:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:34:40.000 [notice] Added a signature for da1 from pending.
+Dec 14 12:34:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:34:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:34:40.000 [notice] Added 2 pending signatures while building consensus.
+Dec 14 12:34:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:34:40.000 [notice] Signature(s) posted.
+Dec 14 12:34:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:34:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:34:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:34:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:34:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:35:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:35:00.000 [notice] Published ns consensus
+Dec 14 12:35:00.000 [notice] Published microdesc consensus
+Dec 14 12:39:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:39:20.000 [notice] Time to vote.
+Dec 14 12:39:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:40:00: consensus_set=1, last_interval=300
+Dec 14 12:39:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:39:20.000 [notice] Vote posted.
+Dec 14 12:39:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:39:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:39:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:39:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:39:40.000 [notice] Got a signature from 10.5.1.10. Queuing it for the next consensus.
+Dec 14 12:39:40.000 [notice] Time to compute a consensus.
+Dec 14 12:39:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:39:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:39:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:39:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:39:40.000 [notice] Added a signature for da1 from pending.
+Dec 14 12:39:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:39:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:39:40.000 [notice] Added 2 pending signatures while building consensus.
+Dec 14 12:39:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:39:40.000 [notice] Signature(s) posted.
+Dec 14 12:39:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:39:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:39:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:39:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:39:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:40:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:40:00.000 [notice] Published ns consensus
+Dec 14 12:40:00.000 [notice] Published microdesc consensus
+Dec 14 12:44:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:44:20.000 [notice] Time to vote.
+Dec 14 12:44:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:45:00: consensus_set=1, last_interval=300
+Dec 14 12:44:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:44:20.000 [notice] Vote posted.
+Dec 14 12:44:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:44:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:44:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:44:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:44:40.000 [notice] Got a signature from 10.5.1.10. Queuing it for the next consensus.
+Dec 14 12:44:40.000 [notice] Time to compute a consensus.
+Dec 14 12:44:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:44:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:44:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:44:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:44:40.000 [notice] Added a signature for da1 from pending.
+Dec 14 12:44:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:44:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:44:40.000 [notice] Added 2 pending signatures while building consensus.
+Dec 14 12:44:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:44:40.000 [notice] Signature(s) posted.
+Dec 14 12:44:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:44:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:44:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:44:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:44:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:45:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:45:00.000 [notice] Published ns consensus
+Dec 14 12:45:00.000 [notice] Published microdesc consensus
+Dec 14 12:49:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:49:20.000 [notice] Time to vote.
+Dec 14 12:49:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:50:00: consensus_set=1, last_interval=300
+Dec 14 12:49:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:49:20.000 [notice] Vote posted.
+Dec 14 12:49:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:49:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:49:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:49:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:49:40.000 [notice] Got a signature from 10.5.1.10. Queuing it for the next consensus.
+Dec 14 12:49:40.000 [notice] Time to compute a consensus.
+Dec 14 12:49:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:49:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:49:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:49:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:49:40.000 [notice] Added a signature for da1 from pending.
+Dec 14 12:49:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:49:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:49:40.000 [notice] Added 2 pending signatures while building consensus.
+Dec 14 12:49:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:49:40.000 [notice] Signature(s) posted.
+Dec 14 12:49:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:49:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:49:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:49:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:49:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:50:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:50:00.000 [notice] Published ns consensus
+Dec 14 12:50:00.000 [notice] Published microdesc consensus
+Dec 14 12:54:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:54:20.000 [notice] Time to vote.
+Dec 14 12:54:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 12:55:00: consensus_set=1, last_interval=300
+Dec 14 12:54:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:54:20.000 [notice] Vote posted.
+Dec 14 12:54:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:54:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:54:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:54:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:54:40.000 [notice] Got a signature from 10.5.1.10. Queuing it for the next consensus.
+Dec 14 12:54:40.000 [notice] Time to compute a consensus.
+Dec 14 12:54:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:54:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:54:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:54:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:54:40.000 [notice] Added a signature for da1 from pending.
+Dec 14 12:54:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:54:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:54:40.000 [notice] Added 2 pending signatures while building consensus.
+Dec 14 12:54:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:54:40.000 [notice] Signature(s) posted.
+Dec 14 12:54:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:54:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:54:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:54:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:54:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 12:55:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 12:55:00.000 [notice] Published ns consensus
+Dec 14 12:55:00.000 [notice] Published microdesc consensus
+Dec 14 12:59:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 12:59:20.000 [notice] Time to vote.
+Dec 14 12:59:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 13:00:00: consensus_set=1, last_interval=300
+Dec 14 12:59:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 12:59:20.000 [notice] Vote posted.
+Dec 14 12:59:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 12:59:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 12:59:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 12:59:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 12:59:40.000 [notice] Got a signature from 10.5.1.10. Queuing it for the next consensus.
+Dec 14 12:59:40.000 [notice] Time to compute a consensus.
+Dec 14 12:59:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:59:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:59:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 12:59:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 12:59:40.000 [notice] Added a signature for da1 from pending.
+Dec 14 12:59:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 12:59:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 12:59:40.000 [notice] Added 2 pending signatures while building consensus.
+Dec 14 12:59:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 12:59:40.000 [notice] Signature(s) posted.
+Dec 14 12:59:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 12:59:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 12:59:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 12:59:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 12:59:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 13:00:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 13:00:00.000 [notice] Published ns consensus
+Dec 14 13:00:00.000 [notice] Published microdesc consensus
+Dec 14 13:04:20.000 [notice] da1 posted a vote to me from 10.5.1.10.
+Dec 14 13:04:20.000 [notice] Time to vote.
+Dec 14 13:04:20.000 [notice] Choosing valid-after time in vote as 2026-12-14 13:05:00: consensus_set=1, last_interval=300
+Dec 14 13:04:20.000 [notice] Retrieved da2's vote from self.
+Dec 14 13:04:20.000 [notice] Vote posted.
+Dec 14 13:04:20.000 [notice] Uploaded my vote to dirserver 10.5.1.10:80
+Dec 14 13:04:20.000 [notice] Uploaded my vote to dirserver 10.5.1.12:80
+Dec 14 13:04:20.000 [notice] da3 posted a vote to me from 10.5.1.12.
+Dec 14 13:04:30.000 [notice] Time to fetch any votes that we're missing.
+Dec 14 13:04:40.000 [notice] Got a signature from 10.5.1.10. Queuing it for the next consensus.
+Dec 14 13:04:40.000 [notice] Time to compute a consensus.
+Dec 14 13:04:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 13:04:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 13:04:40.000 [notice] Computed bandwidth weights for Case 3a (E scarce) with v10: G=797 M=1 E=1 D=55 T=854
+Dec 14 13:04:40.000 [notice] Bandwidth-weight Case 3a (E scarce) is verified and valid.
+Dec 14 13:04:40.000 [notice] Added a signature for da1 from pending.
+Dec 14 13:04:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-ns.
+Dec 14 13:04:40.000 [notice] Exported consensus transparency file /var/lib/tor/.tor/consensus-transparency-microdesc.
+Dec 14 13:04:40.000 [notice] Added 2 pending signatures while building consensus.
+Dec 14 13:04:40.000 [notice] Consensus computed; uploading signature(s)
+Dec 14 13:04:40.000 [notice] Signature(s) posted.
+Dec 14 13:04:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.12:80
+Dec 14 13:04:40.000 [notice] Uploaded signature(s) to dirserver 10.5.1.10:80
+Dec 14 13:04:40.000 [notice] Got a signature from 10.5.1.12. Adding it to the pending consensus.
+Dec 14 13:04:40.000 [notice] Added a signature for da3 from 10.5.1.12.
+Dec 14 13:04:50.000 [notice] Time to fetch any signatures that we're missing.
+Dec 14 13:05:00.000 [notice] Time to publish the consensus and discard old votes
+Dec 14 13:05:00.000 [notice] Published ns consensus
+Dec 14 13:05:00.000 [notice] Published microdesc consensus
+Dec 14 13:05:41.000 [notice] Catching signal TERM, exiting cleanly.

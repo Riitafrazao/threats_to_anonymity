@@ -16,7 +16,8 @@ python3 "$root/scripts/generate_shadow_experiment.py" --clients "$clients" --see
 cd "$root/shadow"
 rm -rf shadow.data
 echo "Running Shadow (log in shadow/shadow.log)..."
-shadow --template-directory shadow.data.template shadow.yaml > shadow.log
+shadow --template-directory shadow.data.template shadow.yaml > shadow.log 2> shadow.err
+tail -1 shadow.err
 
 for host in shadow.data/hosts/client-*; do
     ok=$(grep -c stream-success "$host"/tgen.*.stdout || true)

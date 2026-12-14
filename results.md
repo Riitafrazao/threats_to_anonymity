@@ -48,7 +48,7 @@ All 500 fetches succeeded. Each exit trace has 225 packets (25 fetches × 9). Cl
 
 ### tornettools capture setup
 
-[scripts/run_tornet_experiment.sh](scripts/run_tornet_experiment.sh) does every step:
+[scripts/run_tornet_experiment.sh](scripts/run_tornet_experiment.sh) does every step (with `--regenerate`), and the resulting network is committed in [tornet/](tornet/):
 
 1. **Data:** the October 2026 consensuses (738), server descriptors (511,142) and user statistics from Tor Metrics, and the CCS 2018 Tor traffic models. 11,221 relays were seen during the month, with a median of 9,112 online.
 2. **`tornettools stage`** and **`tornettools generate --network_scale 0.01`**, seed 1. This gives 91 relays (27 of them exits) with real relay bandwidths and positions, 3 directory authorities, 100 TGen clients that make the background traffic of about 7,500 users (14,900 exit circuits every 10 minutes), 10 servers and 10 perf clients.
@@ -207,14 +207,17 @@ The round trips differ between the two ends: on the client side they span the wh
 
 ## 6. How we checked the results
 
+The first rows come from [scripts/validate_results.py](scripts/validate_results.py), which redoes the analysis of all three captured datasets independently of the Rust code, with SciPy and NumPy. Its full output is in [results/validation.txt](results/validation.txt): 24 of 24 checks pass. The logs that show each network worked are in [logs/](logs/), with a `summary.txt` per network.
+
 | Check | Result |
 |---|---|
-| Our Pearson against **SciPy** `pearsonr` (the PDF suggests using a library), all 100 real pairs | Max difference 1.9 × 10⁻¹⁶ ✅ |
-| Our cross-correlation against a SciPy-based loop | Max difference 8.1 × 10⁻¹⁶ ✅ |
+| Our Pearson against **SciPy** `pearsonr` (the PDF suggests using a library), all 900 real pairs | Max difference 4.4 × 10⁻¹⁶ ✅ |
+| Our cross-correlation against a loop of SciPy `pearsonr` over the lags | Max difference 8.0 × 10⁻¹⁶ ✅ |
 | Our DTW against an independent NumPy implementation | Identical ✅ |
-| Top-1, TPR and FPR recomputed in Python from `docker_scores.csv` | Same as the reported numbers ✅ |
-| Every captured packet matches the PDF's `tcpdump` filters | 0 packets outside the filters in all 20 traces ✅ |
-| Each session contains exactly the 25 fetches of the PDF script | 25 HTTP GETs over 25 TCP connections per session ✅ |
+| Top-1, TPR and FPR recomputed from the scores | Same as the reported numbers, all 3 datasets ✅ |
+| Every captured packet matches the capture filter (Docker: the PDF's `tcpdump` filters; Shadow, tornettools: the same filters with the guard and server from `flows.csv`) | 0 packets outside the filters in all 100 traces ✅ |
+| Each session contains exactly 25 fetches | Docker: 25 HTTP GETs; Shadow and tornettools: 25 TCP connections per exit trace ✅ |
+| Cross-correlation over the PDF's full lag range 0…\|exit\|−\|client\| | Own exit first in 1/10 (Docker), 0/20 (Shadow), 2/20 (tornettools): same conclusion ✅ |
 | Synthetic results unchanged after adding real-data support | Same numbers as the committed files ✅ |
 | Shadow: our exit filter against `tcpdump -r` with the PDF-style filter | Same packet counts (225) ✅ |
 | Shadow: every client completed its 25 fetches | 500 / 500 `stream-success` ✅ |
@@ -251,6 +254,7 @@ These belong in the report's evaluation section.
 | Lab 7: captures + Pearson + cross-correlation on Docker traces | ✅ Done |
 | Lab 7: the same analysis on **Shadow** traces | ✅ Done: 20 simultaneous clients |
 | Lab 7: **tornettools** network (1% of Tor, October 2026 data) | ✅ Done: 20 measured clients among about 7,500 simulated users |
+| Reproducibility: configs, GraphML, scripts, PCAPs, ground truth, logs, versions, validation scripts | ✅ Done: see [REPRODUCING.md](REPRODUCING.md). The full captures of the 27 tornettools exits (2.5 GB) are on [Google Drive](https://drive.google.com/file/d/1CSYr1EGUCfsUvc8BQZVVoG28tnnVIACR/view?usp=drive_link). |
 | Part 1: better function (DTW), compared on the same traces | ✅ Done on Docker, Shadow and tornettools traces |
 | Part 1 deliverable: **README for the correlation function** (what it is, where it comes from) | ❌ Missing |
 | Part 2: chaff inserted into client PCAPs: random (Poisson), constant-rate, and one from the literature | ⚠️ Random padding is written and tested but nothing uses it; the other two are missing |
@@ -260,6 +264,8 @@ These belong in the report's evaluation section.
 | Report (ACM `acmart`, ≤ 8 pages) | ❌ Not started |
 
 ## Reproducing
+
+[REPRODUCING.md](REPRODUCING.md) has the versions, the parameters, where every file is, and the logs. In short:
 
 ```bash
 # 1. Build the images and start the Docker Tor network (Lab 6)
@@ -272,12 +278,16 @@ scripts/capture_tor_traffic.sh 10 25
 # 3. Run the Shadow experiment into data/pcaps/shadow/client-NN/ (about 30 s)
 scripts/run_shadow_experiment.sh 20 1
 
-# 4. Build the 1% network with tornettools, simulate it and cut the captures
-#    into data/pcaps/tornet/client-NN/ (about 1 hour, 8 GB of RAM is enough)
+# 4. Simulate the committed 1% tornettools network (tornet/) and cut the captures
+#    into data/pcaps/tornet/client-NN/ (about 35 min; 8 GB of RAM is enough).
+#    Add --regenerate to rebuild the network from the October 2026 Tor data first.
 scripts/run_tornet_experiment.sh
 
 # 5. Run every experiment (synthetic + Docker + Shadow + tornettools)
 cargo run --release
+
+# 6. Check the results independently with SciPy/NumPy
+~/.local/venvs/tornettools/bin/python scripts/validate_results.py
 ```
 
-Step 5 alone reproduces every number in this file from the PCAPs committed to the repo. It writes the `.csv` files in `results/` itself and prints everything else; the `.txt` files are sections of that printed output. Steps 1–2 make new Docker captures, which will give slightly different numbers. Step 3 gives exactly the same Shadow captures for the same seed. Step 4 makes new relay keys every time, so it gives a similar but not identical network.
+Step 5 alone reproduces every number in this file from the PCAPs committed to the repo. It writes the `.csv` files in `results/` itself and prints everything else; the `.txt` files are sections of that printed output. Steps 1–2 make new Docker captures, which will give slightly different numbers. Step 3 gives exactly the same Shadow captures for the same seed. Step 4 simulates the same committed network; with `--regenerate` it makes new relay keys, so it gives a similar but not identical network.

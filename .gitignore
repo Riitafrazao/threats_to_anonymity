@@ -11,3 +11,12 @@
 /shadow/shadow.log
 /shadow/time.txt
 __pycache__/
+/shadow/shadow.err
+
+# tornettools simulation output and the downloaded atlas (scripts/run_tornet_experiment.sh)
+/tornet/shadow.data/
+/tornet/shadow.log
+/tornet/shadow.err
+/tornet/time.txt
+/tornet/conf/atlas_v201801.shadow_v2.gml.xz
+!/logs/**/*.log
