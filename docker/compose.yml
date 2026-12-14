@@ -1,0 +1,61 @@
+# Private Tor test network. Images are built by scripts/setup_tor_network.sh.
+#   docker compose -f docker/compose.yml up -d
+#   docker compose -f docker/compose.yml down
+name: tor-testnet
+
+x-tor-node: &tor-node
+  restart: "no"
+
+services:
+  da-1:
+    <<: *tor-node
+    image: da-1
+    container_name: da-1
+    networks: { testing-tor: { ipv4_address: 10.5.1.10 } }
+
+  da-2:
+    <<: *tor-node
+    image: da-2
+    container_name: da-2
+    networks: { testing-tor: { ipv4_address: 10.5.1.11 } }
+
+  da-3:
+    <<: *tor-node
+    image: da-3
+    container_name: da-3
+    networks: { testing-tor: { ipv4_address: 10.5.1.12 } }
+
+  guard-1:
+    <<: *tor-node
+    image: guard-1
+    container_name: guard-1
+    networks: { testing-tor: { ipv4_address: 10.5.1.20 } }
+
+  middle-1:
+    <<: *tor-node
+    image: middle-1
+    container_name: middle-1
+    networks: { testing-tor: { ipv4_address: 10.5.1.21 } }
+
+  exit-1:
+    <<: *tor-node
+    image: exit-1
+    container_name: exit-1
+    networks: { testing-tor: { ipv4_address: 10.5.1.30 } }
+
+  web:
+    image: nginx
+    container_name: web
+    networks: { testing-tor: { ipv4_address: 10.5.1.50 } }
+
+  client-1:
+    <<: *tor-node
+    image: client-1
+    container_name: client-1
+    ports: ["9055:9050"]
+    networks: [testing-tor]
+    depends_on: [da-1, da-2, da-3, guard-1, middle-1, exit-1, web]
+
+networks:
+  testing-tor:
+    external: true
