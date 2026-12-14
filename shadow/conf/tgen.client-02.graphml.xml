@@ -1,0 +1,28 @@
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key attr.name="socksproxy" attr.type="string" for="node" id="d7" />
+  <key attr.name="peers" attr.type="string" for="node" id="d5" />
+  <key attr.name="sendsize" attr.type="string" for="node" id="d3" />
+  <key attr.name="recvsize" attr.type="string" for="node" id="d2" />
+  <key attr.name="count" attr.type="string" for="node" id="d1" />
+  <key attr.name="time" attr.type="string" for="node" id="d0" />
+  <graph edgedefault="directed">
+    <node id="start">
+      <data key="d5">server-02:80</data>
+      <data key="d7">localhost:9000</data>
+    </node>
+    <node id="stream">
+      <data key="d2">1 KiB</data>
+      <data key="d3">100 bytes</data>
+    </node>
+    <node id="end">
+      <data key="d1">25</data>
+    </node>
+    <node id="pause">
+      <data key="d0">200 milliseconds,210 milliseconds,220 milliseconds,230 milliseconds,240 milliseconds,250 milliseconds,260 milliseconds,270 milliseconds,280 milliseconds,290 milliseconds,300 milliseconds,310 milliseconds,320 milliseconds,330 milliseconds,340 milliseconds,350 milliseconds,360 milliseconds,370 milliseconds,380 milliseconds,390 milliseconds,400 milliseconds,410 milliseconds,420 milliseconds,430 milliseconds,440 milliseconds,450 milliseconds,460 milliseconds,470 milliseconds,480 milliseconds,490 milliseconds,500 milliseconds,510 milliseconds,520 milliseconds,530 milliseconds,540 milliseconds,550 milliseconds,560 milliseconds,570 milliseconds,580 milliseconds,590 milliseconds,600 milliseconds,610 milliseconds,620 milliseconds,630 milliseconds,640 milliseconds,650 milliseconds,660 milliseconds,670 milliseconds,680 milliseconds,690 milliseconds,700 milliseconds,710 milliseconds,720 milliseconds,730 milliseconds,740 milliseconds,750 milliseconds,760 milliseconds,770 milliseconds,780 milliseconds,790 milliseconds,800 milliseconds,810 milliseconds,820 milliseconds,830 milliseconds,840 milliseconds,850 milliseconds,860 milliseconds,870 milliseconds,880 milliseconds,890 milliseconds,900 milliseconds,910 milliseconds,920 milliseconds,930 milliseconds,940 milliseconds,950 milliseconds,960 milliseconds,970 milliseconds,980 milliseconds,990 milliseconds,1000 milliseconds</data>
+    </node>
+    <edge source="start" target="stream" />
+    <edge source="stream" target="end" />
+    <edge source="end" target="pause" />
+    <edge source="pause" target="start" />
+  </graph>
+</graphml>

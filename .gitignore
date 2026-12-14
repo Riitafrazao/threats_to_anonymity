@@ -5,3 +5,9 @@
 *.log
 *.out
 *.synctex.gz
+
+# Shadow simulation output (regenerate with scripts/run_shadow_experiment.sh)
+/shadow/shadow.data/
+/shadow/shadow.log
+/shadow/time.txt
+__pycache__/

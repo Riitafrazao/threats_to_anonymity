@@ -1,0 +1,48 @@
+=== Shadow Tor Network Captures (data/pcaps/shadow) ===
+client-01: 148 client IPATs, 224 exit IPATs
+client-02: 155 client IPATs, 224 exit IPATs
+client-03: 157 client IPATs, 224 exit IPATs
+client-04: 156 client IPATs, 224 exit IPATs
+client-05: 111 client IPATs, 224 exit IPATs
+client-06: 157 client IPATs, 224 exit IPATs
+client-07: 150 client IPATs, 224 exit IPATs
+client-08: 146 client IPATs, 224 exit IPATs
+client-09: 145 client IPATs, 224 exit IPATs
+client-10: 147 client IPATs, 224 exit IPATs
+client-11: 108 client IPATs, 224 exit IPATs
+client-12: 161 client IPATs, 224 exit IPATs
+client-13: 157 client IPATs, 224 exit IPATs
+client-14: 146 client IPATs, 224 exit IPATs
+client-15: 144 client IPATs, 224 exit IPATs
+client-16: 151 client IPATs, 224 exit IPATs
+client-17: 152 client IPATs, 224 exit IPATs
+client-18: 138 client IPATs, 224 exit IPATs
+client-19: 147 client IPATs, 224 exit IPATs
+client-20: 147 client IPATs, 224 exit IPATs
+
+=== Shadow Tor Network Sessions ===
+Total pairs: 400
+
+Method: Pearson
+Top-1 Accuracy: 0.00%
+Threshold: -0.0788 | TPR: 90.00% | FPR: 90.00%
+Threshold: -0.0478 | TPR: 75.00% | FPR: 69.74%
+Threshold: -0.0114 | TPR: 70.00% | FPR: 48.95%
+Threshold: 0.0244 | TPR: 35.00% | FPR: 30.00%
+Threshold: 0.0666 | TPR: 5.00% | FPR: 10.53%
+
+Method: Cross-Correlation
+Top-1 Accuracy: 0.00%
+Threshold: 0.0982 | TPR: 85.00% | FPR: 90.26%
+Threshold: 0.1220 | TPR: 80.00% | FPR: 69.47%
+Threshold: 0.1407 | TPR: 70.00% | FPR: 48.95%
+Threshold: 0.1589 | TPR: 35.00% | FPR: 30.00%
+Threshold: 0.1916 | TPR: 15.00% | FPR: 10.00%
+
+Method: DTW
+Top-1 Accuracy: 20.00%
+Threshold: 0.6321 | TPR: 100.00% | FPR: 89.47%
+Threshold: 0.6729 | TPR: 100.00% | FPR: 68.42%
+Threshold: 0.6944 | TPR: 90.00% | FPR: 47.89%
+Threshold: 0.7262 | TPR: 50.00% | FPR: 29.21%
+Threshold: 0.7527 | TPR: 25.00% | FPR: 9.47%

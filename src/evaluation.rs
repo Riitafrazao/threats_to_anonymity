@@ -371,16 +371,39 @@ pub fn evaluate_multiple_flows() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-const DOCKER_CAPTURES: &str = "data/pcaps/docker";
+// A set of client/exit captures from one of the Tor networks.
+pub struct Capture {
+    pub label: &'static str,
+    pub dir: &'static str,
+    pub scores: &'static str,
+}
 
-// Evaluates the flows captured from the Docker Tor network: each session's
-// client trace against every session's exit trace.
-pub fn evaluate_docker_flows() -> Result<(), Box<dyn std::error::Error>> {
-    let flows = load_captured_flows(Path::new(DOCKER_CAPTURES))?;
+pub const DOCKER: Capture = Capture {
+    label: "Docker",
+    dir: "data/pcaps/docker",
+    scores: "results/docker_scores.csv",
+};
+
+pub const SHADOW: Capture = Capture {
+    label: "Shadow",
+    dir: "data/pcaps/shadow",
+    scores: "results/shadow_scores.csv",
+};
+
+pub const TORNET: Capture = Capture {
+    label: "Tornettools 1%",
+    dir: "data/pcaps/tornet",
+    scores: "results/tornet_scores.csv",
+};
+
+// Evaluates the captured flows: each session's client trace against every
+// session's exit trace.
+pub fn evaluate_captured_flows(capture: &Capture) -> Result<(), Box<dyn std::error::Error>> {
+    let flows = load_captured_flows(Path::new(capture.dir))?;
 
     println!(
-        "\n=== Docker Tor Network Captures ({}) ===",
-        DOCKER_CAPTURES
+        "\n=== {} Tor Network Captures ({}) ===",
+        capture.label, capture.dir
     );
 
     flows.iter().for_each(|flow| {
@@ -396,27 +419,30 @@ pub fn evaluate_docker_flows() -> Result<(), Box<dyn std::error::Error>> {
     let exits: Vec<Vec<u64>> = flows.iter().map(|flow| flow.exit.clone()).collect();
 
     report_dataset(
-        "Docker Tor Network Sessions",
-        "results/docker_scores.csv",
+        &format!("{} Tor Network Sessions", capture.label),
+        capture.scores,
         &clients,
         &exits,
         Thresholds::Percentiles,
     )
 }
 
-// Compares the three methods session by session on the Docker captures:
-// each client against its own exit and against every other session's exit.
-// This is the real-traffic counterpart of the synthetic related/independent
+// Compares the three methods session by session on captured traffic: each
+// client against its own exit and against every other session's exit. This is
+// the real-traffic counterpart of the synthetic related/independent
 // experiments.
-pub fn evaluate_docker_sessions() -> Result<(), Box<dyn std::error::Error>> {
-    let flows = load_captured_flows(Path::new(DOCKER_CAPTURES))?;
+pub fn evaluate_captured_sessions(capture: &Capture) -> Result<(), Box<dyn std::error::Error>> {
+    let flows = load_captured_flows(Path::new(capture.dir))?;
 
     let clients: Vec<Vec<u64>> = flows.iter().map(|flow| flow.client.clone()).collect();
     let exits: Vec<Vec<u64>> = flows.iter().map(|flow| flow.exit.clone()).collect();
 
     let pairs = evaluate_pairs(&clients, &exits)?;
 
-    println!("\n=== Docker Sessions: True Exit vs Other Exits ===");
+    println!(
+        "\n=== {} Sessions: True Exit vs Other Exits ===",
+        capture.label
+    );
     println!("Score of the client's own exit / mean score of the other exits,");
     println!(
         "and the rank of the own exit among all {} exits.",
