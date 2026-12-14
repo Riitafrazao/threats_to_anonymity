@@ -107,3 +107,68 @@ fn test_latency_and_detection_time() {
             assert_eq!(detection_time, expected_detection);
         });
 }
+#[cfg(test)]
+mod combined_tests {
+    use super::*;
+    use crate::mix::Batch;
+
+    // Creates a synthetic batch with dummy messages.
+    fn prepare_batch() -> Batch {
+        let mut mix = ThresholdMix::new(5, 2).unwrap();
+
+        (0..5).find_map(|_| mix.receive()).unwrap()
+    }
+
+    // Models the release of a pending batch.
+    fn release_if_allowed(pending: &mut Option<Batch>, decision: ReleaseDecision) -> Option<Batch> {
+        match decision {
+            ReleaseDecision::Release => pending.take(),
+            _ => None,
+        }
+    }
+
+    #[test]
+    fn test_combined_normal_operation() {
+        let mut pending = Some(prepare_batch());
+
+        let status = check_heartbeat(0, Some(40), 60, 100).unwrap();
+
+        let released = release_if_allowed(&mut pending, release_decision(&status)).unwrap();
+
+        assert_eq!(released.original_count, 5);
+        assert_eq!(released.dummy_count, 2);
+        assert_eq!(released.total_messages(), 7);
+        assert_eq!(released.overhead_percent(), 40.0);
+        assert!(pending.is_none());
+    }
+
+    #[test]
+    fn test_combined_pending_heartbeat() {
+        let mut pending = Some(prepare_batch());
+
+        let status = check_heartbeat(0, None, 60, 100).unwrap();
+
+        let decision = release_decision(&status);
+
+        assert_eq!(decision, ReleaseDecision::Wait);
+
+        assert!(release_if_allowed(&mut pending, decision).is_none());
+
+        assert!(pending.is_some());
+    }
+
+    #[test]
+    fn test_combined_missing_heartbeat() {
+        let mut pending = Some(prepare_batch());
+
+        let status = check_heartbeat(0, None, 120, 100).unwrap();
+
+        let decision = release_decision(&status);
+
+        assert_eq!(decision, ReleaseDecision::HoldAndAlert);
+
+        assert!(release_if_allowed(&mut pending, decision).is_none());
+
+        assert!(pending.is_some());
+    }
+}
