@@ -132,17 +132,17 @@ pub fn evaluate_correlation_methods() -> Result<(), &'static str> {
 }
 const FLOW_COUNT: usize = 20;
 
-const METHODS: [&str; 3] = ["Pearson", "Cross-Correlation", "DTW"];
+pub(crate) const METHODS: [&str; 3] = ["Pearson", "Cross-Correlation", "DTW"];
 
 // Stores the scores obtained for a client-exit pair.
-struct PairScore {
-    client: usize,
-    exit: usize,
-    scores: [f64; 3],
+pub(crate) struct PairScore {
+    pub(crate) client: usize,
+    pub(crate) exit: usize,
+    pub(crate) scores: [f64; 3],
 }
 
 impl PairScore {
-    fn is_matching(&self) -> bool {
+    pub(crate) fn is_matching(&self) -> bool {
         self.client == self.exit
     }
 }
@@ -154,7 +154,7 @@ fn min_overlap(x: &[u64], y: &[u64]) -> usize {
 }
 
 // Compares every client against every exit.
-fn evaluate_pairs(
+pub(crate) fn evaluate_pairs(
     clients: &[Vec<u64>],
     exits: &[Vec<u64>],
 ) -> Result<Vec<PairScore>, &'static str> {
@@ -206,7 +206,7 @@ fn classification_rates(pairs: &[PairScore], method: usize, threshold: f64) -> (
 }
 
 // Measures how often the true exit receives the unique highest score.
-fn top1_accuracy(pairs: &[PairScore], method: usize) -> f64 {
+pub(crate) fn top1_accuracy(pairs: &[PairScore], method: usize) -> f64 {
     let matching = pairs.iter().filter(|pair| pair.is_matching());
 
     let total = matching.clone().count();

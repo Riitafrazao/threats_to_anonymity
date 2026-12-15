@@ -20,3 +20,6 @@ __pycache__/
 /tornet/*time.txt
 /tornet/conf/atlas_v201801.shadow_v2.gml.xz
 !/logs/**/*.log
+
+# Padded client PCAPs (deterministic; regenerate with: cargo run --release -- capture-padding)
+/data/pcaps/padded/

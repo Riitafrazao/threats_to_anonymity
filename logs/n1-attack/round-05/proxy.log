@@ -1,0 +1,20 @@
+14:42:03  [PROXY]  INFO     Proxy listening on 127.0.0.1:9001
+14:42:03  [PROXY]  INFO     Forwarding to mix at 127.0.0.1:9000
+14:42:03  [PROXY]  INFO     Batch listener registered with mix
+14:42:03  [PROXY]  INFO     Attack server at http://127.0.0.1:8080
+14:42:03  [PROXY]  INFO     Waiting for connections…
+14:42:04  [PROXY]  INFO     INTERCEPT  from='dave'  to='frank'
+14:42:04  [PROXY]  INFO     → DROP     from='dave'
+14:42:04  [PROXY]  INFO     INTERCEPT  from='carol'  to='frank'
+14:42:04  [PROXY]  INFO     → DROP     from='carol'
+14:42:04  [PROXY]  INFO     INTERCEPT  from='alice'  to='bob'
+14:42:04  [PROXY]  INFO     → FORWARD  from='alice'
+14:42:04  [PROXY]  INFO     Batch #1 received (5 messages) — notifying attack server
+14:42:04  [PROXY]  INFO     INTERCEPT  from='eve'  to='frank'
+14:42:04  [PROXY]  INFO     → FORWARD  from='eve'
+14:42:05  [PROXY]  INFO     INTERCEPT  from='grace'  to='carol'
+14:42:05  [PROXY]  INFO     → FORWARD  from='grace'
+14:42:05  [PROXY]  INFO     INTERCEPT  from='frank'  to='grace'
+14:42:05  [PROXY]  INFO     → FORWARD  from='frank'
+14:42:05  [PROXY]  INFO     INTERCEPT  from='bob'  to='dave'
+14:42:05  [PROXY]  INFO     → FORWARD  from='bob'

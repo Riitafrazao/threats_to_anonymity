@@ -1,0 +1,8 @@
+[bob] Waiting for next batch from mix at 127.0.0.1:9000…
+[bob] Batch arrived — 5 messages total, 5 addressed to you.
+
+  → YOU  from='carol'       to='bob'         body='hello from carol'
+  → YOU  from='eve'         to='bob'         body='hello from eve'
+  → YOU  from='dave'        to='bob'         body='hello from dave'
+  → YOU  from='alice'       to='bob'         body='hello from alice'
+  → YOU  from='frank'       to='bob'         body='hello from frank'

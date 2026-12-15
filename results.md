@@ -221,6 +221,20 @@ All three are close to chance here (1 in 20). Cross-correlation's mean score sti
 
 Full output: [results/tornet_markov_session_comparison.txt](results/tornet_markov_session_comparison.txt), [results/tornet_markov_flow_evaluation.txt](results/tornet_markov_flow_evaluation.txt), [results/tornet_markov_scores.csv](results/tornet_markov_scores.csv).
 
+## 4d. Padding the captured client PCAPs (Part 2)
+
+Chaff was inserted into the client PCAPs of Docker, Shadow and tornettools (curl-like traffic) with three strategies at 16 settings. Each padded client trace was correlated with the unmodified exit trace, because in Tor the guard drops the client's padding. The strategies, the code and the full discussion are in [PADDING.md](PADDING.md); the plots are in [results/plots/](results/plots/).
+
+| DTW (the only method that worked unpadded) | Docker | Shadow | tornettools |
+|---|---|---|---|
+| Unpadded: top-1 / AUC | 100% / 0.96 | 20% / 0.71 | 15% / 0.73 |
+| Random padding, 50% overhead | 30% / 0.54 | 30% / 0.72 | 35% / 0.73 |
+| Random padding, 200% overhead | 10% / 0.53 | 5% / 0.60 | 5% / 0.53 |
+| Adaptive padding, ≈ 30–40% overhead | 20% / 0.53 | 5% / 0.63 | 5% / 0.62 |
+| Constant-rate, 100 ms slots | 10% / 0.51 (34% overhead, +0.30 s per packet) | 5% / 0.52 (107%, +0.12 s) | 5% / 0.54 (123%, +0.19 s) |
+
+Adaptive padding defeats DTW with the least bandwidth, because it fills exactly the gaps DTW relies on. Constant-rate padding defeats all three methods at any overhead, but delays real packets. Random padding needs about 200% overhead in the simulated networks. Pearson and cross-correlation were already near chance without padding and stay there. Full table: [results/capture_padding_evaluation.txt](results/capture_padding_evaluation.txt).
+
 ## 5. Why the methods behave this way
 
 What links a client to its exit is the **pattern of pauses between fetches**. Both ends see the same pauses, but **at different positions** in the sequence. Session 01, gaps longer than 150 ms:
@@ -272,7 +286,9 @@ The first rows come from [scripts/validate_results.py](scripts/validate_results.
 | tornettools Markov: Shadow completed with no failed processes; all 20 measured clients sent traffic | 1,728 streams, 0 errors ✅ |
 | Shadow results unchanged after generalising the extractor | Byte-identical PCAPs ✅ |
 | Docker results unchanged after adding Shadow support | Same output ✅ |
-| Unit tests (after merging Beatriz's Lab 8 and padding work) | 96 pass, 1 ignored (a PCAP generator run on demand) ✅ |
+| Unit tests (after merging Beatriz's Lab 8 and padding work) | 98 pass, 1 ignored (a PCAP generator run on demand) ✅ |
+| Padding of the captures: deterministic, and timestamps in order | Re-running gives identical output; the code rejects out-of-order padded traces and checks every real packet is kept ✅ |
+| Lab 8: N-1 attack with the course's mix and proxy | 10 / 10 rounds identify the victim's recipient; logs of every component in [logs/n1-attack/](logs/n1-attack/) ✅ |
 | Lab 6 network | All 6 relays in the consensus with the expected flags; the client's traffic goes guard1 → middle1 → exit1 ✅ |
 
 ## 7. Limitations and differences from the PDF
@@ -316,12 +332,13 @@ These belong in the report's evaluation section.
 | Reproducibility: configs, GraphML, scripts, PCAPs, ground truth, logs, versions, validation scripts | ✅ Done: see [REPRODUCING.md](REPRODUCING.md). The full captures of the 27 tornettools exits (2.5 GB) are on [Google Drive](https://drive.google.com/file/d/1CSYr1EGUCfsUvc8BQZVVoG28tnnVIACR/view?usp=drive_link). |
 | Part 1: better function (DTW), compared on the same traces | ✅ Done on Docker, Shadow and tornettools traces (both kinds of traffic) |
 | Part 1 deliverable: **README for the correlation function** (what it is, where it comes from) | ❌ Missing |
-| Part 2: chaff inserted into client PCAPs: random, constant-rate, and one from the literature | ⚠️ Beatriz: random, constant-rate and adaptive padding with their evaluation ([src/padding.rs](src/padding.rs), [results/padding_experiment.txt](results/padding_experiment.txt)), so far on **synthetic** flows. Applying them to the captured PCAPs (Docker/Shadow/tornettools) is still open. |
-| Part 2: overhead vs attack effectiveness **plots**, all 3 methods | ❌ No plots in the repo yet (the numbers are in [results/padding_evaluation.csv](results/padding_evaluation.csv)) |
-| Part 2 deliverable: **README describing each padding strategy** | ❌ Missing |
-| Lab 8: client + attack server, N-1 attack log | ✅ Beatriz: [src/mix.rs](src/mix.rs), [src/bin/client.rs](src/bin/client.rs), [lab8_fixture/](lab8_fixture/), logs in [results/lab8/](results/lab8/) |
-| Part 3: N-1 defences (mix dummies + heartbeats), measured | ✅ Beatriz: [src/defense.rs](src/defense.rs), [src/heartbeat.rs](src/heartbeat.rs), [results/lab8/defense_evaluation.txt](results/lab8/defense_evaluation.txt) |
-| Part 3 deliverable: **README on how to run the Lab 8 components and defences** | ❌ Missing |
+| Part 2: chaff inserted into the **captured** client PCAPs: random, constant-rate, and one from the literature (adaptive) | ✅ Done: [src/capture_padding.rs](src/capture_padding.rs) pads the Docker, Shadow and tornettools client PCAPs with 16 settings of the three strategies (Beatriz's [src/padding.rs](src/padding.rs)), writes the padded PCAPs and correlates them with the unmodified exit PCAPs (section 4d) |
+| Part 2: overhead vs attack effectiveness **plots**, all 3 methods | ✅ Done: [results/plots/](results/plots/) (`padding_docker`, `padding_shadow`, `padding_tornet`, `padding_synthetic`, `padding_latency`) |
+| Part 2 deliverable: **README describing each padding strategy** | ✅ [PADDING.md](PADDING.md) |
+| Lab 8: client + **attack server**, N-1 attack run with the course's mix and proxy | ✅ Done: client [src/bin/client.rs](src/bin/client.rs) (Beatriz), attack server [mixnet/attack_server.py](mixnet/attack_server.py), course code in [mixnet/course/](mixnet/course/); the attack succeeds in **10 of 10** rounds ([logs/n1-attack/](logs/n1-attack/)) |
+| Lab 8 deliverable: **README for the client and the attack server** | ✅ [mixnet/README.md](mixnet/README.md) |
+| Part 3: N-1 defences (mix dummies + heartbeats) | ⚠️ Beatriz implemented both ([src/defense.rs](src/defense.rs), [src/heartbeat.rs](src/heartbeat.rs), [lab8_fixture/mix_server.py](lab8_fixture/mix_server.py)) and measured overhead, detection time and false alarms in offline models ([results/lab8/](results/lab8/)). **Still missing:** running the defended mix against the course's proxy and our attack server, and measuring how often the attack still succeeds compared with the undefended 10/10. The PDF requires this, and her fixture mix speaks a different receiver protocol (polling with a cursor), so the course's proxy cannot be pointed at it unchanged. |
+| Part 3 deliverable: **README on how to run the defences** | ❌ Missing |
 | Report (ACM `acmart`, ≤ 8 pages) | ❌ Not started |
 
 ## Reproducing

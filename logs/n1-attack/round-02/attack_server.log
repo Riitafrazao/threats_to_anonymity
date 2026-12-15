@@ -1,0 +1,12 @@
+14:41:55  [ATTACK]  INFO     Attack server on 127.0.0.1:8080 — victim='alice', threshold=5, mix=127.0.0.1:9000
+14:41:57  [ATTACK]  INFO     Dropping message from 'bob' (1 suppressed so far)
+14:41:57  [ATTACK]  INFO     Dropping message from 'grace' (2 suppressed so far)
+14:41:57  [ATTACK]  INFO     Dropping message from 'carol' (3 suppressed so far)
+14:41:58  [ATTACK]  INFO     Dropping message from 'frank' (4 suppressed so far)
+14:41:58  [ATTACK]  INFO     Victim 'alice' seen (to='bob') — forwarding; flood on next check
+14:41:58  [ATTACK]  INFO     Dropping message from 'dave' (5 suppressed so far)
+14:41:58  [ATTACK]  INFO     Dropping message from 'eve' (6 suppressed so far)
+14:41:58  [ATTACK]  INFO     Flooding the mix with 4 dummies
+14:41:58  [ATTACK]  INFO     Sent 4 dummies
+14:41:58  [ATTACK]  INFO     Batch #1: 5 messages, 4 are our dummies
+14:41:58  [ATTACK]  INFO     ATTACK SUCCEEDED: 'alice' -> 'bob'  body='round 2: hello from alice'  (0.37 s after the victim sent, 6 honest messages suppressed)

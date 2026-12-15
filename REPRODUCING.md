@@ -21,6 +21,8 @@ All experiments ran on one machine: Windows with WSL2, **Ubuntu 24.04.4 LTS** (k
 | Rust / Cargo | 1.94.0 | analysis (`cargo run`) |
 | Python | 3.12.3 | capture-cutting and generator scripts (standard library only) |
 | SciPy / NumPy (tornettools venv) | 1.18.1 / 2.5.5 | independent validation |
+| matplotlib (tornettools venv) | 3.11.2 | plots |
+| Lab 8 course code (mix, receiver, proxy) | from the project page | N-1 attack, unmodified in [mixnet/course/](mixnet/course/) |
 
 ### Installing the tools
 
@@ -68,7 +70,10 @@ export PATH=$HOME/.local/bin:$PATH
 | [logs/](logs/) | Logs that show each network worked, with a `summary.txt` per network |
 | [results/](results/) | Scores (`*_scores.csv`), printed output (`*.txt`), `validation.txt` |
 | [scripts/](scripts/) | Everything that builds, runs, cuts, validates and collects |
-| [src/](src/) | Rust analysis: PCAP reading, Pearson, cross-correlation, DTW, evaluation |
+| [src/](src/) | Rust analysis: PCAP reading, Pearson, cross-correlation, DTW, evaluation, padding of the captures; the Lab 8 client is `src/bin/client.rs` |
+| [mixnet/](mixnet/) | Lab 8: the course's mix, receiver and proxy, and our attack server ([mixnet/README.md](mixnet/README.md)) |
+| [results/plots/](results/plots/) | Figures for the report (PDF and PNG) |
+| [PADDING.md](PADDING.md) | The padding strategies and their results (Part 2) |
 
 ## 3. Commands and parameters
 
@@ -151,7 +156,7 @@ It keeps only the time from TGen's start until 1 s after it exits. The ground tr
 ### Analysis and validation
 
 ```bash
-cargo test --release          # 96 unit tests (+1 ignored PCAP generator)
+cargo test --release          # 98 unit tests (+1 ignored PCAP generator)
 cargo run --release           # all experiments -> results/*.csv, printed output = results/*.txt (about 5 min)
 ~/.local/venvs/tornettools/bin/python scripts/validate_results.py   # -> results/validation.txt
 ```
@@ -163,6 +168,42 @@ cargo run --release           # all experiments -> results/*.csv, printed output
 - **DTW:** a NumPy implementation, filled one anti-diagonal at a time.
 
 It compares them with the Rust CSVs and recomputes top-1 accuracy and TPR/FPR. It also checks that every packet matches the capture filters, and that every exit trace holds 25 fetches (or, for Markov traffic, connections only to the client's own server). It covers Docker, Shadow, Shadow-Markov, tornettools and tornettools-Markov: all 40 checks pass ([results/validation.txt](results/validation.txt)).
+
+### Padding the captures (Part 2)
+
+```bash
+cargo run --release -- capture-padding    # only this part; also run by cargo run --release
+```
+
+It pads every client PCAP of `data/pcaps/{docker,shadow,tornet}` with 16 settings and writes the padded PCAPs to `data/pcaps/padded/`. Those PCAPs are not committed, and the command regenerates them identically. It then correlates each padded client trace with the original exit traces and writes [results/capture_padding_evaluation.csv](results/capture_padding_evaluation.csv); the printed table is [results/capture_padding_evaluation.txt](results/capture_padding_evaluation.txt). The settings:
+
+- **Random padding:** 10, 25, 50, 100, 200 and 400% chaff.
+- **Constant-rate padding:** slots of 500, 200, 100, 50 and 20 ms.
+- **Adaptive padding:** timeouts of 400–800, 200–400, 100–200, 50–100 and 20–40 ms.
+
+The seeds are fixed (7000 + session index). Details are in [PADDING.md](PADDING.md).
+
+### Plots
+
+```bash
+~/.local/venvs/tornettools/bin/python scripts/plot_results.py    # -> results/plots/*.pdf, *.png
+```
+
+The figures are drawn from the CSV and text results:
+
+- `methods_top1`: top-1 accuracy per dataset, with the seed spread.
+- `roc_curves`: ROC curves.
+- `score_distributions`: own-exit and other-exit scores.
+- `padding_*`: attack effectiveness against overhead, per strategy and method.
+- `padding_latency`: the bandwidth/latency cost of constant-rate padding.
+
+### N-1 attack (Lab 8)
+
+```bash
+scripts/run_n1_attack.sh 10 5    # baseline + 10 rounds, threshold 5 -> logs/n1-attack/
+```
+
+Each component runs as its own process with its own log: the course's `mix_server.py`, `proxy.py` and `receiver.py`, our `mixnet/attack_server.py`, and the Rust client. Round 0 sends 5 messages straight to the mix. Rounds 1–10 send 6 honest messages and the victim alice's, through the proxy, in a random order. How to run each component by hand is in [mixnet/README.md](mixnet/README.md).
 
 ## 4. Data availability
 
@@ -186,6 +227,8 @@ The exits' traffic to our 20 servers, the part the attack uses, is already in th
 - **Shadow-Markov:** `Shadow completed successfully`. All 20 clients bootstrapped; 676 streams succeeded and 3 were closed early by Tor (`READEOF`).
 - **tornettools:** Shadow completed successfully with 0 failed processes (33 min, exit status 0). The background clients completed 42,716 streams with 14 errors. All 20 measured clients completed 25 of 25 fetches. The `stage` and `generate` logs are included.
 - **tornettools-Markov:** Shadow completed successfully with 0 failed processes (25 min, exit status 0). The measured clients completed 1,728 streams with 0 errors, and the background clients 42,718.
+
+- **N-1 attack:** `logs/n1-attack/round-NN/` holds the logs of the mix, proxy, attack server, receiver and clients for every round. Round 0 is the mix without an attacker. The attack succeeded in 10 of 10 rounds ([summary.txt](logs/n1-attack/summary.txt)).
 
 ## 6. Limitations
 

@@ -1,0 +1,1 @@
+N-1 attack succeeded in 10 of 10 rounds (threshold 5)

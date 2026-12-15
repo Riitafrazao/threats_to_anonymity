@@ -1,0 +1,14 @@
+14:42:10.300 alice -> bob: round 8: hello from alice
+Message sent successfully.
+14:42:10.329 dave -> grace: round 8: hello from dave
+Message sent successfully.
+14:42:10.638 eve -> carol: round 8: hello from eve
+Message sent successfully.
+14:42:10.749 carol -> eve: round 8: hello from carol
+Message sent successfully.
+14:42:11.058 bob -> dave: round 8: hello from bob
+Message sent successfully.
+14:42:11.267 frank -> eve: round 8: hello from frank
+Message sent successfully.
+14:42:11.376 grace -> carol: round 8: hello from grace
+Message sent successfully.
