@@ -1,0 +1,34 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.18s
+     Running unittests src/bin/client.rs (target/debug/deps/client-303e4fda0c72f256)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/threats_to_anonymity-c0f7b25bc784f091)
+
+running 2 tests
+test defense_evaluation::test_latency_and_detection_time ... 
+Latency and Detection Time Evaluation
+Timeout: 50 ms | Mean added latency: 0.00 ms | Held batches: 6 | Detection time: 60 ms
+Timeout: 100 ms | Mean added latency: 12.00 ms | Held batches: 3 | Detection time: 120 ms
+Timeout: 150 ms | Mean added latency: 30.00 ms | Held batches: 1 | Detection time: 150 ms
+Timeout: 200 ms | Mean added latency: 43.75 ms | Held batches: 0 | Detection time: 210 ms
+ok
+test defense_evaluation::tests::test_defense_evaluation ... 
+Dummy Messages Evaluation
+Dummies: 0 | Batch size: 5 | Overhead: 0.00%
+Dummies: 1 | Batch size: 6 | Overhead: 20.00%
+Dummies: 2 | Batch size: 7 | Overhead: 40.00%
+Dummies: 3 | Batch size: 8 | Overhead: 60.00%
+Dummies: 5 | Batch size: 10 | Overhead: 100.00%
+
+Heartbeat Evaluation 
+Timeout: 50 ms | False alarms: 6 | Rate: 75.00%
+Timeout: 100 ms | False alarms: 3 | Rate: 37.50%
+Timeout: 150 ms | False alarms: 1 | Rate: 12.50%
+Timeout: 200 ms | False alarms: 0 | Rate: 0.00%
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 72 filtered out; finished in 0.00s
+

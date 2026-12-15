@@ -1,0 +1,24 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running unittests src/bin/client.rs (target/debug/deps/client-303e4fda0c72f256)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/threats_to_anonymity-c0f7b25bc784f091)
+
+running 1 test
+baseline | Originals: 300 | Dummies: 0 | Total: 300 | Verified
+random_25 | Originals: 300 | Dummies: 75 | Total: 375 | Verified
+random_50 | Originals: 300 | Dummies: 150 | Total: 450 | Verified
+random_100 | Originals: 300 | Dummies: 300 | Total: 600 | Verified
+constant_40ms | Originals: 300 | Dummies: 106 | Total: 406 | Verified
+constant_30ms | Originals: 300 | Dummies: 240 | Total: 540 | Verified
+constant_20ms | Originals: 300 | Dummies: 510 | Total: 810 | Verified
+adaptive_50_80ms | Originals: 300 | Dummies: 112 | Total: 412 | Verified
+adaptive_30_50ms | Originals: 300 | Dummies: 266 | Total: 566 | Verified
+adaptive_15_30ms | Originals: 300 | Dummies: 564 | Total: 864 | Verified
+test padding_evaluation::tests::export_synthetic_padding_pcaps ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 96 filtered out; finished in 0.05s
+

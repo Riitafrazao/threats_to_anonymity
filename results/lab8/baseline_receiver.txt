@@ -1,0 +1,4 @@
+[RECEIVER] Polling for bob
+[RECEIVER] Batch 1: 2 matching messages
+{"from": "eve", "to": "bob", "body": "good morning", "id": "790d9c4e"}
+{"from": "alice", "to": "bob", "body": "hello", "id": "36ad8b1f"}

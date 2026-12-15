@@ -1,0 +1,26 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running unittests src/bin/client.rs (target/debug/deps/client-303e4fda0c72f256)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/threats_to_anonymity-c0f7b25bc784f091)
+
+running 4 tests
+
+Defensive Evaluation
+Timeout: 100 ms
+Normal observations: 4
+Interrupted observations: 2
+False alarms: 1
+Detected interruptions: 2
+False alarm rate: 25.00%
+Detection rate: 100.00%
+test defense::tests::test_defensive_evaluation ... ok
+test defense::tests::test_pending_decision ... ok
+test defense::tests::test_received_decision ... ok
+test defense::tests::test_timeout_decision ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 70 filtered out; finished in 0.00s
+
