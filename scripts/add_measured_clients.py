@@ -8,8 +8,13 @@ fetches a 1 KiB page from its own server-i 25 times with 0.2-1.0 s pauses.
 Captures are enabled on these clients and on every exit relay, so
 scripts/extract_shadow_flows.py can cut them the same way.
 
+With --traffic markov the clients run TGen's CCS 2018 Markov traffic models
+for 90 s instead (as in generate_shadow_experiment.py --traffic markov), and
+the result goes to shadow-markov.config.yaml.
+
 Needs PyYAML (it is in the tornettools venv).
 Usage: add_measured_clients.py TORNET_DIR [--clients N] [--seed S] [--stop-time SECONDS]
+                               [--tgen-start SECONDS] [--traffic pauses|markov]
 """
 
 import argparse
@@ -23,7 +28,9 @@ from generate_shadow_experiment import (
     PAGE_SIZE,
     PAUSES_MS,
     REQUEST_SIZE,
+    MARKOV_SESSION,
     TGEN_CLIENT,
+    TGEN_MARKOV,
     TGEN_SPREAD,
 )
 
@@ -50,11 +57,16 @@ def main():
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--tgen-start", type=int, default=900)
     parser.add_argument("--stop-time", type=int, default=1200)
+    parser.add_argument("--traffic", choices=["pauses", "markov"], default="pauses")
     args = parser.parse_args()
     rng = random.Random(args.seed)
 
-    config_path = args.tornet_dir / "shadow.config.yaml"
-    config = yaml.safe_load(config_path.read_text())
+    # The pauses config is edited in place; the markov one is derived from it.
+    config = yaml.safe_load((args.tornet_dir / "shadow.config.yaml").read_text())
+    suffix = "" if args.traffic == "pauses" else ".markov"
+    config_path = args.tornet_dir / (
+        "shadow.config.yaml" if args.traffic == "pauses" else "shadow-markov.config.yaml"
+    )
     hosts = config["hosts"]
     template_hosts = args.tornet_dir / "shadow.data.template" / "hosts"
     conf = args.tornet_dir / "conf"
@@ -89,34 +101,46 @@ def main():
             "%include ../../../conf/tor.common.torrc\n%include ../../../conf/tor.client.torrc\n"
         )
 
-        graph = conf / f"tgen.{client}.graphml.xml"
-        graph.write_text(
-            TGEN_CLIENT.format(
-                server=server,
-                recv=PAGE_SIZE,
-                send=REQUEST_SIZE,
-                count=FETCHES,
-                pauses=",".join(f"{ms} milliseconds" for ms in PAUSES_MS),
+        graph = conf / f"tgen.{client}{suffix}.graphml.xml"
+        if args.traffic == "pauses":
+            graph.write_text(
+                TGEN_CLIENT.format(
+                    server=server,
+                    recv=PAGE_SIZE,
+                    send=REQUEST_SIZE,
+                    count=FETCHES,
+                    pauses=",".join(f"{ms} milliseconds" for ms in PAUSES_MS),
+                )
             )
-        )
+        else:
+            graph.write_text(
+                TGEN_MARKOV.format(
+                    server=server,
+                    auth_seed=args.seed * 1000 + i,
+                    model_seed=args.seed * 100000 + i,
+                )
+            )
 
         like = rng.choice(markov)
+        start = args.tgen_start + rng.randrange(TGEN_SPREAD)
+        tgen_proc = {
+            "path": tgen_path,
+            "args": f"../../../conf/{graph.name}",
+            "environment": {"OPENBLAS_NUM_THREADS": "1"},
+            "start_time": start,
+            "expected_final_state": {"exited": 0},
+        }
+        if args.traffic == "markov":
+            tgen_proc["shutdown_time"] = start + MARKOV_SESSION
+            tgen_proc["shutdown_signal"] = "SIGTERM"
+            tgen_proc["expected_final_state"] = {"signaled": "SIGTERM"}
         hosts[client] = {
             "network_node_id": like["network_node_id"],
             "ip_addr": f"100.0.3.{i}",
             "bandwidth_up": like["bandwidth_up"],
             "bandwidth_down": like["bandwidth_down"],
             "host_options": {"pcap_enabled": True, "pcap_capture_size": "100 B"},
-            "processes": [
-                dict(tor_proc),
-                {
-                    "path": tgen_path,
-                    "args": f"../../../conf/{graph.name}",
-                    "environment": {"OPENBLAS_NUM_THREADS": "1"},
-                    "start_time": args.tgen_start + rng.randrange(TGEN_SPREAD),
-                    "expected_final_state": {"exited": 0},
-                },
-            ],
+            "processes": [dict(tor_proc), tgen_proc],
         }
 
         like = rng.choice(servers)
@@ -139,7 +163,10 @@ def main():
     config["general"]["stop_time"] = args.stop_time
     config["general"]["seed"] = args.seed
     config_path.write_text(yaml.dump(config, sort_keys=False))
-    print(f"Added {args.clients} measured clients; captures on {len(exits)} exits: {', '.join(exits)}")
+    print(
+        f"Wrote {config_path.name}: {args.clients} measured clients ({args.traffic} traffic); "
+        f"captures on {len(exits)} exits: {', '.join(exits)}"
+    )
 
 
 if __name__ == "__main__":

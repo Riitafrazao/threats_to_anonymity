@@ -390,10 +390,22 @@ pub const SHADOW: Capture = Capture {
     scores: "results/shadow_scores.csv",
 };
 
+pub const SHADOW_MARKOV: Capture = Capture {
+    label: "Shadow Markov",
+    dir: "data/pcaps/shadow-markov",
+    scores: "results/shadow_markov_scores.csv",
+};
+
 pub const TORNET: Capture = Capture {
     label: "Tornettools 1%",
     dir: "data/pcaps/tornet",
     scores: "results/tornet_scores.csv",
+};
+
+pub const TORNET_MARKOV: Capture = Capture {
+    label: "Tornettools 1% Markov",
+    dir: "data/pcaps/tornet-markov",
+    scores: "results/tornet_markov_scores.csv",
 };
 
 // Evaluates the captured flows: each session's client trace against every
@@ -522,6 +534,98 @@ pub fn evaluate_captured_sessions(capture: &Capture) -> Result<(), Box<dyn std::
             flows.len()
         );
     });
+
+    Ok(())
+}
+
+// The main run of a capture set and its repetitions with other seeds
+// (<seeds_dir>/seed-N), in seed order.
+fn seed_runs(
+    main: &str,
+    seeds_dir: &str,
+) -> Result<Vec<(String, String)>, Box<dyn std::error::Error>> {
+    let mut runs: Vec<(u32, String)> = match std::fs::read_dir(seeds_dir) {
+        Ok(entries) => entries
+            .filter_map(|entry| entry.ok())
+            .filter_map(|entry| {
+                let name = entry.file_name().to_string_lossy().into_owned();
+                let seed = name.strip_prefix("seed-")?.parse().ok()?;
+                Some((seed, entry.path().to_string_lossy().into_owned()))
+            })
+            .collect(),
+        Err(_) => Vec::new(),
+    };
+
+    runs.sort();
+
+    Ok(std::iter::once(("1".to_string(), main.to_string()))
+        .chain(runs.into_iter().map(|(seed, dir)| (seed.to_string(), dir)))
+        .collect())
+}
+
+// How much the attack's success varies between runs of the same experiment
+// with different seeds: top-1 accuracy of each method per seed, then the mean
+// and sample standard deviation over the seeds.
+pub fn evaluate_seed_variability(
+    label: &str,
+    main: &str,
+    seeds_dir: &str,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let runs = seed_runs(main, seeds_dir)?;
+
+    println!("\n=== {}: Variability over {} Seeds ===", label, runs.len());
+    println!("Top-1 accuracy (own exit ranked first) per seed.");
+    println!(
+        "\n{:<8} {:>8} {:>20} {:>20} {:>20}",
+        "Seed", "Clients", METHODS[0], METHODS[1], METHODS[2]
+    );
+
+    let mut accuracies: [Vec<f64>; 3] = Default::default();
+
+    for (seed, dir) in &runs {
+        let flows = load_captured_flows(Path::new(dir))?;
+        let clients: Vec<Vec<u64>> = flows.iter().map(|flow| flow.client.clone()).collect();
+        let exits: Vec<Vec<u64>> = flows.iter().map(|flow| flow.exit.clone()).collect();
+        let pairs = evaluate_pairs(&clients, &exits)?;
+
+        let row: Vec<String> = (0..METHODS.len())
+            .map(|method| {
+                let accuracy = top1_accuracy(&pairs, method);
+                accuracies[method].push(accuracy);
+                format!(
+                    "{:.0}/{} ({:.0}%)",
+                    accuracy * flows.len() as f64,
+                    flows.len(),
+                    accuracy * 100.0
+                )
+            })
+            .collect();
+
+        println!(
+            "{:<8} {:>8} {:>20} {:>20} {:>20}",
+            seed,
+            flows.len(),
+            row[0],
+            row[1],
+            row[2]
+        );
+    }
+
+    let summary: Vec<String> = accuracies
+        .iter()
+        .map(|values| {
+            let n = values.len() as f64;
+            let mean = values.iter().sum::<f64>() / n;
+            let variance =
+                values.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / (n - 1.0).max(1.0);
+            format!("{:.1}% ± {:.1}", mean * 100.0, variance.sqrt() * 100.0)
+        })
+        .collect();
+
+    println!(
+        "{:<8} {:>8} {:>20} {:>20} {:>20}",
+        "mean±sd", "", summary[0], summary[1], summary[2]
+    );
 
     Ok(())
 }

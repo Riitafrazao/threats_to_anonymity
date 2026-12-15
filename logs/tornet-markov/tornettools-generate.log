@@ -1,0 +1,42 @@
+2026-12-14 13:59:14 1797256754.127603 [tornettools] [INFO] Logging system initialized! Logging events to stdout and to '/home/rita/src/tornet-data/tornet-0.01/tornettools.generate.2026-12-14.13.59.14.log'
+2026-12-14 13:59:14 1797256754.127949 [tornettools] [INFO] Seeded standard and numpy PRNGs with seed=1
+2026-12-14 13:59:14 1797256754.128118 [tornettools] [INFO] The argument namespace is: Namespace(do_version=False, quiet=0, seed=1, command='generate', relay_info_path='/home/rita/src/tornet-data/relayinfo_staging_2026-10-01--2026-10-31.json', user_info_path='/home/rita/src/tornet-data/userinfo_staging_2026-10-01--2026-10-31.json', network_info_path='/home/rita/src/tornet-data/networkinfo_staging.gml', tmodel_git_path='/home/rita/src/tornet-data/tmodel-ccs2018.github.io', prefix='/home/rita/src/tornet-data/tornet-0.01', nprocesses=16, network_scale=0.01, process_scale=0.01, server_scale=0.1, torperf_num_exit=10, torperf_num_onion_service=0, load_scale=1.0, onion_service_user_scale=0.0, exit_user_scale=1.0, atlas_path=None, events_csv='None', do_trace=False, torexe='/home/rita/.local/bin/tor', torgencertexe='/home/rita/.local/bin/tor-gencert', geoip_path=None, func=<function generate at 0x7b8b5f572a20>, formatter_class=<class '__main__.CustomHelpFormatter'>)
+2026-12-14 13:59:14 1797256754.135675 [tornettools] [INFO] The platform is: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39
+2026-12-14 13:59:14 1797256754.135939 [tornettools] [INFO] System info: uname_result(system='Linux', node='DESKTOP-RJBCFNQ', release='6.18.58.1-microsoft-standard-WSL2', version='#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026', machine='x86_64')
+2026-12-14 13:59:14 1797256754.379799 [tornettools] [INFO] Generating network using tor and tor-gencert at /home/rita/.local/bin/tor and /home/rita/.local/bin/tor-gencert
+2026-12-14 13:59:14 1797256754.380639 [tornettools] [INFO] Copying atlas topology file (use the '-a/--atlas' option to disable)
+2026-12-14 13:59:14 1797256754.393077 [tornettools] [INFO] Reading staged network info /home/rita/src/tornet-data/networkinfo_staging.gml
+2026-12-14 13:59:14 1797256754.604234 [tornettools] [INFO] Finished reading staged network info
+2026-12-14 13:59:14 1797256754.604484 [tornettools] [INFO] Sampling Tor relays now
+2026-12-14 13:59:15 1797256755.736372 [tornettools] [INFO] A full Tor network has 9112 relays with total capacity of 1515.043090056 Gbit/s
+2026-12-14 13:59:15 1797256755.814364 [tornettools] [INFO] Bandwidth-weights (relevant ones) of a typical consensus:
+2026-12-14 13:59:15 1797256755.814595 [tornettools] [INFO] Casename: Case 3a (E scarce), with: Wgg=7810.85908462143, Wgd=0, Wee=10000, Wed=10000, Wmg=2189.1409153785703, Wme=0, Wmd=0
+2026-12-14 13:59:15 1797256755.814885 [tornettools] [INFO] 91 relays: relative position weights:
+2026-12-14 13:59:15 1797256755.814927 [tornettools] [INFO] g: chosen=0.44033115062346395, target=0.4353352939772216, diff=0.004995856646242358
+2026-12-14 13:59:15 1797256755.814959 [tornettools] [INFO] e: chosen=0.18557408758284774, target=0.1903013700283891, diff=-0.004727282445541353
+2026-12-14 13:59:15 1797256755.814991 [tornettools] [INFO] ge: chosen=0.12339967685069461, target=0.12963010280794454, diff=-0.00623042595724993
+2026-12-14 13:59:15 1797256755.815301 [tornettools] [INFO] m: chosen=0.25069508494299375, target=0.2447332331864428, diff=0.005961851756550951
+2026-12-14 13:59:15 1797256755.815349 [tornettools] [INFO] The max weight divergence between positions is 0.00623042595724993
+2026-12-14 13:59:15 1797256755.815423 [tornettools] [INFO] Renormalizing weights for scaled network using total weight=0.009564922153853602
+2026-12-14 13:59:15 1797256755.816334 [tornettools] [INFO] Bandwidth-weights (relevant ones) of our scaled down consensus of 91 relays:
+2026-12-14 13:59:15 1797256755.816523 [tornettools] [INFO] Casename: Case 3a (E scarce), with: Wgg=7846.66534025625, Wgd=0, Wee=10000, Wed=10000, Wmg=2153.3346597437508, Wme=0, Wmd=0
+2026-12-14 13:59:15 1797256755.821029 [tornettools] [INFO] Chose 91 of 9112 relays using scale factor 0.01
+2026-12-14 13:59:15 1797256755.832815 [tornettools] [INFO] Generating Tor key material now, this may take awhile...
+2026-12-14 13:59:21 1797256761.131166 [tornettools] [INFO] Generated fingerprints and keys for 94 Tor nodes (3 authorities and 91 relays)
+2026-12-14 13:59:22 1797256762.970860 [tornettools] [INFO] Generating Clients
+2026-12-14 13:59:22 1797256762.971246 [tornettools] [INFO] Privcount measurements scaled to 11121 Tor users, 7919 active and 2695 inactive
+2026-12-14 13:59:22 1797256762.971289 [tornettools] [INFO] Privcount measurements scaled to 28809 exit circuits, 14919 active and 13275 inactive
+2026-12-14 13:59:22 1797256762.977136 [tornettools] [INFO] We will use 100 TGen client processes to emulate 7523.05 Tor exit users and create 14900 exit circuits every 10 minutes in aggregate
+2026-12-14 13:59:22 1797256762.977309 [tornettools] [INFO] We will use 0 TGen client processes to emulate 0.0 Tor onion-service users and create 0 onion-service circuits every 10 minutes in aggregate
+2026-12-14 13:59:22 1797256762.977487 [tornettools] [INFO] We will use 10 exit perf nodes to benchmark Tor exit performance
+2026-12-14 13:59:22 1797256762.977528 [tornettools] [INFO] We will use 0 onion-service perf nodes to benchmark Tor onion-service performance
+2026-12-14 13:59:22 1797256762.977593 [tornettools] [INFO] Generating Servers
+2026-12-14 13:59:22 1797256762.987809 [tornettools] [DEBUG] System call: /home/rita/.local/bin/tor --version (runtime: 0.01)
+2026-12-14 13:59:23 1797256763.427273 [tornettools] [DEBUG] GETCONF __owningcontrollerprocess (runtime: 0.0003)
+2026-12-14 13:59:23 1797256763.429376 [tornettools] [DEBUG] RESETCONF __OwningControllerProcess (runtime: 0.0017)
+2026-12-14 13:59:23 1797256763.429975 [tornettools] [DEBUG] GETINFO version (runtime: 0.0004)
+2026-12-14 13:59:23 1797256763.431031 [tornettools] [INFO] Error while receiving a control message (SocketClosed): received exception "read of closed file"
+2026-12-14 13:59:23 1797256763.434085 [tornettools] [INFO] We will use 10 TGen exit servers and 0 TGen onion-service servers to serve 100 TGen exit clients and 0 TGen onion-service clients
+2026-12-14 13:59:23 1797256763.435143 [tornettools] [INFO] Generating Tor configuration files
+2026-12-14 13:59:23 1797256763.552392 [tornettools] [INFO] Generating TGen configuration files
+2026-12-14 13:59:23 1797256763.609058 [tornettools] [INFO] Constructing Shadow config YAML file

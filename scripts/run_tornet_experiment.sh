@@ -2,16 +2,18 @@
 # The correlation experiment on a 1% Tor network built by tornettools from the
 # real Tor network of October 2026.
 #
-# Usage: scripts/run_tornet_experiment.sh [--regenerate] [work_dir=~/src/tornet-data]
+# Usage: scripts/run_tornet_experiment.sh [--regenerate] [--traffic pauses|markov] [work_dir=~/src/tornet-data]
 #
 # By default it simulates the network committed in tornet/ (the one behind the
 # results in results.md). With --regenerate it first rebuilds that network from
 # the Tor metrics data (download about 500 MB, stage about 20 min), which gives a
 # similar network with new relay keys, and copies it into tornet/.
 #
-# Then it simulates 10 minutes (about 35 min, 4 GB of RAM), checks that every
-# measured client made its 25 fetches, cuts the captures into
-# data/pcaps/tornet/client-NN/{client,exit}.pcap and copies the logs to logs/tornet/.
+# Then it simulates 10 minutes (about 35 min, 4 GB of RAM), checks the measured
+# clients' traffic, cuts the captures into data/pcaps/tornet/client-NN/{client,exit}.pcap
+# and copies the logs to logs/tornet/. With --traffic markov the measured clients
+# run TGen's CCS 2018 Markov models for 90 s instead of the 25 curl-like fetches
+# (tornet/shadow-markov.config.yaml -> data/pcaps/tornet-markov, logs/tornet-markov).
 #
 # Needs shadow, tor, tor-gencert, tgen and tornettools on PATH, and systemd-run
 # (the simulation runs in a scope capped at 4.5 GB, so on an 8 GB machine running
@@ -19,7 +21,19 @@
 set -euo pipefail
 
 regenerate=false
-if [ "${1:-}" = "--regenerate" ]; then regenerate=true; shift; fi
+traffic=pauses
+while [ $# -gt 0 ]; do
+    case $1 in
+    --regenerate) regenerate=true; shift ;;
+    --traffic) traffic=$2; shift 2 ;;
+    *) break ;;
+    esac
+done
+case $traffic in
+pauses) run=shadow; config=shadow.config.yaml; name=tornet ;;
+markov) run=markov; config=shadow-markov.config.yaml; name=tornet-markov ;;
+*) echo "traffic must be pauses or markov" >&2; exit 1 ;;
+esac
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 work=${1:-$HOME/src/tornet-data}
@@ -70,26 +84,38 @@ if $regenerate; then
     sed "s#path: .*/conf/$atlas#path: conf/$atlas#" tornet-0.01/shadow.config.yaml > "$root/tornet/shadow.config.yaml"
 fi
 
+# The Markov variant: the same network, with the measured clients' traffic changed.
+if [ "$traffic" = markov ]; then
+    python=$(dirname "$(readlink -f "$(command -v tornettools)")")/python3
+    "$python" -B "$root/scripts/add_measured_clients.py" "$root/tornet" \
+        --tgen-start 420 --stop-time 600 --traffic markov
+fi
+
 # 5. Simulate the network in tornet/
 cd "$root/tornet"
 cp "$work/tmodel-ccs2018.github.io/data/shadow/network/$atlas" conf/
-rm -rf shadow.data
-echo "Simulating (progress in tornet/shadow.err, about 35 min)..."
+rm -rf "$run.data"
+echo "Simulating (progress in tornet/$run.err, about 35 min)..."
 systemd-run --user --scope -p MemoryMax=4500M -p MemorySwapMax=1G \
-    /usr/bin/time -v -o time.txt shadow shadow.config.yaml > shadow.log 2> shadow.err
-tail -1 shadow.err
+    /usr/bin/time -v -o "$run-time.txt" shadow --data-directory "$run.data" "$config" \
+    > "$run.log" 2> "$run.err"
+tail -1 "$run.err"
 
-for host in shadow.data/hosts/client-*; do
+for host in "$run.data"/hosts/client-*; do
     ok=$(grep -c stream-success "$host"/tgen.*.stdout || true)
-    [ "$ok" -eq 25 ] || { echo "$host: only $ok of 25 fetches succeeded" >&2; exit 1; }
+    if [ "$traffic" = pauses ]; then
+        [ "$ok" -eq 25 ] || { echo "$host: only $ok of 25 fetches succeeded" >&2; exit 1; }
+    else
+        [ "$ok" -gt 0 ] || { echo "$host: no stream succeeded" >&2; exit 1; }
+    fi
 done
-echo "All measured clients completed 25 fetches."
+echo "All measured clients made their traffic."
 
 # 6. Cut the captures and keep the logs
-rm -rf "$root/data/pcaps/tornet"
-python3 -B "$root/scripts/extract_shadow_flows.py" "$root/tornet/shadow.data" "$root/data/pcaps/tornet"
-mkdir -p "$root/data/pcaps/tornet/raw"
-for host in shadow.data/hosts/client-*; do
-    xz -9 -c "$host/eth0.pcap" > "$root/data/pcaps/tornet/raw/$(basename "$host").eth0.pcap.xz"
+rm -rf "$root/data/pcaps/$name"
+python3 -B "$root/scripts/extract_shadow_flows.py" "$root/tornet/$run.data" "$root/data/pcaps/$name"
+mkdir -p "$root/data/pcaps/$name/raw"
+for host in "$run.data"/hosts/client-*; do
+    xz -9 -c "$host/eth0.pcap" > "$root/data/pcaps/$name/raw/$(basename "$host").eth0.pcap.xz"
 done
-TORNET_WORK=$work "$root/scripts/collect_logs.sh" tornet
+TORNET_WORK=$work "$root/scripts/collect_logs.sh" "$name"

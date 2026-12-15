@@ -23,11 +23,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     for capture in [
         &evaluation::DOCKER,
         &evaluation::SHADOW,
+        &evaluation::SHADOW_MARKOV,
         &evaluation::TORNET,
+        &evaluation::TORNET_MARKOV,
     ] {
         evaluation::evaluate_captured_sessions(capture)?;
         evaluation::evaluate_captured_flows(capture)?;
     }
+
+    evaluation::evaluate_seed_variability(
+        "Shadow",
+        evaluation::SHADOW.dir,
+        "data/pcaps/shadow-seeds/pauses",
+    )?;
+    evaluation::evaluate_seed_variability(
+        "Shadow Markov",
+        evaluation::SHADOW_MARKOV.dir,
+        "data/pcaps/shadow-seeds/markov",
+    )?;
 
     padding_evaluation::evaluate_padding()?;
 

@@ -13,7 +13,8 @@ For each captured dataset (Docker, Shadow, tornettools) it
 
 Needs NumPy and SciPy (both are in the tornettools venv):
   ~/.local/venvs/tornettools/bin/python scripts/validate_results.py
-Exits with status 1 if any check fails.
+Exits with status 1 if any check fails. Pass dataset names (docker, shadow,
+shadow-markov, tornet, tornet-markov) to check only those.
 """
 
 import csv
@@ -30,10 +31,13 @@ MAX_LAG = 10
 FETCHES = 25
 TOLERANCE = 1e-9
 
+# name: (capture directory, scores/evaluation file prefix in results/, fixed fetch count)
 DATASETS = {
-    "docker": ROOT / "data" / "pcaps" / "docker",
-    "shadow": ROOT / "data" / "pcaps" / "shadow",
-    "tornet": ROOT / "data" / "pcaps" / "tornet",
+    "docker": (ROOT / "data" / "pcaps" / "docker", "docker", FETCHES),
+    "shadow": (ROOT / "data" / "pcaps" / "shadow", "shadow", FETCHES),
+    "shadow-markov": (ROOT / "data" / "pcaps" / "shadow-markov", "shadow_markov", None),
+    "tornet": (ROOT / "data" / "pcaps" / "tornet", "tornet", FETCHES),
+    "tornet-markov": (ROOT / "data" / "pcaps" / "tornet-markov", "tornet_markov", None),
 }
 
 failures = []
@@ -90,7 +94,13 @@ def pearson(x, y):
     return pearsonr(x[:n], y[:n]).statistic
 
 
-def cross_correlation(x, y, lags):
+def fast_pearson(a, b):
+    a = a - a.mean()
+    b = b - b.mean()
+    return float(a @ b / np.sqrt((a @ a) * (b @ b)))
+
+
+def cross_correlation(x, y, lags, r=lambda a, b: pearsonr(a, b).statistic):
     """Best Pearson over the given lags (lag < 0 drops the start of x, lag > 0
     the start of y); at least 90% of the shorter flow must overlap."""
     min_overlap = max(-(-min(len(x), len(y)) * 9 // 10), 2)
@@ -100,21 +110,34 @@ def cross_correlation(x, y, lags):
         n = min(len(x) - sx, len(y) - sy)
         if n < min_overlap:
             continue
-        r = pearsonr(x[sx : sx + n], y[sy : sy + n]).statistic
-        if best is None or r > best[1] or (r == best[1] and abs(lag) < abs(best[0])):
-            best = (lag, r)
+        r_lag = r(x[sx : sx + n], y[sy : sy + n])
+        if best is None or r_lag > best[1] or (r_lag == best[1] and abs(lag) < abs(best[0])):
+            best = (lag, r_lag)
     return best
 
 
 def dtw(x, y):
-    """DTW over relative differences |a-b|/max(a,b), as 1 / (1 + cost / max(n, m))."""
-    cost = np.abs(x[:, None] - y[None, :]) / np.maximum(np.maximum(x[:, None], y[None, :]), 1)
-    acc = np.full((len(x) + 1, len(y) + 1), np.inf)
-    acc[0, 0] = 0.0
-    for i in range(1, len(x) + 1):
-        for j in range(1, len(y) + 1):
-            acc[i, j] = cost[i - 1, j - 1] + min(acc[i - 1, j - 1], acc[i - 1, j], acc[i, j - 1])
-    return 1.0 / (1.0 + acc[-1, -1] / max(len(x), len(y)))
+    """DTW over relative differences |a-b|/max(a,b), as 1 / (1 + cost / max(n, m)).
+
+    The accumulated cost acc[i, j] = cost(i, j) + min(acc[i-1, j-1], acc[i-1, j],
+    acc[i, j-1]) is filled one anti-diagonal (i + j = d) at a time with NumPy,
+    since every cell of a diagonal only depends on the two previous diagonals.
+    Each diagonal is stored as an array indexed by i."""
+    n, m = len(x), len(y)
+    y_rev = y[::-1]
+    before = np.full(n + 1, np.inf)  # diagonal d - 2
+    before[0] = 0.0  # acc[0, 0]
+    last = np.full(n + 1, np.inf)  # diagonal d - 1 (only boundary cells)
+    for d in range(2, n + m + 1):
+        lo, hi = max(1, d - m), min(n, d - 1)
+        xs = x[lo - 1 : hi]
+        ys = y_rev[m - d + lo : m - d + hi + 1]  # y[d - i - 1] for i = lo..hi
+        cost = np.abs(xs - ys) / np.maximum(np.maximum(xs, ys), 1)
+        best = np.minimum(np.minimum(before[lo - 1 : hi], last[lo - 1 : hi]), last[lo : hi + 1])
+        current = np.full(n + 1, np.inf)
+        current[lo : hi + 1] = cost + best
+        before, last = last, current
+    return 1.0 / (1.0 + last[n] / max(n, m))
 
 
 # --------------------------------------------------------------------- checks
@@ -125,7 +148,7 @@ def ground_truth(directory):
     return {row["session"]: row for row in csv.DictReader(path.open())} if path.exists() else {}
 
 
-def check_filters(name, directory, sessions):
+def check_filters(name, directory, sessions, fetches):
     truth = ground_truth(directory)
     bad, fetch_counts = 0, set()
     for session in sessions:
@@ -143,11 +166,18 @@ def check_filters(name, directory, sessions):
         gets = sum(1 for p in exit_ if p[5] == b"GET")
         fetch_counts.add(gets if name == "docker" else syns)
     check(bad == 0, f"{name}: all packets match the capture filters ({bad} outside)")
-    check(
-        fetch_counts == {FETCHES},
-        f"{name}: every exit trace holds {FETCHES} fetches "
-        f"({'HTTP GETs' if name == 'docker' else 'TCP connections'}: {sorted(fetch_counts)})",
-    )
+    if fetches is None:  # Markov traffic: the number of streams is random
+        check(
+            min(fetch_counts) > 0,
+            f"{name}: every exit trace holds TCP connections to its server "
+            f"({min(fetch_counts)}-{max(fetch_counts)} per trace)",
+        )
+    else:
+        check(
+            fetch_counts == {fetches},
+            f"{name}: every exit trace holds {fetches} fetches "
+            f"({'HTTP GETs' if name == 'docker' else 'TCP connections'}: {sorted(fetch_counts)})",
+        )
 
 
 def percentile_thresholds(scores):
@@ -169,13 +199,16 @@ def reported_rates(path):
 
 
 def main():
-    for name, directory in DATASETS.items():
+    only = set(sys.argv[1:])
+    for name, (directory, prefix, fetches) in DATASETS.items():
+        if only and name not in only:
+            continue
         print(f"\n== {name} ({directory.relative_to(ROOT)})")
         sessions = sorted(
             d.name for d in directory.iterdir()
             if (d / "client.pcap").exists() and (d / "exit.pcap").exists()
         )
-        check_filters(name, directory, sessions)
+        check_filters(name, directory, sessions, fetches)
 
         clients = [ipats(read_pcap(directory / s / "client.pcap")) for s in sessions]
         exits = [ipats(read_pcap(directory / s / "exit.pcap")) for s in sessions]
@@ -188,11 +221,13 @@ def main():
                 ours[0, i, j] = pearson(clients[i], exits[j])
                 ours[1, i, j] = cross_correlation(clients[i], exits[j], range(-MAX_LAG, MAX_LAG + 1))[1]
                 ours[2, i, j] = dtw(clients[i], exits[j])
+                # The PDF's full range: every shift of the client along the exit.
                 lags = range(0, len(exits[j]) - len(clients[i]) + 1)
-                full_range[i, j] = cross_correlation(clients[i], exits[j], lags)[1]
+                best = cross_correlation(clients[i], exits[j], lags, fast_pearson)
+                full_range[i, j] = best[1] if best else -np.inf
 
         rust = np.zeros((3, n, n))
-        for row in csv.DictReader((ROOT / "results" / f"{name}_scores.csv").open()):
+        for row in csv.DictReader((ROOT / "results" / f"{prefix}_scores.csv").open()):
             i, j = int(row["client"]), int(row["exit"])
             check_row = row["matching"] == ("true" if i == j else "false")
             if not check_row:
@@ -200,7 +235,7 @@ def main():
             for m, key in enumerate(["pearson", "cross_correlation", "dtw"]):
                 rust[m, i, j] = float(row[key])
 
-        reported = reported_rates(ROOT / "results" / f"{name}_flow_evaluation.txt")
+        reported = reported_rates(ROOT / "results" / f"{prefix}_flow_evaluation.txt")
         for m, method in enumerate(["Pearson", "Cross-Correlation", "DTW"]):
             diff = np.max(np.abs(ours[m] - rust[m]))
             check(diff < TOLERANCE, f"{name}: {method} matches Rust (max difference {diff:.1e})")

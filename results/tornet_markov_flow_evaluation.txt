@@ -1,0 +1,48 @@
+=== Tornettools 1% Markov Tor Network Captures (data/pcaps/tornet-markov) ===
+client-01: 3230 client IPATs, 3292 exit IPATs
+client-02: 3238 client IPATs, 2817 exit IPATs
+client-03: 4185 client IPATs, 3912 exit IPATs
+client-04: 4688 client IPATs, 4670 exit IPATs
+client-05: 1884 client IPATs, 1494 exit IPATs
+client-06: 3215 client IPATs, 2785 exit IPATs
+client-07: 4727 client IPATs, 4087 exit IPATs
+client-08: 4209 client IPATs, 4445 exit IPATs
+client-09: 2062 client IPATs, 1963 exit IPATs
+client-10: 3476 client IPATs, 3847 exit IPATs
+client-11: 1818 client IPATs, 1602 exit IPATs
+client-12: 3886 client IPATs, 4603 exit IPATs
+client-13: 3391 client IPATs, 4794 exit IPATs
+client-14: 4603 client IPATs, 6509 exit IPATs
+client-15: 4387 client IPATs, 5273 exit IPATs
+client-16: 3153 client IPATs, 4594 exit IPATs
+client-17: 5512 client IPATs, 5221 exit IPATs
+client-18: 2241 client IPATs, 2670 exit IPATs
+client-19: 6023 client IPATs, 5472 exit IPATs
+client-20: 3331 client IPATs, 2913 exit IPATs
+
+=== Tornettools 1% Markov Tor Network Sessions ===
+Total pairs: 400
+
+Method: Pearson
+Top-1 Accuracy: 15.00%
+Threshold: -0.0143 | TPR: 95.00% | FPR: 89.74%
+Threshold: -0.0027 | TPR: 90.00% | FPR: 68.95%
+Threshold: 0.0073 | TPR: 70.00% | FPR: 48.95%
+Threshold: 0.0177 | TPR: 55.00% | FPR: 28.95%
+Threshold: 0.0435 | TPR: 10.00% | FPR: 10.26%
+
+Method: Cross-Correlation
+Top-1 Accuracy: 10.00%
+Threshold: 0.0144 | TPR: 95.00% | FPR: 89.74%
+Threshold: 0.0405 | TPR: 85.00% | FPR: 69.21%
+Threshold: 0.0605 | TPR: 60.00% | FPR: 49.47%
+Threshold: 0.1016 | TPR: 40.00% | FPR: 29.74%
+Threshold: 0.2746 | TPR: 25.00% | FPR: 9.47%
+
+Method: DTW
+Top-1 Accuracy: 10.00%
+Threshold: 0.6700 | TPR: 100.00% | FPR: 89.47%
+Threshold: 0.6807 | TPR: 60.00% | FPR: 70.53%
+Threshold: 0.6887 | TPR: 50.00% | FPR: 50.00%
+Threshold: 0.7011 | TPR: 35.00% | FPR: 30.00%
+Threshold: 0.7163 | TPR: 10.00% | FPR: 10.26%

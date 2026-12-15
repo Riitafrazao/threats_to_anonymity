@@ -1,0 +1,3569 @@
+general:
+  bootstrap_end_time: 300
+  stop_time: 600
+  progress: true
+  template_directory: shadow.data.template
+  seed: 1
+network:
+  use_shortest_path: false
+  graph:
+    type: gml
+    file:
+      path: conf/atlas_v201801.shadow_v2.gml.xz
+      compression: xz
+hosts:
+  4uthority1:
+    network_node_id: 1410
+    ip_addr: 100.0.0.1
+    bandwidth_down: 1000000 kilobit
+    bandwidth_up: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address 4uthority1 --Nickname 4uthority1 --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 1
+      expected_final_state: running
+  4uthority2:
+    network_node_id: 1640
+    ip_addr: 100.0.0.2
+    bandwidth_down: 1000000 kilobit
+    bandwidth_up: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address 4uthority2 --Nickname 4uthority2 --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 1
+      expected_final_state: running
+  4uthority3:
+    network_node_id: 1410
+    ip_addr: 100.0.0.3
+    bandwidth_down: 1000000 kilobit
+    bandwidth_up: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address 4uthority3 --Nickname 4uthority3 --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 1
+      expected_final_state: running
+  relay1exitguard:
+    network_node_id: 513
+    ip_addr: 193.189.100.201
+    bandwidth_down: 377488 kilobit
+    bandwidth_up: 377488 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay1exitguard --Nickname relay1exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay2exitguard:
+    network_node_id: 1650
+    ip_addr: 185.246.188.74
+    bandwidth_down: 268408 kilobit
+    bandwidth_up: 268408 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay2exitguard --Nickname relay2exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay3exitguard:
+    network_node_id: 1593
+    ip_addr: 198.251.89.96
+    bandwidth_down: 137040 kilobit
+    bandwidth_up: 137040 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay3exitguard --Nickname relay3exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay4exitguard:
+    network_node_id: 1343
+    ip_addr: 185.181.61.203
+    bandwidth_down: 179744 kilobit
+    bandwidth_up: 179744 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay4exitguard --Nickname relay4exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay5exitguard:
+    network_node_id: 1131
+    ip_addr: 204.8.96.145
+    bandwidth_down: 259488 kilobit
+    bandwidth_up: 259488 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay5exitguard --Nickname relay5exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay6exitguard:
+    network_node_id: 1131
+    ip_addr: 204.8.96.106
+    bandwidth_down: 135960 kilobit
+    bandwidth_up: 135960 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay6exitguard --Nickname relay6exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay7exitguard:
+    network_node_id: 1131
+    ip_addr: 204.8.96.86
+    bandwidth_down: 115360 kilobit
+    bandwidth_up: 115360 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay7exitguard --Nickname relay7exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay8exitguard:
+    network_node_id: 1131
+    ip_addr: 204.8.96.176
+    bandwidth_down: 108664 kilobit
+    bandwidth_up: 108664 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay8exitguard --Nickname relay8exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay9exitguard:
+    network_node_id: 1131
+    ip_addr: 204.8.96.178
+    bandwidth_down: 106088 kilobit
+    bandwidth_up: 106088 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay9exitguard --Nickname relay9exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay10exitguard:
+    network_node_id: 277
+    ip_addr: 23.191.200.97
+    bandwidth_down: 99776 kilobit
+    bandwidth_up: 99776 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay10exitguard --Nickname relay10exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay11exitguard:
+    network_node_id: 277
+    ip_addr: 23.129.64.169
+    bandwidth_down: 91384 kilobit
+    bandwidth_up: 91384 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay11exitguard --Nickname relay11exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay12exitguard:
+    network_node_id: 2347
+    ip_addr: 93.95.231.88
+    bandwidth_down: 60192 kilobit
+    bandwidth_up: 60192 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay12exitguard --Nickname relay12exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay13exit:
+    network_node_id: 1601
+    ip_addr: 185.220.101.12
+    bandwidth_down: 262704 kilobit
+    bandwidth_up: 262704 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay13exit --Nickname relay13exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay14exit:
+    network_node_id: 1601
+    ip_addr: 185.220.101.133
+    bandwidth_down: 267480 kilobit
+    bandwidth_up: 267480 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay14exit --Nickname relay14exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay15exit:
+    network_node_id: 811
+    ip_addr: 171.25.193.79
+    bandwidth_down: 233312 kilobit
+    bandwidth_up: 233312 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay15exit --Nickname relay15exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay16exit:
+    network_node_id: 1854
+    ip_addr: 192.42.116.115
+    bandwidth_down: 203616 kilobit
+    bandwidth_up: 203616 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay16exit --Nickname relay16exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay17exit:
+    network_node_id: 1292
+    ip_addr: 109.70.100.15
+    bandwidth_down: 189352 kilobit
+    bandwidth_up: 189352 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay17exit --Nickname relay17exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay18exit:
+    network_node_id: 1025
+    ip_addr: 95.135.208.24
+    bandwidth_down: 155568 kilobit
+    bandwidth_up: 155568 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay18exit --Nickname relay18exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay19exit:
+    network_node_id: 1854
+    ip_addr: 192.42.116.66
+    bandwidth_down: 197144 kilobit
+    bandwidth_up: 197144 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay19exit --Nickname relay19exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay20exit:
+    network_node_id: 1854
+    ip_addr: 192.42.116.92
+    bandwidth_down: 161032 kilobit
+    bandwidth_up: 161032 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay20exit --Nickname relay20exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay21exit:
+    network_node_id: 1854
+    ip_addr: 192.42.116.45
+    bandwidth_down: 177416 kilobit
+    bandwidth_up: 177416 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay21exit --Nickname relay21exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay22exit:
+    network_node_id: 1131
+    ip_addr: 204.8.96.114
+    bandwidth_down: 123144 kilobit
+    bandwidth_up: 123144 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay22exit --Nickname relay22exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay23exit:
+    network_node_id: 1131
+    ip_addr: 204.8.96.144
+    bandwidth_down: 122360 kilobit
+    bandwidth_up: 122360 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay23exit --Nickname relay23exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay24exit:
+    network_node_id: 277
+    ip_addr: 23.191.200.106
+    bandwidth_down: 112696 kilobit
+    bandwidth_up: 112696 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay24exit --Nickname relay24exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay25exit:
+    network_node_id: 277
+    ip_addr: 23.191.200.15
+    bandwidth_down: 94856 kilobit
+    bandwidth_up: 94856 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay25exit --Nickname relay25exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay26exit:
+    network_node_id: 114
+    ip_addr: 93.99.104.40
+    bandwidth_down: 40088 kilobit
+    bandwidth_up: 40088 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay26exit --Nickname relay26exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay27exit:
+    network_node_id: 1903
+    ip_addr: 188.68.41.191
+    bandwidth_down: 55880 kilobit
+    bandwidth_up: 55880 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay27exit --Nickname relay27exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+  relay28guard:
+    network_node_id: 1789
+    ip_addr: 195.154.170.135
+    bandwidth_down: 777440 kilobit
+    bandwidth_up: 777440 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay28guard --Nickname relay28guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay29guard:
+    network_node_id: 1292
+    ip_addr: 109.70.100.247
+    bandwidth_down: 471456 kilobit
+    bandwidth_up: 471456 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay29guard --Nickname relay29guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay30guard:
+    network_node_id: 1422
+    ip_addr: 185.107.94.8
+    bandwidth_down: 486640 kilobit
+    bandwidth_up: 486640 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay30guard --Nickname relay30guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay31guard:
+    network_node_id: 521
+    ip_addr: 37.221.208.216
+    bandwidth_down: 342384 kilobit
+    bandwidth_up: 342384 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay31guard --Nickname relay31guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay32guard:
+    network_node_id: 1742
+    ip_addr: 64.65.0.2
+    bandwidth_down: 290344 kilobit
+    bandwidth_up: 290344 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay32guard --Nickname relay32guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay33guard:
+    network_node_id: 49
+    ip_addr: 103.149.168.185
+    bandwidth_down: 263024 kilobit
+    bandwidth_up: 263024 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay33guard --Nickname relay33guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay34guard:
+    network_node_id: 2041
+    ip_addr: 77.160.53.97
+    bandwidth_down: 244240 kilobit
+    bandwidth_up: 244240 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay34guard --Nickname relay34guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay35guard:
+    network_node_id: 1270
+    ip_addr: 46.232.250.229
+    bandwidth_down: 240752 kilobit
+    bandwidth_up: 240752 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay35guard --Nickname relay35guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay36guard:
+    network_node_id: 1174
+    ip_addr: 94.143.143.25
+    bandwidth_down: 275552 kilobit
+    bandwidth_up: 275552 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay36guard --Nickname relay36guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay37guard:
+    network_node_id: 1854
+    ip_addr: 192.42.116.46
+    bandwidth_down: 226920 kilobit
+    bandwidth_up: 226920 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay37guard --Nickname relay37guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay38guard:
+    network_node_id: 1686
+    ip_addr: 45.140.165.138
+    bandwidth_down: 160160 kilobit
+    bandwidth_up: 160160 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay38guard --Nickname relay38guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay39guard:
+    network_node_id: 1854
+    ip_addr: 192.42.116.94
+    bandwidth_down: 143504 kilobit
+    bandwidth_up: 143504 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay39guard --Nickname relay39guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay40guard:
+    network_node_id: 1100
+    ip_addr: 141.255.165.122
+    bandwidth_down: 164960 kilobit
+    bandwidth_up: 164960 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay40guard --Nickname relay40guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay41guard:
+    network_node_id: 1973
+    ip_addr: 78.80.158.218
+    bandwidth_down: 157072 kilobit
+    bandwidth_up: 157072 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay41guard --Nickname relay41guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay42guard:
+    network_node_id: 2473
+    ip_addr: 82.149.227.236
+    bandwidth_down: 130040 kilobit
+    bandwidth_up: 130040 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay42guard --Nickname relay42guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay43guard:
+    network_node_id: 2044
+    ip_addr: 185.163.47.193
+    bandwidth_down: 123000 kilobit
+    bandwidth_up: 123000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay43guard --Nickname relay43guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay44guard:
+    network_node_id: 1742
+    ip_addr: 64.65.1.141
+    bandwidth_down: 239752 kilobit
+    bandwidth_up: 239752 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay44guard --Nickname relay44guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay45guard:
+    network_node_id: 334
+    ip_addr: 51.222.158.116
+    bandwidth_down: 191104 kilobit
+    bandwidth_up: 191104 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay45guard --Nickname relay45guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay46guard:
+    network_node_id: 1742
+    ip_addr: 64.65.62.197
+    bandwidth_down: 166112 kilobit
+    bandwidth_up: 166112 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay46guard --Nickname relay46guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay47guard:
+    network_node_id: 1742
+    ip_addr: 64.65.1.181
+    bandwidth_down: 236040 kilobit
+    bandwidth_up: 236040 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay47guard --Nickname relay47guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay48guard:
+    network_node_id: 1742
+    ip_addr: 64.65.62.120
+    bandwidth_down: 135776 kilobit
+    bandwidth_up: 135776 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay48guard --Nickname relay48guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay49guard:
+    network_node_id: 1367
+    ip_addr: 173.249.215.201
+    bandwidth_down: 117344 kilobit
+    bandwidth_up: 117344 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay49guard --Nickname relay49guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay50guard:
+    network_node_id: 1047
+    ip_addr: 96.9.98.42
+    bandwidth_down: 109208 kilobit
+    bandwidth_up: 109208 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay50guard --Nickname relay50guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay51guard:
+    network_node_id: 1047
+    ip_addr: 96.9.98.210
+    bandwidth_down: 271632 kilobit
+    bandwidth_up: 271632 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay51guard --Nickname relay51guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay52guard:
+    network_node_id: 1047
+    ip_addr: 96.9.98.76
+    bandwidth_down: 127784 kilobit
+    bandwidth_up: 127784 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay52guard --Nickname relay52guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay53guard:
+    network_node_id: 1742
+    ip_addr: 64.65.1.41
+    bandwidth_down: 229632 kilobit
+    bandwidth_up: 229632 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay53guard --Nickname relay53guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay54guard:
+    network_node_id: 2107
+    ip_addr: 45.32.179.230
+    bandwidth_down: 58120 kilobit
+    bandwidth_up: 58120 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay54guard --Nickname relay54guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay55guard:
+    network_node_id: 1367
+    ip_addr: 173.249.215.212
+    bandwidth_down: 86152 kilobit
+    bandwidth_up: 86152 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay55guard --Nickname relay55guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay56guard:
+    network_node_id: 1064
+    ip_addr: 185.73.211.9
+    bandwidth_down: 37232 kilobit
+    bandwidth_up: 37232 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay56guard --Nickname relay56guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay57guard:
+    network_node_id: 334
+    ip_addr: 50.92.91.229
+    bandwidth_down: 66728 kilobit
+    bandwidth_up: 66728 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay57guard --Nickname relay57guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+  relay58middle:
+    network_node_id: 2088
+    ip_addr: 46.4.66.188
+    bandwidth_down: 544224 kilobit
+    bandwidth_up: 544224 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay58middle --Nickname relay58middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay59middle:
+    network_node_id: 1854
+    ip_addr: 192.42.116.17
+    bandwidth_down: 320240 kilobit
+    bandwidth_up: 320240 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay59middle --Nickname relay59middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay60middle:
+    network_node_id: 165
+    ip_addr: 51.195.118.232
+    bandwidth_down: 364768 kilobit
+    bandwidth_up: 364768 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay60middle --Nickname relay60middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay61middle:
+    network_node_id: 1631
+    ip_addr: 143.20.154.236
+    bandwidth_down: 283680 kilobit
+    bandwidth_up: 283680 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay61middle --Nickname relay61middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay62middle:
+    network_node_id: 1487
+    ip_addr: 95.214.53.96
+    bandwidth_down: 289632 kilobit
+    bandwidth_up: 289632 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay62middle --Nickname relay62middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay63middle:
+    network_node_id: 712
+    ip_addr: 212.21.66.25
+    bandwidth_down: 163640 kilobit
+    bandwidth_up: 163640 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay63middle --Nickname relay63middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay64middle:
+    network_node_id: 1631
+    ip_addr: 157.173.75.40
+    bandwidth_down: 191888 kilobit
+    bandwidth_up: 191888 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay64middle --Nickname relay64middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay65middle:
+    network_node_id: 2001
+    ip_addr: 193.105.134.16
+    bandwidth_down: 126624 kilobit
+    bandwidth_up: 126624 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay65middle --Nickname relay65middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay66middle:
+    network_node_id: 2177
+    ip_addr: 95.234.156.219
+    bandwidth_down: 72288 kilobit
+    bandwidth_up: 72288 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay66middle --Nickname relay66middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay67middle:
+    network_node_id: 2044
+    ip_addr: 132.243.165.77
+    bandwidth_down: 91376 kilobit
+    bandwidth_up: 91376 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay67middle --Nickname relay67middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay68middle:
+    network_node_id: 487
+    ip_addr: 199.184.215.11
+    bandwidth_down: 145296 kilobit
+    bandwidth_up: 145296 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay68middle --Nickname relay68middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay69middle:
+    network_node_id: 1225
+    ip_addr: 65.109.139.224
+    bandwidth_down: 68072 kilobit
+    bandwidth_up: 68072 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay69middle --Nickname relay69middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay70middle:
+    network_node_id: 286
+    ip_addr: 87.76.129.79
+    bandwidth_down: 114056 kilobit
+    bandwidth_up: 114056 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay70middle --Nickname relay70middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay71middle:
+    network_node_id: 1640
+    ip_addr: 70.34.197.223
+    bandwidth_down: 58224 kilobit
+    bandwidth_up: 58224 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay71middle --Nickname relay71middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay72middle:
+    network_node_id: 1143
+    ip_addr: 198.46.234.171
+    bandwidth_down: 64904 kilobit
+    bandwidth_up: 64904 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay72middle --Nickname relay72middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay73middle:
+    network_node_id: 1742
+    ip_addr: 64.65.2.106
+    bandwidth_down: 71648 kilobit
+    bandwidth_up: 71648 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay73middle --Nickname relay73middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay74middle:
+    network_node_id: 1742
+    ip_addr: 64.65.2.58
+    bandwidth_down: 55992 kilobit
+    bandwidth_up: 55992 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay74middle --Nickname relay74middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay75middle:
+    network_node_id: 1742
+    ip_addr: 64.65.2.39
+    bandwidth_down: 66504 kilobit
+    bandwidth_up: 66504 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay75middle --Nickname relay75middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay76middle:
+    network_node_id: 1398
+    ip_addr: 198.23.200.229
+    bandwidth_down: 96504 kilobit
+    bandwidth_up: 96504 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay76middle --Nickname relay76middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay77middle:
+    network_node_id: 2001
+    ip_addr: 193.105.134.186
+    bandwidth_down: 60416 kilobit
+    bandwidth_up: 60416 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay77middle --Nickname relay77middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay78middle:
+    network_node_id: 18
+    ip_addr: 37.222.201.171
+    bandwidth_down: 24184 kilobit
+    bandwidth_up: 24184 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay78middle --Nickname relay78middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay79middle:
+    network_node_id: 1405
+    ip_addr: 138.75.102.22
+    bandwidth_down: 54264 kilobit
+    bandwidth_up: 54264 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay79middle --Nickname relay79middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay80middle:
+    network_node_id: 1405
+    ip_addr: 213.163.196.82
+    bandwidth_down: 45112 kilobit
+    bandwidth_up: 45112 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay80middle --Nickname relay80middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay81middle:
+    network_node_id: 728
+    ip_addr: 31.13.195.248
+    bandwidth_down: 55792 kilobit
+    bandwidth_up: 55792 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay81middle --Nickname relay81middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay82middle:
+    network_node_id: 2470
+    ip_addr: 114.23.118.149
+    bandwidth_down: 36600 kilobit
+    bandwidth_up: 36600 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay82middle --Nickname relay82middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay83middle:
+    network_node_id: 1980
+    ip_addr: 67.245.193.165
+    bandwidth_down: 17680 kilobit
+    bandwidth_up: 17680 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay83middle --Nickname relay83middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay84middle:
+    network_node_id: 1742
+    ip_addr: 64.65.3.41
+    bandwidth_down: 26352 kilobit
+    bandwidth_up: 26352 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay84middle --Nickname relay84middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay85middle:
+    network_node_id: 648
+    ip_addr: 109.230.236.194
+    bandwidth_down: 23408 kilobit
+    bandwidth_up: 23408 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay85middle --Nickname relay85middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay86middle:
+    network_node_id: 673
+    ip_addr: 146.70.80.101
+    bandwidth_down: 11056 kilobit
+    bandwidth_up: 11056 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay86middle --Nickname relay86middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay87middle:
+    network_node_id: 227
+    ip_addr: 85.89.172.239
+    bandwidth_down: 9760 kilobit
+    bandwidth_up: 9760 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay87middle --Nickname relay87middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay88middle:
+    network_node_id: 2165
+    ip_addr: 2.7.166.0
+    bandwidth_down: 7144 kilobit
+    bandwidth_up: 7144 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay88middle --Nickname relay88middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay89middle:
+    network_node_id: 101
+    ip_addr: 81.232.160.94
+    bandwidth_down: 5672 kilobit
+    bandwidth_up: 5672 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay89middle --Nickname relay89middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay90middle:
+    network_node_id: 1478
+    ip_addr: 207.180.192.66
+    bandwidth_down: 1720 kilobit
+    bandwidth_up: 1720 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay90middle --Nickname relay90middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  relay91middle:
+    network_node_id: 2362
+    ip_addr: 104.237.151.113
+    bandwidth_down: 38760 kilobit
+    bandwidth_up: 38760 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --Address relay91middle --Nickname relay91middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+  server1exit:
+    network_node_id: 1312
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server2exit:
+    network_node_id: 64
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server3exit:
+    network_node_id: 1747
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server4exit:
+    network_node_id: 67
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server5exit:
+    network_node_id: 410
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server6exit:
+    network_node_id: 1431
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server7exit:
+    network_node_id: 1815
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server8exit:
+    network_node_id: 198
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server9exit:
+    network_node_id: 1230
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server10exit:
+    network_node_id: 715
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  perfclient1exit:
+    network_node_id: 2359
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-perf-exit.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  perfclient2exit:
+    network_node_id: 2359
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-perf-exit.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  perfclient3exit:
+    network_node_id: 473
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-perf-exit.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  perfclient4exit:
+    network_node_id: 1792
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-perf-exit.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  perfclient5exit:
+    network_node_id: 662
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-perf-exit.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  perfclient6exit:
+    network_node_id: 988
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-perf-exit.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  perfclient7exit:
+    network_node_id: 2359
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-perf-exit.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  perfclient8exit:
+    network_node_id: 2359
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-perf-exit.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  perfclient9exit:
+    network_node_id: 2359
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-perf-exit.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  perfclient10exit:
+    network_node_id: 1475
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen-perf-exit.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient1exit:
+    network_node_id: 1967
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: &id001
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient2exit:
+    network_node_id: 1297
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient3exit:
+    network_node_id: 2128
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient4exit:
+    network_node_id: 1930
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient5exit:
+    network_node_id: 1288
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient6exit:
+    network_node_id: 444
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient7exit:
+    network_node_id: 463
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient8exit:
+    network_node_id: 1830
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient9exit:
+    network_node_id: 1323
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient10exit:
+    network_node_id: 344
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient11exit:
+    network_node_id: 95
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient12exit:
+    network_node_id: 28
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient13exit:
+    network_node_id: 1184
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient14exit:
+    network_node_id: 2247
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient15exit:
+    network_node_id: 974
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient16exit:
+    network_node_id: 1341
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient17exit:
+    network_node_id: 1042
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient18exit:
+    network_node_id: 1444
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient19exit:
+    network_node_id: 1772
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient20exit:
+    network_node_id: 261
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient21exit:
+    network_node_id: 1056
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient22exit:
+    network_node_id: 2411
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient23exit:
+    network_node_id: 1397
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient24exit:
+    network_node_id: 2435
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient25exit:
+    network_node_id: 1803
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient26exit:
+    network_node_id: 468
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient27exit:
+    network_node_id: 1047
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient28exit:
+    network_node_id: 856
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient29exit:
+    network_node_id: 2193
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient30exit:
+    network_node_id: 2201
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient31exit:
+    network_node_id: 1802
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient32exit:
+    network_node_id: 1402
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient33exit:
+    network_node_id: 1076
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient34exit:
+    network_node_id: 719
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient35exit:
+    network_node_id: 2249
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient36exit:
+    network_node_id: 817
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient37exit:
+    network_node_id: 1228
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient38exit:
+    network_node_id: 776
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient39exit:
+    network_node_id: 1225
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient40exit:
+    network_node_id: 1412
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient41exit:
+    network_node_id: 348
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient42exit:
+    network_node_id: 953
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient43exit:
+    network_node_id: 88
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient44exit:
+    network_node_id: 1856
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient45exit:
+    network_node_id: 1341
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient46exit:
+    network_node_id: 320
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient47exit:
+    network_node_id: 2385
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient48exit:
+    network_node_id: 1631
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient49exit:
+    network_node_id: 571
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient50exit:
+    network_node_id: 1057
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient51exit:
+    network_node_id: 970
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient52exit:
+    network_node_id: 200
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient53exit:
+    network_node_id: 1181
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient54exit:
+    network_node_id: 1020
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient55exit:
+    network_node_id: 823
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient56exit:
+    network_node_id: 1970
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient57exit:
+    network_node_id: 1877
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient58exit:
+    network_node_id: 1136
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient59exit:
+    network_node_id: 1369
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient60exit:
+    network_node_id: 735
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient61exit:
+    network_node_id: 2267
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient62exit:
+    network_node_id: 2102
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient63exit:
+    network_node_id: 2453
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient64exit:
+    network_node_id: 2376
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient65exit:
+    network_node_id: 1617
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient66exit:
+    network_node_id: 2313
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient67exit:
+    network_node_id: 1012
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient68exit:
+    network_node_id: 724
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient69exit:
+    network_node_id: 97
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient70exit:
+    network_node_id: 2077
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient71exit:
+    network_node_id: 708
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient72exit:
+    network_node_id: 1249
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient73exit:
+    network_node_id: 343
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient74exit:
+    network_node_id: 1309
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient75exit:
+    network_node_id: 2148
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient76exit:
+    network_node_id: 277
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient77exit:
+    network_node_id: 2035
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient78exit:
+    network_node_id: 307
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient79exit:
+    network_node_id: 1822
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient80exit:
+    network_node_id: 47
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient81exit:
+    network_node_id: 1191
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient82exit:
+    network_node_id: 1915
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient83exit:
+    network_node_id: 1295
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient84exit:
+    network_node_id: 1966
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient85exit:
+    network_node_id: 1914
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient86exit:
+    network_node_id: 604
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient87exit:
+    network_node_id: 215
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient88exit:
+    network_node_id: 1999
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient89exit:
+    network_node_id: 1856
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient90exit:
+    network_node_id: 1269
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient91exit:
+    network_node_id: 108
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient92exit:
+    network_node_id: 2425
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient93exit:
+    network_node_id: 2516
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient94exit:
+    network_node_id: 671
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient95exit:
+    network_node_id: 666
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient96exit:
+    network_node_id: 577
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient97exit:
+    network_node_id: 436
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient98exit:
+    network_node_id: 1251
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient99exit:
+    network_node_id: 1227
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient100exit:
+    network_node_id: 466
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  client-01:
+    network_node_id: 1444
+    ip_addr: 100.0.3.1
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-01.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 438
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 528
+      shutdown_signal: SIGTERM
+  server-01:
+    network_node_id: 64
+    ip_addr: 100.0.4.1
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-02:
+    network_node_id: 1076
+    ip_addr: 100.0.3.2
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-02.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 423
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 513
+      shutdown_signal: SIGTERM
+  server-02:
+    network_node_id: 198
+    ip_addr: 100.0.4.2
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-03:
+    network_node_id: 1251
+    ip_addr: 100.0.3.3
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-03.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 434
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 524
+      shutdown_signal: SIGTERM
+  server-03:
+    network_node_id: 198
+    ip_addr: 100.0.4.3
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-04:
+    network_node_id: 1966
+    ip_addr: 100.0.3.4
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-04.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 432
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 522
+      shutdown_signal: SIGTERM
+  server-04:
+    network_node_id: 67
+    ip_addr: 100.0.4.4
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-05:
+    network_node_id: 1184
+    ip_addr: 100.0.3.5
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-05.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 435
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 525
+      shutdown_signal: SIGTERM
+  server-05:
+    network_node_id: 1312
+    ip_addr: 100.0.4.5
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-06:
+    network_node_id: 1057
+    ip_addr: 100.0.3.6
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-06.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 433
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 523
+      shutdown_signal: SIGTERM
+  server-06:
+    network_node_id: 715
+    ip_addr: 100.0.4.6
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-07:
+    network_node_id: 1251
+    ip_addr: 100.0.3.7
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-07.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 444
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 534
+      shutdown_signal: SIGTERM
+  server-07:
+    network_node_id: 1312
+    ip_addr: 100.0.4.7
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-08:
+    network_node_id: 1269
+    ip_addr: 100.0.3.8
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-08.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 434
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 524
+      shutdown_signal: SIGTERM
+  server-08:
+    network_node_id: 410
+    ip_addr: 100.0.4.8
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-09:
+    network_node_id: 2516
+    ip_addr: 100.0.3.9
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-09.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 445
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 535
+      shutdown_signal: SIGTERM
+  server-09:
+    network_node_id: 67
+    ip_addr: 100.0.4.9
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-10:
+    network_node_id: 277
+    ip_addr: 100.0.3.10
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-10.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 423
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 513
+      shutdown_signal: SIGTERM
+  server-10:
+    network_node_id: 1431
+    ip_addr: 100.0.4.10
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-11:
+    network_node_id: 1930
+    ip_addr: 100.0.3.11
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-11.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 420
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 510
+      shutdown_signal: SIGTERM
+  server-11:
+    network_node_id: 1312
+    ip_addr: 100.0.4.11
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-12:
+    network_node_id: 1966
+    ip_addr: 100.0.3.12
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-12.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 437
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 527
+      shutdown_signal: SIGTERM
+  server-12:
+    network_node_id: 1312
+    ip_addr: 100.0.4.12
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-13:
+    network_node_id: 571
+    ip_addr: 100.0.3.13
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-13.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 441
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 531
+      shutdown_signal: SIGTERM
+  server-13:
+    network_node_id: 67
+    ip_addr: 100.0.4.13
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-14:
+    network_node_id: 823
+    ip_addr: 100.0.3.14
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-14.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 443
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 533
+      shutdown_signal: SIGTERM
+  server-14:
+    network_node_id: 1312
+    ip_addr: 100.0.4.14
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-15:
+    network_node_id: 724
+    ip_addr: 100.0.3.15
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-15.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 427
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 517
+      shutdown_signal: SIGTERM
+  server-15:
+    network_node_id: 198
+    ip_addr: 100.0.4.15
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-16:
+    network_node_id: 2376
+    ip_addr: 100.0.3.16
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-16.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 437
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 527
+      shutdown_signal: SIGTERM
+  server-16:
+    network_node_id: 67
+    ip_addr: 100.0.4.16
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-17:
+    network_node_id: 1341
+    ip_addr: 100.0.3.17
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-17.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 427
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 517
+      shutdown_signal: SIGTERM
+  server-17:
+    network_node_id: 67
+    ip_addr: 100.0.4.17
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-18:
+    network_node_id: 1251
+    ip_addr: 100.0.3.18
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-18.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 434
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 524
+      shutdown_signal: SIGTERM
+  server-18:
+    network_node_id: 410
+    ip_addr: 100.0.4.18
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-19:
+    network_node_id: 2128
+    ip_addr: 100.0.3.19
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-19.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 433
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 523
+      shutdown_signal: SIGTERM
+  server-19:
+    network_node_id: 1230
+    ip_addr: 100.0.4.19
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running
+  client-20:
+    network_node_id: 1295
+    ip_addr: 100.0.3.20
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    host_options:
+      pcap_enabled: true
+      pcap_capture_size: 100 B
+    processes:
+    - path: ~/.local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment: *id001
+      start_time: 240
+      expected_final_state: running
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.client-20.markov.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 423
+      expected_final_state:
+        signaled: SIGTERM
+      shutdown_time: 513
+      shutdown_signal: SIGTERM
+  server-20:
+    network_node_id: 1747
+    ip_addr: 100.0.4.20
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: ~/.local/bin/tgen
+      args: ../../../conf/tgen.server-measured.graphml.xml
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 1
+      expected_final_state: running

@@ -2,26 +2,27 @@
 # Copies the logs that show each Tor network worked into logs/, with a
 # summary.txt per network. Large logs are compressed with xz.
 #
-# Usage: scripts/collect_logs.sh [docker|shadow|tornet ...]   (default: all)
-#   docker: the containers of docker/compose.yml must exist (running or stopped)
-#   shadow: needs shadow/shadow.data from scripts/run_shadow_experiment.sh
-#   tornet: needs tornet/shadow.data from scripts/run_tornet_experiment.sh
-#           (or TORNET_DIR=<dir> for a run made elsewhere),
-#           and the stage/generate logs in ~/src/tornet-data (if regenerated)
+# Usage: scripts/collect_logs.sh [docker|shadow|shadow-markov|tornet|tornet-markov ...]
+#        (default: all)
+#   docker:  the containers of docker/compose.yml must exist (running or stopped)
+#   shadow, shadow-markov: need shadow/<name>.data from scripts/run_shadow_experiment.sh
+#   tornet, tornet-markov: need tornet/shadow.data or tornet/markov.data from
+#            scripts/run_tornet_experiment.sh (or TORNET_DIR=<dir> for a run made
+#            elsewhere), and the stage/generate logs in ~/src/tornet-data (if regenerated)
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 work=${TORNET_WORK:-$HOME/src/tornet-data}   # stage/generate logs
 tornet=${TORNET_DIR:-$root/tornet}           # where the simulation ran
 targets=("$@")
-[ ${#targets[@]} -gt 0 ] || targets=(docker shadow tornet)
+[ ${#targets[@]} -gt 0 ] || targets=(docker shadow shadow-markov tornet tornet-markov)
 
 # Per-client TGen and Tor results of a Shadow run, one line per client.
 shadow_summary() {
     local data=$1
-    printf "%-10s %-22s %8s %8s\n" host tor_bootstrapped_100% fetches_ok errors
+    printf "%-10s %-22s %10s %8s\n" host tor_bootstrapped_100% streams_ok errors
     for host in "$data"/hosts/client-*; do
-        printf "%-10s %-22s %8s %8s\n" "$(basename "$host")" \
+        printf "%-10s %-22s %10s %8s\n" "$(basename "$host")" \
             "$(grep -m1 'Bootstrapped 100%' "$host"/tor.*.stdout | awk '{print $1, $2, $3}')" \
             "$(grep -c stream-success "$host"/tgen.*.stdout || true)" \
             "$(grep -c stream-error "$host"/tgen.*.stdout || true)"
@@ -62,32 +63,35 @@ for target in "${targets[@]}"; do
             echo "HTTP requests nginx served through Tor: $(grep -c 'GET / ' "$out/web.log" || true)"
         } > "$out/summary.txt"
         ;;
-    shadow)
-        data=$root/shadow/shadow.data
-        xz -c "$root/shadow/shadow.log" > "$out/shadow.log.xz"
+    shadow | shadow-markov)
+        data=$root/shadow/$target.data
+        config=$([ "$target" = shadow ] && echo shadow.yaml || echo shadow-markov.yaml)
+        xz -c "$root/shadow/$target.log" > "$out/shadow.log.xz"
         copy_client_logs "$data" "$out"
         for host in 4uthority exit1 exit2; do
             xz -c "$data"/hosts/$host/tor.*.stdout > "$out/tor/$host.tor.log.xz"
         done
         {
-            echo "Shadow experiment (shadow/shadow.yaml)."
+            echo "Shadow experiment (shadow/$config), seed 1."
             # Shadow fails the run if any process does not end in its expected_final_state.
-            echo "Shadow: $(tail -1 "$root/shadow/shadow.err")"
+            echo "Shadow: $(tail -1 "$root/shadow/$target.err")"
             echo
             shadow_summary "$data"
         } > "$out/summary.txt"
         ;;
-    tornet)
-        data=$tornet/shadow.data
-        cp "$tornet/shadow.err" "$out/shadow-progress.txt"
-        cp "$tornet/time.txt" "$out/shadow-time.txt"
-        xz -c "$tornet/shadow.log" > "$out/shadow.log.xz"
+    tornet | tornet-markov)
+        run=$([ "$target" = tornet ] && echo shadow || echo markov)
+        config=$([ "$target" = tornet ] && echo shadow.config.yaml || echo shadow-markov.config.yaml)
+        data=$tornet/$run.data
+        cp "$tornet/$run.err" "$out/shadow-progress.txt"
+        cp "$tornet/$run-time.txt" "$out/shadow-time.txt"
+        xz -c "$tornet/$run.log" > "$out/shadow.log.xz"
         for f in stage.log generate.log; do
             [ -f "$work/$f" ] && cp "$work/$f" "$out/tornettools-$f"
         done
         copy_client_logs "$data" "$out"
         {
-            echo "tornettools 1% network (tornet/shadow.config.yaml), October 2026 Tor data."
+            echo "tornettools 1% network (tornet/$config), October 2026 Tor data."
             tail -2 "$out/shadow-progress.txt" | tr '\r' '\n' | grep -E 'completed|Progress' | tail -2
             grep -E 'Elapsed|Maximum resident|Exit status' "$out/shadow-time.txt"
             echo

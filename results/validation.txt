@@ -23,6 +23,17 @@
   ok   shadow: DTW top-1 20% and TPR/FPR match the reported numbers
   info cross-correlation over the PDF's full lag range: own exit first in 0/20
 
+== shadow-markov (data/pcaps/shadow-markov)
+  ok   shadow-markov: all packets match the capture filters (0 outside)
+  ok   shadow-markov: every exit trace holds TCP connections to its server (65-236 per trace)
+  ok   shadow-markov: Pearson matches Rust (max difference 1.2e-14)
+  ok   shadow-markov: Pearson top-1 5% and TPR/FPR match the reported numbers
+  ok   shadow-markov: Cross-Correlation matches Rust (max difference 2.8e-14)
+  ok   shadow-markov: Cross-Correlation top-1 10% and TPR/FPR match the reported numbers
+  ok   shadow-markov: DTW matches Rust (max difference 0.0e+00)
+  ok   shadow-markov: DTW top-1 25% and TPR/FPR match the reported numbers
+  info cross-correlation over the PDF's full lag range: own exit first in 3/20
+
 == tornet (data/pcaps/tornet)
   ok   tornet: all packets match the capture filters (0 outside)
   ok   tornet: every exit trace holds 25 fetches (TCP connections: [25])
@@ -32,6 +43,17 @@
   ok   tornet: Cross-Correlation top-1 15% and TPR/FPR match the reported numbers
   ok   tornet: DTW matches Rust (max difference 0.0e+00)
   ok   tornet: DTW top-1 15% and TPR/FPR match the reported numbers
+  info cross-correlation over the PDF's full lag range: own exit first in 2/20
+
+== tornet-markov (data/pcaps/tornet-markov)
+  ok   tornet-markov: all packets match the capture filters (0 outside)
+  ok   tornet-markov: every exit trace holds TCP connections to its server (72-211 per trace)
+  ok   tornet-markov: Pearson matches Rust (max difference 7.7e-15)
+  ok   tornet-markov: Pearson top-1 15% and TPR/FPR match the reported numbers
+  ok   tornet-markov: Cross-Correlation matches Rust (max difference 3.3e-14)
+  ok   tornet-markov: Cross-Correlation top-1 10% and TPR/FPR match the reported numbers
+  ok   tornet-markov: DTW matches Rust (max difference 0.0e+00)
+  ok   tornet-markov: DTW top-1 10% and TPR/FPR match the reported numbers
   info cross-correlation over the PDF's full lag range: own exit first in 2/20
 
 All checks passed.

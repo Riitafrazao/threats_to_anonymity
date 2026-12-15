@@ -1,0 +1,33 @@
+tornettools 1% network (tornet/shadow-markov.config.yaml), October 2026 Tor data.
+Progress: 99% — simulated: 00:09:52.000/00:10:00, realtime: 00:23:00, processes failed: 0
+** Shadow completed successfully
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 25:09.38
+	Maximum resident set size (kbytes): 1967648
+	Exit status: 0
+
+Background traffic (tornettools' markov and perf clients):
+  markovclient: 42718 streams completed, 14 failed
+  perfclient: 40 streams completed, 0 failed
+
+Measured clients:
+host       tor_bootstrapped_100%  streams_ok   errors
+client-01  Jan 01 00:04:12.391            87        0
+client-02  Jan 01 00:04:02.294            76        0
+client-03  Jan 01 00:04:12.461            87        0
+client-04  Jan 01 00:04:04.484            94        0
+client-05  Jan 01 00:04:04.657            42        0
+client-06  Jan 01 00:04:12.244            58        0
+client-07  Jan 01 00:04:12.581            91        0
+client-08  Jan 01 00:04:12.857            96        0
+client-09  Jan 01 00:04:04.548            58        0
+client-10  Jan 01 00:04:04.596            92        0
+client-11  Jan 01 00:04:04.555            42        0
+client-12  Jan 01 00:04:04.594            95        0
+client-13  Jan 01 00:04:03.328           120        0
+client-14  Jan 01 00:04:02.239           127        0
+client-15  Jan 01 00:04:06.306           125        0
+client-16  Jan 01 00:04:04.519           110        0
+client-17  Jan 01 00:04:12.164           103        0
+client-18  Jan 01 00:04:04.528            59        0
+client-19  Jan 01 00:04:14.097           115        0
+client-20  Jan 01 00:04:13.079            51        0

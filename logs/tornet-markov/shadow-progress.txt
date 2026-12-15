@@ -1,0 +1,26 @@
+Running as unit: run-re2c28cf0eb5c4c8cb1d954ae0be68812.scope; invocation ID: c64f96d7bc0d4264a32e608616ed75a0
+** Starting Shadow 3.3.0
+Progress: 37% — simulated: 00:03:43.926/00:10:00, realtime: 00:01:00, processes failed: 0
+Progress: 52% — simulated: 00:05:14.011/00:10:00, realtime: 00:02:00, processes failed: 0
+Progress: 57% — simulated: 00:05:44.314/00:10:00, realtime: 00:03:00, processes failed: 0
+Progress: 60% — simulated: 00:06:01.919/00:10:00, realtime: 00:04:00, processes failed: 0
+Progress: 63% — simulated: 00:06:16.755/00:10:00, realtime: 00:05:00, processes failed: 0
+Progress: 65% — simulated: 00:06:31.120/00:10:00, realtime: 00:06:00, processes failed: 0
+Progress: 67% — simulated: 00:06:42.495/00:10:00, realtime: 00:07:00, processes failed: 0
+Progress: 70% — simulated: 00:06:57.189/00:10:00, realtime: 00:08:00, processes failed: 0
+Progress: 72% — simulated: 00:07:12.126/00:10:00, realtime: 00:09:00, processes failed: 0
+Progress: 74% — simulated: 00:07:25.749/00:10:00, realtime: 00:10:00, processes failed: 0
+Progress: 76% — simulated: 00:07:37.991/00:10:00, realtime: 00:11:00, processes failed: 0
+Progress: 78% — simulated: 00:07:49.743/00:10:00, realtime: 00:12:00, processes failed: 0
+Progress: 80% — simulated: 00:08:00.497/00:10:00, realtime: 00:13:00, processes failed: 0
+Progress: 82% — simulated: 00:08:11.114/00:10:00, realtime: 00:14:00, processes failed: 0
+Progress: 84% — simulated: 00:08:22.550/00:10:00, realtime: 00:15:00, processes failed: 0
+Progress: 86% — simulated: 00:08:33.247/00:10:00, realtime: 00:16:00, processes failed: 0
+Progress: 87% — simulated: 00:08:44.561/00:10:00, realtime: 00:17:00, processes failed: 0
+Progress: 89% — simulated: 00:08:56.353/00:10:00, realtime: 00:18:00, processes failed: 0
+Progress: 91% — simulated: 00:09:07.783/00:10:00, realtime: 00:19:00, processes failed: 0
+Progress: 93% — simulated: 00:09:18.723/00:10:00, realtime: 00:20:00, processes failed: 0
+Progress: 95% — simulated: 00:09:29.886/00:10:00, realtime: 00:21:00, processes failed: 0
+Progress: 97% — simulated: 00:09:40.970/00:10:00, realtime: 00:22:00, processes failed: 0
+Progress: 99% — simulated: 00:09:52.000/00:10:00, realtime: 00:23:00, processes failed: 0
+** Shadow completed successfully

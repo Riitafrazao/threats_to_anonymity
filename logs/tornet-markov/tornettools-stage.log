@@ -1,0 +1,81 @@
+2026-12-14 13:34:53 1797255293.525002 [tornettools] [INFO] Logging system initialized! Logging events to stdout and to '/home/rita/src/tornet-data/tornettools.stage.2026-12-14.13.34.53.log'
+2026-12-14 13:34:53 1797255293.526125 [tornettools] [INFO] Seeded standard and numpy PRNGs with seed=1234634756
+2026-12-14 13:34:53 1797255293.526220 [tornettools] [INFO] The argument namespace is: Namespace(do_version=False, quiet=0, seed=1234634756, command='stage', consensus_path='/home/rita/src/tornet-data/consensuses-2026-10', server_descriptor_path='/home/rita/src/tornet-data/server-descriptors-2026-10', user_stats_path='/home/rita/src/tornet-data/userstats-relay-country.csv', tmodel_git_path='/home/rita/src/tornet-data/tmodel-ccs2018.github.io', onionperf_data_path='/home/rita/src/tornet-data/onionperf-2026-10', bandwidth_data_path='/home/rita/src/tornet-data/bandwidth-2026-10.csv', geoip_path='/home/rita/src/tor/src/config/geoip', prefix='/home/rita/src/tornet-data', nprocesses=2, do_compress=False, remove_nodes_without_country_code=False, func=<function stage at 0x719898a0a980>, formatter_class=<class '__main__.CustomHelpFormatter'>)
+2026-12-14 13:34:53 1797255293.530525 [tornettools] [INFO] The platform is: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39
+2026-12-14 13:34:53 1797255293.530594 [tornettools] [INFO] System info: uname_result(system='Linux', node='DESKTOP-RJBCFNQ', release='6.18.58.1-microsoft-standard-WSL2', version='#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026', machine='x86_64')
+2026-12-14 13:34:53 1797255293.875447 [tornettools] [INFO] Starting to process Tor metrics data using 2 processes
+2026-12-14 13:34:53 1797255293.885953 [tornettools] [INFO] Processing 738 consensus files from /home/rita/src/tornet-data/consensuses-2026-10...
+2026-12-14 13:46:30 1797255990.225234 [tornettools] [INFO] Found 11221 total unique relays during 2026-10-01--2026-10-31 with a median network size of 9112 relays
+2026-12-14 13:46:53 1797256013.377176 [tornettools] [INFO] Processing 511142 server descriptor files from /home/rita/src/tornet-data/server-descriptors-2026-10...
+2026-12-14 13:52:46 1797256366.225138 [tornettools] [INFO] We found bandwidth information for 11215 of 11221 relays
+2026-12-14 13:52:52 1797256372.260426 [tornettools] [INFO] Writing relay info to /home/rita/src/tornet-data/relayinfo_staging_2026-10-01--2026-10-31.json
+2026-12-14 13:52:55 1797256375.997044 [tornettools] [INFO] Processing user file from /home/rita/src/tornet-data/userstats-relay-country.csv...
+2026-12-14 13:53:17 1797256397.358443 [tornettools] [INFO] Writing user info to /home/rita/src/tornet-data/userinfo_staging_2026-10-01--2026-10-31.json
+2026-12-14 13:53:17 1797256397.380154 [tornettools] [INFO] Reading compressed network graph /home/rita/src/tornet-data/tmodel-ccs2018.github.io/data/shadow/network/atlas_v201801.shadow_v2.gml.xz
+2026-12-14 13:58:10 1797256690.395036 [tornettools] [INFO] Finished reading network graph
+2026-12-14 13:58:22 1797256702.249564 [tornettools] [INFO] Parsing bandwidth data stored in '/home/rita/src/tornet-data/bandwidth-2026-10.csv'
+2026-12-14 13:58:22 1797256702.254999 [tornettools] [INFO] Finished parsing bandwidth data
+2026-12-14 13:58:22 1797256702.255352 [tornettools] [INFO] Extracting onionperf data stored in '/home/rita/src/tornet-data/onionperf-2026-10'
+2026-12-14 13:58:22 1797256702.259470 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/29/2026-10-29.op-us9a-cc.onionperf.analysis.json.xz'
+2026-12-14 13:58:22 1797256702.897959 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/29/2026-10-29.op-nl9a-cc.onionperf.analysis.json.xz'
+2026-12-14 13:58:23 1797256703.382921 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/29/2026-10-29.op-hk9a-cc.onionperf.analysis.json.xz'
+2026-12-14 13:58:23 1797256703.709538 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/29/2026-10-29.op-hk9a-conflux.onionperf.analysis.json.xz'
+2026-12-14 13:58:24 1797256704.835143 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/29/2026-10-29.op-nl9a-conflux.onionperf.analysis.json.xz'
+2026-12-14 13:58:25 1797256705.303255 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/28/2026-10-28.op-nl9a-cc.onionperf.analysis.json.xz'
+2026-12-14 13:58:25 1797256705.611192 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/28/2026-10-28.op-nl9a-conflux.onionperf.analysis.json.xz'
+2026-12-14 13:58:25 1797256705.982210 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/31/2026-10-31.op-us9a-conflux.onionperf.analysis.json.xz'
+2026-12-14 13:58:26 1797256706.317631 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/31/2026-10-31.op-hk9a-cc.onionperf.analysis.json.xz'
+2026-12-14 13:58:26 1797256706.547757 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/31/2026-10-31.op-us9a-cc.onionperf.analysis.json.xz'
+2026-12-14 13:58:26 1797256706.838331 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/31/2026-10-31.op-nl9a-cc.onionperf.analysis.json.xz'
+2026-12-14 13:58:27 1797256707.112954 [tornettools] [INFO] Processing onionperf file: '/home/rita/src/tornet-data/onionperf-2026-10/31/2026-10-31.op-nl9a-conflux.onionperf.analysis.json.xz'
+Traceback (most recent call last):
+  File "/home/rita/.local/bin/tornettools", line 741, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/rita/.local/bin/tornettools", line 614, in main
+    rv = args.func(args)
+         ^^^^^^^^^^^^^^^
+  File "/home/rita/.local/bin/tornettools", line 631, in stage
+    return parse_onionperf.run(args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rita/.local/venvs/tornettools/lib/python3.12/site-packages/tornettools/parse_onionperf.py", line 24, in run
+    __extract_onionperf_data(args, db)
+  File "/home/rita/.local/venvs/tornettools/lib/python3.12/site-packages/tornettools/parse_onionperf.py", line 63, in __extract_onionperf_data
+    data = json.load(fin)
+           ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+                 ^^^^^^^^^
+  File "/usr/lib/python3.12/lzma.py", line 200, in read
+    return self._buffer.read(size)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/_compression.py", line 118, in readall
+    while data := self.read(sys.maxsize):
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/_compression.py", line 99, in read
+    raise EOFError("Compressed file ended before the "
+EOFError: Compressed file ended before the end-of-stream marker was reached
+Command exited with non-zero status 1
+	Command being timed: "tornettools stage consensuses-2026-10 server-descriptors-2026-10 userstats-relay-country.csv tmodel-ccs2018.github.io --onionperf_data_path onionperf-2026-10 --bandwidth_data_path bandwidth-2026-10.csv --geoip_path /home/rita/src/tor/src/config/geoip --prefix /home/rita/src/tornet-data -m 2"
+	User time (seconds): 1942.59
+	System time (seconds): 304.32
+	Percent of CPU this job got: 158%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:34.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3138768
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 64
+	Minor (reclaiming a frame) page faults: 3171111
+	Voluntary context switches: 585996
+	Involuntary context switches: 5312
+	Swaps: 0
+	File system inputs: 13017872
+	File system outputs: 10680
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

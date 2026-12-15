@@ -62,9 +62,9 @@ export PATH=$HOME/.local/bin:$PATH
 | Path | What |
 |---|---|
 | [docker/](docker/) | Dockerfile and `compose.yml` of the Lab 6 network |
-| [shadow/](shadow/) | Shadow experiment: `shadow.yaml`, Tor configs, TGen graphs (`conf/tgen.*.graphml.xml`), keys of the test network |
-| [tornet/](tornet/) | tornettools 1% network with our clients: `shadow.config.yaml`, `conf/` (torrc files, TGen models), `shadow.data.template/` (relay keys and per-host configs) |
-| [data/pcaps/](data/pcaps/) | Captures: one `client.pcap` + `exit.pcap` per session, `flows.csv` = ground truth, `raw/` = full host captures |
+| [shadow/](shadow/) | Shadow experiments: `shadow.yaml` (curl-like traffic) and `shadow-markov.yaml` (Markov traffic), Tor configs, TGen graphs and the CCS 2018 Markov models (`conf/tgen.*.graphml*`), keys of the test network |
+| [tornet/](tornet/) | tornettools 1% network with our clients: `shadow.config.yaml` (curl-like traffic) and `shadow-markov.config.yaml` (Markov traffic), `conf/` (torrc files, TGen models), `shadow.data.template/` (relay keys and per-host configs) |
+| [data/pcaps/](data/pcaps/) | Captures: one `client.pcap` + `exit.pcap` per session, `flows.csv` = ground truth, `raw/` = full host captures; `shadow-seeds/` = the repetitions with seeds 2–5 |
 | [logs/](logs/) | Logs that show each network worked, with a `summary.txt` per network |
 | [results/](results/) | Scores (`*_scores.csv`), printed output (`*.txt`), `validation.txt` |
 | [scripts/](scripts/) | Everything that builds, runs, cuts, validates and collects |
@@ -90,11 +90,13 @@ scripts/collect_logs.sh docker               # -> logs/docker/
 | Traffic | 25 × `curl` of `http://10.5.1.50/` through `socks5h://localhost:9055`, random pause 0.2–1.0 s; one warm-up fetch before capturing |
 | Sessions | 10, one after another |
 
-### Shadow experiment (Lab 7)
+### Shadow experiments (Lab 7)
 
 ```bash
-scripts/run_shadow_experiment.sh 20 1    # generate + simulate + cut -> data/pcaps/shadow/ (about 30 s)
-scripts/collect_logs.sh shadow           # -> logs/shadow/
+scripts/run_shadow_experiment.sh 20 1 pauses   # curl-like traffic -> data/pcaps/shadow/ (about 30 s)
+scripts/run_shadow_experiment.sh 20 1 markov   # Markov traffic -> data/pcaps/shadow-markov/ (about 2 min)
+scripts/run_shadow_seeds.sh 5                  # both again with seeds 2-5 -> data/pcaps/shadow-seeds/ (about 12 min)
+scripts/collect_logs.sh shadow shadow-markov   # -> logs/shadow/, logs/shadow-markov/
 ```
 
 | Parameter | Value |
@@ -102,16 +104,18 @@ scripts/collect_logs.sh shadow           # -> logs/shadow/
 | Network | Shadow's Tor example: 1 directory authority, 4 guards, 2 exits (keys from the example) |
 | Topology | 3 locations, 10 ms inside, 40/60/80 ms between, 100 Mbit/s |
 | Clients | 20 Tor clients + TGen, each fetching from its own TGen server (server-*i*) |
-| Traffic | 25 streams of 100 B up / 1 KiB down, pause uniform in 0.2–1.0 s (10 ms steps) |
+| Traffic, `pauses` | 25 streams of 100 B up / 1 KiB down, pause uniform in 0.2–1.0 s (10 ms steps) |
+| Traffic, `markov` | TGen `traffic` action with the CCS 2018 flow model (a flow every ~4 s), stream model and packet model (`conf/tgen.tor-*.graphml`, as tornettools uses), Markov seeds per client; stallout 5 min, timeout 10 min (tornettools' values); Shadow stops TGen after 90 s (`shutdown_time`) |
 | Timing | Tor clients start at 300 s, TGen at 900 s + 0–29 s, stop at 25 min |
 | Captures | `pcap_enabled` on clients and exits, 100 B snap length |
-| Seed | 1 (Shadow is deterministic: same seed, byte-identical captures) |
+| Seeds | 1 for the main runs; 2–5 for the variability runs. Shadow is deterministic: same seed, byte-identical captures |
 
 ### tornettools 1% network (Lab 7)
 
 ```bash
-scripts/run_tornet_experiment.sh                # simulate the committed tornet/ network (about 35 min)
-scripts/run_tornet_experiment.sh --regenerate   # or rebuild it from the Tor data first (about 1 h)
+scripts/run_tornet_experiment.sh                    # simulate the committed tornet/ network (about 35 min)
+scripts/run_tornet_experiment.sh --traffic markov   # the same network, measured clients with Markov traffic
+scripts/run_tornet_experiment.sh --regenerate       # or rebuild the network from the Tor data first (about 1 h)
 ```
 
 The second form runs these steps:
@@ -131,8 +135,8 @@ shadow shadow.config.yaml                       # in a systemd scope capped at 4
 | Tor data | October 2026: 738 consensuses, 511,142 server descriptors, Tor Metrics user statistics; CCS 2018 traffic models |
 | Scale | `--network_scale 0.01`: 91 of 9,112 relays (27 exits) + 3 authorities |
 | Background | 100 TGen Markov clients (about 7,500 users, 14,900 exit circuits per 10 min), 10 servers, 10 perf clients |
-| Measured clients | the same 20 clients and traffic as the Shadow experiment, with `UseEntryGuards 1` |
-| Timing | background traffic from 300 s, measured clients from 420 s + 0–24 s, stop at 600 s |
+| Measured clients | the same 20 clients and the same two kinds of traffic as the Shadow experiments, with `UseEntryGuards 1` |
+| Timing | background traffic from 300 s, measured clients from 420 s + 0–24 s (Markov: for 90 s), stop at 600 s |
 | Captures | on the 20 measured clients and all 27 exits, 100 B snap length |
 
 ### Cutting the captures
@@ -147,8 +151,8 @@ It keeps only the time from TGen's start until 1 s after it exits. The ground tr
 ### Analysis and validation
 
 ```bash
-cargo test --release          # 40 unit tests
-cargo run --release           # all experiments -> results/*.csv, printed output = results/*.txt
+cargo test --release          # 96 unit tests (+1 ignored PCAP generator)
+cargo run --release           # all experiments -> results/*.csv, printed output = results/*.txt (about 5 min)
 ~/.local/venvs/tornettools/bin/python scripts/validate_results.py   # -> results/validation.txt
 ```
 
@@ -156,21 +160,22 @@ cargo run --release           # all experiments -> results/*.csv, printed output
 
 - **Pearson:** `scipy.stats.pearsonr`.
 - **Cross-correlation:** a loop of `pearsonr` over the lags.
-- **DTW:** a NumPy implementation.
+- **DTW:** a NumPy implementation, filled one anti-diagonal at a time.
 
-It compares them with the Rust CSVs, recomputes top-1 accuracy and TPR/FPR, and checks that every packet matches the capture filters and that every exit trace holds 25 fetches. All 24 checks pass ([results/validation.txt](results/validation.txt)).
+It compares them with the Rust CSVs and recomputes top-1 accuracy and TPR/FPR. It also checks that every packet matches the capture filters, and that every exit trace holds 25 fetches (or, for Markov traffic, connections only to the client's own server). It covers Docker, Shadow, Shadow-Markov, tornettools and tornettools-Markov: all 40 checks pass ([results/validation.txt](results/validation.txt)).
 
 ## 4. Data availability
 
 | Data | Where |
 |---|---|
 | Per-session client and exit captures, all three networks | [data/pcaps/](data/pcaps/) (in the repo) |
-| Ground truth | `data/pcaps/{shadow,tornet}/flows.csv`; for Docker the session number |
-| Full host captures, Shadow experiment (20 clients + 2 exits) | [data/pcaps/shadow/raw/](data/pcaps/shadow/raw/) (xz) |
-| Full host captures, tornettools (20 clients) | [data/pcaps/tornet/raw/](data/pcaps/tornet/raw/) (xz) |
-| Full captures of the 27 tornettools exits (2.5 GB; xz-compressed, one tar of 783 MiB: `tornet-0.01-raw-exit-pcaps.tar`, SHA-256 `5229f90568cfa7de5b49db93cadc9610abdf3350363d9a246b88efa74d574c38`) | Too big for GitHub (100 MB per file): [Google Drive](https://drive.google.com/file/d/1CSYr1EGUCfsUvc8BQZVVoG28tnnVIACR/view?usp=drive_link) |
+| Ground truth | `flows.csv` in each Shadow and tornettools capture folder; for Docker the session number |
+| Shadow repetitions with seeds 2–5 | [data/pcaps/shadow-seeds/](data/pcaps/shadow-seeds/) (`pauses/` and `markov/`) |
+| Full host captures, Shadow experiments (20 clients + 2 exits) | [data/pcaps/shadow/raw/](data/pcaps/shadow/raw/), [data/pcaps/shadow-markov/raw/](data/pcaps/shadow-markov/raw/) (xz) |
+| Full host captures, tornettools (20 clients) | [data/pcaps/tornet/raw/](data/pcaps/tornet/raw/), [data/pcaps/tornet-markov/raw/](data/pcaps/tornet-markov/raw/) (xz) |
+| Full captures of the 27 tornettools exits, curl-like run (2.5 GB; xz-compressed, one tar of 783 MiB: `tornet-0.01-raw-exit-pcaps.tar`, SHA-256 `5229f90568cfa7de5b49db93cadc9610abdf3350363d9a246b88efa74d574c38`) | Too big for GitHub (100 MB per file): [Google Drive](https://drive.google.com/file/d/1CSYr1EGUCfsUvc8BQZVVoG28tnnVIACR/view?usp=drive_link) |
 
-The exits' traffic to our 20 servers, the part the attack uses, is already in the per-session `exit.pcap` files. The full exit captures also hold the 6.9 million background packets.
+The exits' traffic to our 20 servers, the part the attack uses, is already in the per-session `exit.pcap` files (for both tornettools runs; the full exit captures of the Markov run are not published). The full exit captures also hold the 6.9 million background packets.
 
 ## 5. Logs
 
@@ -178,14 +183,19 @@ The exits' traffic to our 20 servers, the part the attack uses, is already in th
 
 - **Docker:** every Tor process reached `Bootstrapped 100%`, and the client's consensus lists all 6 relays with their flags (exit1 has `Exit`). nginx served 308 requests through Tor.
 - **Shadow:** `Shadow completed successfully`. All 20 clients bootstrapped and completed 25 of 25 fetches with 0 errors. The TGen and Tor logs of every client are included.
+- **Shadow-Markov:** `Shadow completed successfully`. All 20 clients bootstrapped; 676 streams succeeded and 3 were closed early by Tor (`READEOF`).
 - **tornettools:** Shadow completed successfully with 0 failed processes (33 min, exit status 0). The background clients completed 42,716 streams with 14 errors. All 20 measured clients completed 25 of 25 fetches. The `stage` and `generate` logs are included.
+- **tornettools-Markov:** Shadow completed successfully with 0 failed processes (25 min, exit status 0). The measured clients completed 1,728 streams with 0 errors, and the background clients 42,718.
 
 ## 6. Limitations
 
 They are explained in [results.md §7](results.md#7-limitations-and-differences-from-the-pdf). In short:
 
 - **Docker:** the sessions run one after another with a pinned path.
-- **Shadow:** a small network, with one server per client to get the ground truth.
+- **Shadow:**
+  - A small network, with one server per client to get the ground truth.
+  - Captures keep 100 bytes per packet, not 65,535; the attack only needs packet times.
+  - The Markov sessions last 90 s, and Tor closes 0–9% of their streams early, depending on the seed.
 - **tornettools:**
   - 10 simulated minutes instead of 60, because of the 8 GB of RAM. tornettools warns that 60 minutes at 1% can need 30 GiB.
   - The client side watches only the main guard.
