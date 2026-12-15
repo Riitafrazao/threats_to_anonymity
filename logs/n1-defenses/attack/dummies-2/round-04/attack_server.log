@@ -1,0 +1,7 @@
+16:43:24  [ATTACK]  INFO     Attack server on 127.0.0.1:8080 — victim='alice', threshold=5, mix=127.0.0.1:9000
+16:43:25  [ATTACK]  INFO     Victim 'alice' seen (to='bob') — forwarding; flood on next check
+16:43:26  [ATTACK]  INFO     Dropping message from 'carol' (1 suppressed so far)
+16:43:26  [ATTACK]  INFO     Flooding the mix with 4 dummies
+16:43:26  [ATTACK]  INFO     Sent 4 dummies
+16:43:26  [ATTACK]  INFO     ATTACK FAILED for batch #1: 7 messages, 4 dummies, 3 unknown: [('alice', 'bob'), ('niaj', 'heidi'), ('carol', 'grace')]
+16:43:26  [ATTACK]  INFO     Batch #2: 7 messages, none of our dummies

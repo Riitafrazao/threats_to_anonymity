@@ -1,0 +1,16 @@
+16:43:00.768  [MIX]  INFO     Mix server listening on 127.0.0.1:9000  (threshold=5, dummies=1..1, heartbeats=off)
+16:43:01.683  [MIX]  INFO     Waiter registered for recipient=_proxy_ (1 total waiters)
+16:43:01.776  [MIX]  INFO     Waiter registered for recipient=bob (2 total waiters)
+16:43:01.808  [MIX]  INFO     Pool: 1/5  (new msg id=ca540c09)
+16:43:02.084  [MIX]  INFO     Pool: 2/5  (new msg id=0a94c027)
+16:43:02.085  [MIX]  INFO     Pool: 3/5  (new msg id=4c019676)
+16:43:02.085  [MIX]  INFO     Pool: 4/5  (new msg id=d02d763f)
+16:43:02.086  [MIX]  INFO     Pool: 5/5  (new msg id=215326fd)
+16:43:02.086  [MIX]  INFO     *** BATCH #1 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:43:02.214  [MIX]  INFO     Pool: 1/5  (new msg id=1881957e)
+16:43:02.317  [MIX]  INFO     Pool: 2/5  (new msg id=68002c45)
+16:43:02.421  [MIX]  INFO     Pool: 3/5  (new msg id=3232656d)
+16:43:02.625  [MIX]  INFO     Pool: 4/5  (new msg id=aee43fd2)
+16:43:02.627  [MIX]  INFO     Pool: 5/5  (new msg id=2959e155)
+16:43:02.627  [MIX]  INFO     *** BATCH #2 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:43:02.928  [MIX]  INFO     STATS {"honest": 10, "heartbeats_sent": 0, "heartbeats_arrived": 0, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 2, "batches": 2, "pool": 0, "pending_heartbeats": 0}

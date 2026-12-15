@@ -1,0 +1,35 @@
+16:52:42.922 [bob] connected to the mix at 127.0.0.1:9000
+16:52:44.902 [bob] DELIVERED from='carol' latency_ms=1015 body='msg 3 from carol'
+16:52:44.902 [bob] batch of 9: 1 addressed to me, 1 delivered and 0 cover discarded so far
+16:52:46.955 [bob] DELIVERED from='dave' latency_ms=656 body='msg 7 from dave'
+16:52:46.955 [bob] batch of 9: 1 addressed to me, 2 delivered and 0 cover discarded so far
+16:52:50.336 [bob] DELIVERED from='grace' latency_ms=2280 body='msg 10 from grace'
+16:52:50.336 [bob] batch of 8: 1 addressed to me, 3 delivered and 0 cover discarded so far
+16:52:52.162 [bob] batch of 7: 0 addressed to me, 3 delivered and 0 cover discarded so far
+16:52:53.779 [bob] batch of 6: 0 addressed to me, 3 delivered and 0 cover discarded so far
+16:52:55.268 [bob] batch of 6: 0 addressed to me, 3 delivered and 0 cover discarded so far
+16:52:58.227 [bob] batch of 8: 0 addressed to me, 3 delivered and 0 cover discarded so far
+16:52:59.834 [bob] batch of 6: 0 addressed to me, 3 delivered and 0 cover discarded so far
+16:53:01.134 [bob] DELIVERED from='carol' latency_ms=608 body='msg 32 from carol'
+16:53:01.135 [bob] DELIVERED from='eve' latency_ms=1319 body='msg 29 from eve'
+16:53:01.135 [bob] batch of 8: 2 addressed to me, 5 delivered and 0 cover discarded so far
+16:53:01.641 [bob] batch of 6: 0 addressed to me, 5 delivered and 0 cover discarded so far
+16:53:04.811 [bob] DELIVERED from='grace' latency_ms=1112 body='msg 37 from grace'
+16:53:04.811 [bob] batch of 7: 1 addressed to me, 6 delivered and 0 cover discarded so far
+16:53:08.141 [bob] batch of 9: 0 addressed to me, 6 delivered and 0 cover discarded so far
+16:53:10.216 [bob] DELIVERED from='dave' latency_ms=466 body='msg 49 from dave'
+16:53:10.216 [bob] batch of 8: 1 addressed to me, 7 delivered and 0 cover discarded so far
+16:53:10.974 [bob] DELIVERED from='grace' latency_ms=302 body='msg 50 from grace'
+16:53:10.974 [bob] batch of 7: 1 addressed to me, 8 delivered and 0 cover discarded so far
+16:53:12.567 [bob] batch of 6: 0 addressed to me, 8 delivered and 0 cover discarded so far
+16:53:15.880 [bob] DELIVERED from='carol' latency_ms=401 body='msg 63 from carol'
+16:53:15.880 [bob] batch of 9: 1 addressed to me, 9 delivered and 0 cover discarded so far
+16:53:17.713 [bob] DELIVERED from='frank' latency_ms=293 body='msg 67 from frank'
+16:53:17.713 [bob] batch of 8: 1 addressed to me, 10 delivered and 0 cover discarded so far
+16:53:20.761 [bob] DELIVERED from='dave' latency_ms=836 body='msg 71 from dave'
+16:53:20.761 [bob] DELIVERED from='eve' latency_ms=2548 body='msg 69 from eve'
+16:53:20.761 [bob] batch of 7: 2 addressed to me, 12 delivered and 0 cover discarded so far
+16:53:22.343 [bob] batch of 6: 0 addressed to me, 12 delivered and 0 cover discarded so far
+16:53:24.158 [bob] batch of 7: 0 addressed to me, 12 delivered and 0 cover discarded so far
+16:53:26.234 [bob] batch of 6: 0 addressed to me, 12 delivered and 0 cover discarded so far
+16:53:27.322 [bob] done: 12 delivered, 0 cover discarded

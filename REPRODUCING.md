@@ -19,7 +19,7 @@ All experiments ran on one machine: Windows with WSL2, **Ubuntu 24.04.4 LTS** (k
 | OnionTrace | 1.0.0 (3696db4) | installed for tornettools; disabled in our runs (`--events None`) |
 | tornettools | 2.0.0 (e0b0b12) | 1% network |
 | Rust / Cargo | 1.94.0 | analysis (`cargo run`) |
-| Python | 3.12.3 | capture-cutting and generator scripts (standard library only) |
+| Python | 3.12.3 | capture-cutting and generator scripts, Lab 8 attack server and Part 3 defenses (standard library only) |
 | SciPy / NumPy (tornettools venv) | 1.18.1 / 2.5.5 | independent validation |
 | matplotlib (tornettools venv) | 3.11.2 | plots |
 | Lab 8 course code (mix, receiver, proxy) | from the project page | N-1 attack, unmodified in [mixnet/course/](mixnet/course/) |
@@ -71,7 +71,7 @@ export PATH=$HOME/.local/bin:$PATH
 | [results/](results/) | Scores (`*_scores.csv`), printed output (`*.txt`), `validation.txt` |
 | [scripts/](scripts/) | Everything that builds, runs, cuts, validates and collects |
 | [src/](src/) | Rust analysis: PCAP reading, Pearson, cross-correlation, DTW, evaluation, padding of the captures; the Lab 8 client is `src/bin/client.rs` |
-| [mixnet/](mixnet/) | Lab 8: the course's mix, receiver and proxy, and our attack server ([mixnet/README.md](mixnet/README.md)) |
+| [mixnet/](mixnet/) | Lab 8: the course's mix, receiver and proxy, and our attack server ([mixnet/README.md](mixnet/README.md)); Part 3: the defended mix, client and receiver in [mixnet/defense/](mixnet/defense/) ([README](mixnet/defense/README.md)) |
 | [results/plots/](results/plots/) | Figures for the report (PDF and PNG) |
 | [PADDING.md](PADDING.md) | The padding strategies and their results (Part 2) |
 
@@ -196,6 +196,9 @@ The figures are drawn from the CSV and text results:
 - `score_distributions`: own-exit and other-exit scores.
 - `padding_*`: attack effectiveness against overhead, per strategy and method.
 - `padding_latency`: the bandwidth/latency cost of constant-rate padding.
+- `n1_defenses`: the N-1 attack against each defense, honest latency and extra messages, heartbeat false alarms and detection time.
+
+The PDFs are written without a creation date, so re-running gives byte-identical files.
 
 ### N-1 attack (Lab 8)
 
@@ -204,6 +207,21 @@ scripts/run_n1_attack.sh 10 5    # baseline + 10 rounds, threshold 5 -> logs/n1-
 ```
 
 Each component runs as its own process with its own log: the course's `mix_server.py`, `proxy.py` and `receiver.py`, our `mixnet/attack_server.py`, and the Rust client. Round 0 sends 5 messages straight to the mix. Rounds 1–10 send 6 honest messages and the victim alice's, through the proxy, in a random order. How to run each component by hand is in [mixnet/README.md](mixnet/README.md).
+
+### N-1 defenses (Part 3)
+
+```bash
+python3 scripts/run_n1_defenses.py --rounds 10    # about 20 min -> logs/n1-defenses/, results/n1_defenses*
+python3 scripts/run_n1_defenses.py --only summary # rewrite results/n1_defenses.txt from the CSVs
+```
+
+Python 3.12 standard library only. Every component runs as its own process with its own log: the course's `proxy.py` and our `attack_server.py`, unmodified; the defended `mix_server.py` (or the course mix for the undefended runs); one `receiver.py` per recipient; and `slow_link.py` and `honest_users.py` where needed. The runner first generates random demo keys (`logs/n1-defenses/keys.json`, not committed). There are four experiments:
+- **attack:** 6 configurations × 10 rounds;
+- **overhead:** 30 s of Poisson traffic at 2 msg/s per configuration;
+- **falsealarm:** 40 s over a log-normal slow link per heartbeat timeout;
+- **detection:** 5 attack rounds per timeout.
+
+The rounds' timing comes from real processes, so numbers vary slightly between runs. The client order and the traffic are seeded.
 
 ## 4. Data availability
 
@@ -229,6 +247,7 @@ The exits' traffic to our 20 servers, the part the attack uses, is already in th
 - **tornettools-Markov:** Shadow completed successfully with 0 failed processes (25 min, exit status 0). The measured clients completed 1,728 streams with 0 errors, and the background clients 42,718.
 
 - **N-1 attack:** `logs/n1-attack/round-NN/` holds the logs of the mix, proxy, attack server, receiver and clients for every round. Round 0 is the mix without an attacker. The attack succeeded in 10 of 10 rounds ([summary.txt](logs/n1-attack/summary.txt)).
+- **N-1 defenses:** `logs/n1-defenses/{attack,detection}/<config>/round-NN/` holds the logs of the attack server, proxy, mix, receiver and clients. `logs/n1-defenses/{overhead,falsealarm}/` holds the mix, every receiver, the honest users and the slow link. The mix logs every heartbeat, `ALARM`, `HOLDING` and batch, with millisecond timestamps.
 
 ## 6. Limitations
 

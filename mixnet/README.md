@@ -59,3 +59,7 @@ It starts every component as its own process with its own log in `logs/n1-attack
 - **Rounds 1–10** send 6 honest messages and alice's through the proxy, in a random order.
 
 Result: **the attack succeeded in 10 of 10 rounds** ([logs/n1-attack/summary.txt](../logs/n1-attack/summary.txt)). The recipient was identified 0.01–0.46 s after alice sent, and 1–6 honest messages were suppressed per round.
+
+## Defenses (Part 3)
+
+The defended mix, client and receiver are in [defense/](defense/), with their own [README](defense/README.md). The proxy and the attack server above run against them unchanged.

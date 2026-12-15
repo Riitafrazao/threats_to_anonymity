@@ -8,6 +8,8 @@ Writes PDF (for LaTeX) and PNG versions to results/plots/:
   padding_<dataset>      attack effectiveness against padding overhead, per
                          strategy and method (docker, shadow, tornet, synthetic)
   padding_latency        latency added to real packets by constant-rate padding
+  n1_defenses            Part 3: N-1 attack outcome per defense, honest latency,
+                         heartbeat false alarms and detection time per timeout
 
 Needs matplotlib (it is in the tornettools venv):
   ~/.local/venvs/tornettools/bin/python scripts/plot_results.py
@@ -19,6 +21,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import matplotlib
+import matplotlib.ticker
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -46,8 +49,8 @@ plt.rcParams.update({"font.size": 9, "axes.grid": True, "grid.alpha": 0.3, "figu
 def save(fig, name):
     PLOTS.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
-    for ext in ("pdf", "png"):
-        fig.savefig(PLOTS / f"{name}.{ext}")
+    fig.savefig(PLOTS / f"{name}.pdf", metadata={"CreationDate": None})  # reproducible bytes
+    fig.savefig(PLOTS / f"{name}.png")
     plt.close(fig)
     print(f"results/plots/{name}.pdf/.png")
 
@@ -257,6 +260,83 @@ def plot_padding_latency():
     save(fig, "padding_latency")
 
 
+def read_csv(name):
+    with open(RESULTS / name) as f:
+        return list(csv.DictReader(f))
+
+
+def plot_n1_defenses():
+    attack = read_csv("n1_defenses_attack.csv")
+    overhead = read_csv("n1_defenses_overhead.csv")
+    alarms = read_csv("n1_defenses_false_alarms.csv")
+    detection = read_csv("n1_defenses_detection.csv")
+    configs = list(dict.fromkeys(r["config"] for r in attack))
+    short = {"undefended": "none", "dummies-1": "dummies\nK=1", "dummies-2": "dummies\nK=2",
+             "dummies-4": "dummies\nK=4", "heartbeat": "heart-\nbeats", "combined": "both\n(K=2)"}
+    labels = [short.get(c, c) for c in configs]
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.9))
+
+    ax = axes[0]
+    outcomes = [("succeeded", "attack succeeded", "#C44E52"),
+                ("failed (extra unknown messages)", "batch had extra\nunknown messages", "#DD8452"),
+                ("no batch (held)", "batch held\n(heartbeat alarm)", "#55A868")]
+    bottom = [0.0] * len(configs)
+    for key, label, color in outcomes:
+        share = [sum(r["outcome"] == key for r in attack if r["config"] == c)
+                 / sum(r["config"] == c for r in attack) for c in configs]
+        ax.bar(labels, share, bottom=bottom, color=color, label=label)
+        bottom = [b + v for b, v in zip(bottom, share)]
+    guess = []
+    for c in configs:
+        values = [float(r["p_guess_recipient"]) for r in attack
+                  if r["config"] == c and r["p_guess_recipient"] != ""]
+        guess.append(sum(values) / len(values) if values else float("nan"))
+    ax.plot(labels, guess, "kD", markersize=4, label="P(guess recipient),\nsender hidden")
+    ax.set_ylabel("Fraction of rounds")
+    ax.set_ylim(0, 1.05)
+    ax.set_title("Lab 8 attack against each defense", fontsize=9)
+    ax.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
+    ax.tick_params(axis="x", labelsize=7)
+
+    ax = axes[1]
+    names = [short.get(r["config"], r["config"]) for r in overhead]
+    median = [float(r["latency_median_ms"]) for r in overhead]
+    p95 = [float(r["latency_p95_ms"]) for r in overhead]
+    x = range(len(names))
+    ax.bar([i - 0.2 for i in x], median, 0.4, label="median", color="#4C72B0")
+    ax.bar([i + 0.2 for i in x], p95, 0.4, label="95th percentile", color="#8172B3")
+    for i, r in enumerate(overhead):
+        ax.annotate(f"+{float(r['extra_messages_per_honest']) * 100:.0f}%", (i, p95[i]),
+                    fontsize=6, ha="center", xytext=(0, 2), textcoords="offset points")
+    ax.set_xticks(list(x), names, fontsize=7)
+    ax.set_ylabel("Honest message latency (ms)")
+    ax.set_ylim(0, max(p95) * 1.15)
+    ax.set_title("No attacker: latency (label: extra messages)", fontsize=9)
+    ax.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
+
+    ax = axes[2]
+    timeouts = [float(r["heartbeat_timeout_s"]) for r in alarms]
+    ax.plot(timeouts, [100 * float(r["false_alarm_rate"]) for r in alarms], "o-", color="#C44E52",
+            label="false alarms (slow link)")
+    ax.set_xscale("log")
+    ax.set_xticks(timeouts, [f"{t:g}" for t in timeouts])
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xlabel("Heartbeat timeout (s)")
+    ax.set_ylabel("Heartbeats raising a false alarm (%)", color="#C44E52")
+    twin = ax.twinx()
+    by_timeout = defaultdict(list)
+    for r in detection:
+        if r["detection_s"] != "":
+            by_timeout[float(r["config"].split("-")[1])].append(float(r["detection_s"]))
+    ts = sorted(by_timeout)
+    twin.plot(ts, [sum(by_timeout[t]) / len(by_timeout[t]) for t in ts], "s--", color="#4C72B0",
+              label="detection time (attack)")
+    twin.set_ylabel("Mean detection time (s)", color="#4C72B0")
+    twin.grid(False)
+    ax.set_title("Heartbeats: false alarms vs detection", fontsize=9)
+    save(fig, "n1_defenses")
+
+
 if __name__ == "__main__":
     plot_methods_top1()
     plot_roc_curves()
@@ -264,3 +344,4 @@ if __name__ == "__main__":
     plot_capture_padding()
     plot_synthetic_padding()
     plot_padding_latency()
+    plot_n1_defenses()

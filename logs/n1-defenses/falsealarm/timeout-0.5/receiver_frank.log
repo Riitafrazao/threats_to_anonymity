@@ -1,0 +1,41 @@
+16:51:12.380 [frank] connected to the mix at 127.0.0.1:9000
+16:51:13.461 [frank] batch of 7: 0 addressed to me, 0 delivered and 0 cover discarded so far
+16:51:16.367 [frank] DELIVERED from='grace' latency_ms=791 body='msg 8 from grace'
+16:51:16.367 [frank] DELIVERED from='carol' latency_ms=2257 body='msg 6 from carol'
+16:51:16.367 [frank] batch of 8: 2 addressed to me, 2 delivered and 0 cover discarded so far
+16:51:19.180 [frank] batch of 6: 0 addressed to me, 2 delivered and 0 cover discarded so far
+16:51:20.708 [frank] DELIVERED from='eve' latency_ms=737 body='msg 14 from eve'
+16:51:20.708 [frank] batch of 6: 1 addressed to me, 3 delivered and 0 cover discarded so far
+16:51:22.506 [frank] DELIVERED from='dave' latency_ms=696 body='msg 17 from dave'
+16:51:22.506 [frank] batch of 7: 1 addressed to me, 4 delivered and 0 cover discarded so far
+16:51:24.937 [frank] DELIVERED from='eve' latency_ms=1748 body='msg 18 from eve'
+16:51:24.937 [frank] batch of 7: 1 addressed to me, 5 delivered and 0 cover discarded so far
+16:51:26.733 [frank] DELIVERED from='dave' latency_ms=407 body='msg 24 from dave'
+16:51:26.733 [frank] batch of 7: 1 addressed to me, 6 delivered and 0 cover discarded so far
+16:51:30.323 [frank] DELIVERED from='grace' latency_ms=1868 body='msg 26 from grace'
+16:51:30.323 [frank] DELIVERED from='carol' latency_ms=1810 body='msg 27 from carol'
+16:51:30.323 [frank] batch of 7: 2 addressed to me, 8 delivered and 0 cover discarded so far
+16:51:31.373 [frank] batch of 6: 0 addressed to me, 8 delivered and 0 cover discarded so far
+16:51:34.227 [frank] DELIVERED from='dave' latency_ms=725 body='msg 36 from dave'
+16:51:34.227 [frank] batch of 8: 1 addressed to me, 9 delivered and 0 cover discarded so far
+16:51:37.045 [frank] DELIVERED from='grace' latency_ms=2829 body='msg 38 from grace'
+16:51:37.045 [frank] batch of 10: 1 addressed to me, 10 delivered and 0 cover discarded so far
+16:51:37.883 [frank] batch of 7: 0 addressed to me, 10 delivered and 0 cover discarded so far
+16:51:38.863 [frank] DELIVERED from='bob' latency_ms=622 body='msg 48 from bob'
+16:51:38.863 [frank] batch of 7: 1 addressed to me, 11 delivered and 0 cover discarded so far
+16:51:40.842 [frank] batch of 10: 0 addressed to me, 11 delivered and 0 cover discarded so far
+16:51:41.890 [frank] batch of 6: 0 addressed to me, 11 delivered and 0 cover discarded so far
+16:51:43.202 [frank] DELIVERED from='dave' latency_ms=1176 body='msg 60 from dave'
+16:51:43.202 [frank] batch of 6: 1 addressed to me, 12 delivered and 0 cover discarded so far
+16:51:45.935 [frank] batch of 8: 0 addressed to me, 12 delivered and 0 cover discarded so far
+16:51:47.366 [frank] DELIVERED from='carol' latency_ms=958 body='msg 66 from carol'
+16:51:47.366 [frank] batch of 7: 1 addressed to me, 13 delivered and 0 cover discarded so far
+16:51:48.779 [frank] batch of 6: 0 addressed to me, 13 delivered and 0 cover discarded so far
+16:51:51.331 [frank] DELIVERED from='bob' latency_ms=312 body='msg 74 from bob'
+16:51:51.331 [frank] DELIVERED from='eve' latency_ms=458 body='msg 73 from eve'
+16:51:51.331 [frank] batch of 9: 2 addressed to me, 15 delivered and 0 cover discarded so far
+16:51:53.941 [frank] DELIVERED from='grace' latency_ms=917 body='msg 77 from grace'
+16:51:53.942 [frank] DELIVERED from='bob' latency_ms=1868 body='msg 75 from bob'
+16:51:53.942 [frank] batch of 8: 2 addressed to me, 17 delivered and 0 cover discarded so far
+16:51:56.815 [frank] batch of 6: 0 addressed to me, 17 delivered and 0 cover discarded so far
+16:51:56.958 [frank] done: 17 delivered, 0 cover discarded

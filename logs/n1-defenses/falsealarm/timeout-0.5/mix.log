@@ -1,0 +1,407 @@
+16:51:12.136  [MIX]  INFO     Mix server listening on 127.0.0.1:9000  (threshold=5, dummies=0..0, heartbeats=every 0.5s via 127.0.0.1:9002, timeout 0.5s)
+16:51:12.179  [MIX]  INFO     Waiter registered for recipient=bob (1 total waiters)
+16:51:12.229  [MIX]  INFO     Waiter registered for recipient=carol (2 total waiters)
+16:51:12.276  [MIX]  INFO     HEARTBEAT 481d88af274b sent via 127.0.0.1:9002 (niaj -> olivia)
+16:51:12.280  [MIX]  INFO     Waiter registered for recipient=dave (3 total waiters)
+16:51:12.333  [MIX]  INFO     Waiter registered for recipient=eve (4 total waiters)
+16:51:12.381  [MIX]  INFO     Waiter registered for recipient=frank (5 total waiters)
+16:51:12.436  [MIX]  INFO     Waiter registered for recipient=grace (6 total waiters)
+16:51:12.467  [MIX]  INFO     HEARTBEAT 481d88af274b arrived after 190.8 ms
+16:51:12.467  [MIX]  INFO     Pool: 1/5  (new msg id=fcaf9f35  [heartbeat])
+16:51:12.468  [MIX]  INFO     HEARTBEAT 146efef7e905 sent via 127.0.0.1:9002 (olivia -> niaj)
+16:51:12.568  [MIX]  INFO     HEARTBEAT 146efef7e905 arrived after 100.5 ms
+16:51:12.569  [MIX]  INFO     Pool: 2/5  (new msg id=76228488  [heartbeat])
+16:51:12.795  [MIX]  INFO     HEARTBEAT 69c9ac7edbd1 sent via 127.0.0.1:9002 (heidi -> mallory)
+16:51:12.869  [MIX]  INFO     HEARTBEAT 69c9ac7edbd1 arrived after 74.2 ms
+16:51:12.869  [MIX]  INFO     Pool: 3/5  (new msg id=d997c7b9  [heartbeat])
+16:51:12.902  [MIX]  INFO     Pool: 4/5  (new msg id=0d54e5b4)
+16:51:12.904  [MIX]  INFO     Pool: 5/5  (new msg id=6c72322a)
+16:51:12.904  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:13.121  [MIX]  INFO     HEARTBEAT ae27d6c14f0f sent via 127.0.0.1:9002 (niaj -> olivia)
+16:51:13.196  [MIX]  INFO     Pool: 6/5  (new msg id=4c4adb19)
+16:51:13.461  [MIX]  INFO     HEARTBEAT ae27d6c14f0f arrived after 340.2 ms
+16:51:13.461  [MIX]  INFO     Pool: 7/5  (new msg id=1fb853ba  [heartbeat])
+16:51:13.461  [MIX]  INFO     Fresh heartbeat arrived 556 ms after the pool filled — releasing
+16:51:13.461  [MIX]  INFO     *** BATCH #1 FIRED — 7 messages (7 received + 0 mix dummies, shuffled) ***
+16:51:13.569  [MIX]  INFO     Pool: 1/5  (new msg id=3a55d93d)
+16:51:14.012  [MIX]  INFO     Pool: 2/5  (new msg id=20ba0b36)
+16:51:14.153  [MIX]  INFO     Pool: 3/5  (new msg id=500344a3)
+16:51:15.194  [MIX]  INFO     HEARTBEAT 8ffe8c6d80cb sent via 127.0.0.1:9002 (mallory -> judy)
+16:51:15.565  [MIX]  INFO     HEARTBEAT 8ffe8c6d80cb arrived after 371.3 ms
+16:51:15.565  [MIX]  INFO     Pool: 4/5  (new msg id=8efdd0a9  [heartbeat])
+16:51:15.615  [MIX]  INFO     Pool: 5/5  (new msg id=031d961e)
+16:51:15.615  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:15.700  [MIX]  INFO     Pool: 6/5  (new msg id=b65004f9)
+16:51:15.955  [MIX]  INFO     Pool: 7/5  (new msg id=f5ec1b82)
+16:51:15.998  [MIX]  INFO     HEARTBEAT bba2c13c0319 sent via 127.0.0.1:9002 (heidi -> olivia)
+16:51:16.366  [MIX]  INFO     HEARTBEAT bba2c13c0319 arrived after 367.5 ms
+16:51:16.366  [MIX]  INFO     Pool: 8/5  (new msg id=802938fa  [heartbeat])
+16:51:16.366  [MIX]  INFO     Fresh heartbeat arrived 751 ms after the pool filled — releasing
+16:51:16.366  [MIX]  INFO     *** BATCH #2 FIRED — 8 messages (8 received + 0 mix dummies, shuffled) ***
+16:51:17.138  [MIX]  INFO     STATS {"honest": 9, "heartbeats_sent": 6, "heartbeats_arrived": 6, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 0, "batches": 2, "pool": 0, "pending_heartbeats": 0}
+16:51:17.638  [MIX]  INFO     HEARTBEAT 7464d8f07f41 sent via 127.0.0.1:9002 (judy -> olivia)
+16:51:17.685  [MIX]  INFO     HEARTBEAT 7464d8f07f41 arrived after 47.2 ms
+16:51:17.686  [MIX]  INFO     Pool: 1/5  (new msg id=7ca27470  [heartbeat])
+16:51:17.800  [MIX]  INFO     Pool: 2/5  (new msg id=c22f6d43)
+16:51:17.878  [MIX]  INFO     Pool: 3/5  (new msg id=beba5608)
+16:51:18.136  [MIX]  INFO     Pool: 4/5  (new msg id=c15ec30f)
+16:51:18.905  [MIX]  INFO     Pool: 5/5  (new msg id=aa186748)
+16:51:18.906  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:19.149  [MIX]  INFO     HEARTBEAT 2c3c0e87cff0 sent via 127.0.0.1:9002 (olivia -> judy)
+16:51:19.180  [MIX]  INFO     HEARTBEAT 2c3c0e87cff0 arrived after 31.1 ms
+16:51:19.180  [MIX]  INFO     Pool: 6/5  (new msg id=c4e9c4a6  [heartbeat])
+16:51:19.180  [MIX]  INFO     Fresh heartbeat arrived 274 ms after the pool filled — releasing
+16:51:19.180  [MIX]  INFO     *** BATCH #3 FIRED — 6 messages (6 received + 0 mix dummies, shuffled) ***
+16:51:19.444  [MIX]  INFO     HEARTBEAT a2d82322c72e sent via 127.0.0.1:9002 (judy -> heidi)
+16:51:19.530  [MIX]  INFO     HEARTBEAT 4850444ca8a4 sent via 127.0.0.1:9002 (mallory -> niaj)
+16:51:19.601  [MIX]  INFO     HEARTBEAT 4850444ca8a4 arrived after 70.6 ms
+16:51:19.601  [MIX]  INFO     Pool: 1/5  (new msg id=1fb6ade8  [heartbeat])
+16:51:19.738  [MIX]  INFO     HEARTBEAT a2d82322c72e arrived after 293.7 ms
+16:51:19.738  [MIX]  INFO     Pool: 2/5  (new msg id=d1312c6c  [heartbeat])
+16:51:20.079  [MIX]  INFO     Pool: 3/5  (new msg id=f2f3f940)
+16:51:20.412  [MIX]  INFO     HEARTBEAT 0ac95b28f5f0 sent via 127.0.0.1:9002 (heidi -> olivia)
+16:51:20.515  [MIX]  INFO     HEARTBEAT 96522e5e22c3 sent via 127.0.0.1:9002 (heidi -> judy)
+16:51:20.520  [MIX]  INFO     HEARTBEAT 0ac95b28f5f0 arrived after 108.0 ms
+16:51:20.520  [MIX]  INFO     Pool: 4/5  (new msg id=42592053  [heartbeat])
+16:51:20.616  [MIX]  INFO     HEARTBEAT 96522e5e22c3 arrived after 101.1 ms
+16:51:20.616  [MIX]  INFO     Pool: 5/5  (new msg id=2ed34546  [heartbeat])
+16:51:20.616  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:20.625  [MIX]  INFO     HEARTBEAT d53c7b037377 sent via 127.0.0.1:9002 (mallory -> olivia)
+16:51:20.674  [MIX]  INFO     HEARTBEAT d0d5ae59cfdd sent via 127.0.0.1:9002 (olivia -> mallory)
+16:51:20.707  [MIX]  INFO     HEARTBEAT d53c7b037377 arrived after 82.3 ms
+16:51:20.707  [MIX]  INFO     Pool: 6/5  (new msg id=927e0f9b  [heartbeat])
+16:51:20.707  [MIX]  INFO     Fresh heartbeat arrived 91 ms after the pool filled — releasing
+16:51:20.707  [MIX]  INFO     *** BATCH #4 FIRED — 6 messages (6 received + 0 mix dummies, shuffled) ***
+16:51:20.800  [MIX]  INFO     HEARTBEAT d0d5ae59cfdd arrived after 126.1 ms
+16:51:20.800  [MIX]  INFO     Pool: 1/5  (new msg id=0fd1592d  [heartbeat])
+16:51:21.524  [MIX]  INFO     Pool: 2/5  (new msg id=f36d74e3)
+16:51:21.589  [MIX]  INFO     HEARTBEAT 1a820f26b2ae sent via 127.0.0.1:9002 (heidi -> olivia)
+16:51:21.815  [MIX]  INFO     HEARTBEAT 1a820f26b2ae arrived after 226.1 ms
+16:51:21.815  [MIX]  INFO     Pool: 3/5  (new msg id=d1e62a5d  [heartbeat])
+16:51:21.912  [MIX]  INFO     Pool: 4/5  (new msg id=fb63dae2)
+16:51:21.922  [MIX]  INFO     HEARTBEAT 067d857cc933 sent via 127.0.0.1:9002 (heidi -> judy)
+16:51:21.941  [MIX]  INFO     Pool: 5/5  (new msg id=eaf23802)
+16:51:21.941  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:21.966  [MIX]  INFO     HEARTBEAT 067d857cc933 arrived after 44.1 ms
+16:51:21.966  [MIX]  INFO     Pool: 6/5  (new msg id=41efffe0  [heartbeat])
+16:51:22.138  [MIX]  INFO     STATS {"honest": 17, "heartbeats_sent": 16, "heartbeats_arrived": 16, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 0, "batches": 4, "pool": 6, "pending_heartbeats": 0}
+16:51:22.202  [MIX]  INFO     HEARTBEAT 956e5ae68fdc sent via 127.0.0.1:9002 (olivia -> mallory)
+16:51:22.505  [MIX]  INFO     HEARTBEAT 956e5ae68fdc arrived after 303.2 ms
+16:51:22.506  [MIX]  INFO     Pool: 7/5  (new msg id=c0b4d59b  [heartbeat])
+16:51:22.506  [MIX]  INFO     Fresh heartbeat arrived 565 ms after the pool filled — releasing
+16:51:22.506  [MIX]  INFO     *** BATCH #5 FIRED — 7 messages (7 received + 0 mix dummies, shuffled) ***
+16:51:22.697  [MIX]  INFO     HEARTBEAT d8b9c07fcc34 sent via 127.0.0.1:9002 (mallory -> judy)
+16:51:22.820  [MIX]  INFO     HEARTBEAT d8b9c07fcc34 arrived after 122.8 ms
+16:51:22.820  [MIX]  INFO     Pool: 1/5  (new msg id=ada8488d  [heartbeat])
+16:51:23.198  [MIX]  INFO     HEARTBEAT 7bf3ba666677 sent via 127.0.0.1:9002 (mallory -> judy)
+16:51:23.302  [MIX]  INFO     HEARTBEAT 7bf3ba666677 arrived after 103.9 ms
+16:51:23.302  [MIX]  INFO     Pool: 2/5  (new msg id=65ea0de6  [heartbeat])
+16:51:23.307  [MIX]  INFO     Pool: 3/5  (new msg id=b8278e9d)
+16:51:23.893  [MIX]  INFO     HEARTBEAT 0752f53ba18b sent via 127.0.0.1:9002 (judy -> mallory)
+16:51:23.963  [MIX]  INFO     HEARTBEAT 0752f53ba18b arrived after 70.7 ms
+16:51:23.964  [MIX]  INFO     Pool: 4/5  (new msg id=2f43f069  [heartbeat])
+16:51:24.197  [MIX]  INFO     Pool: 5/5  (new msg id=cb5d59b4)
+16:51:24.197  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:24.402  [MIX]  INFO     Pool: 6/5  (new msg id=ef44d2dc)
+16:51:24.907  [MIX]  INFO     HEARTBEAT e9574741baaf sent via 127.0.0.1:9002 (heidi -> niaj)
+16:51:24.936  [MIX]  INFO     HEARTBEAT e9574741baaf arrived after 28.9 ms
+16:51:24.936  [MIX]  INFO     Pool: 7/5  (new msg id=a758468b  [heartbeat])
+16:51:24.936  [MIX]  INFO     Fresh heartbeat arrived 739 ms after the pool filled — releasing
+16:51:24.936  [MIX]  INFO     *** BATCH #6 FIRED — 7 messages (7 received + 0 mix dummies, shuffled) ***
+16:51:25.203  [MIX]  INFO     Pool: 1/5  (new msg id=a954887e)
+16:51:25.780  [MIX]  INFO     Pool: 2/5  (new msg id=287aa253)
+16:51:25.961  [MIX]  INFO     Pool: 3/5  (new msg id=f72a244e)
+16:51:26.345  [MIX]  INFO     Pool: 4/5  (new msg id=e69c5592)
+16:51:26.496  [MIX]  INFO     HEARTBEAT 6dc11127f0a1 sent via 127.0.0.1:9002 (mallory -> judy)
+16:51:26.563  [MIX]  INFO     HEARTBEAT c5631573dc58 sent via 127.0.0.1:9002 (olivia -> heidi)
+16:51:26.573  [MIX]  INFO     HEARTBEAT 6dc11127f0a1 arrived after 77.4 ms
+16:51:26.574  [MIX]  INFO     Pool: 5/5  (new msg id=42982523  [heartbeat])
+16:51:26.574  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:26.594  [MIX]  INFO     HEARTBEAT c5631573dc58 arrived after 31.4 ms
+16:51:26.594  [MIX]  INFO     Pool: 6/5  (new msg id=074f58a2  [heartbeat])
+16:51:26.685  [MIX]  INFO     HEARTBEAT 64c473611165 sent via 127.0.0.1:9002 (mallory -> olivia)
+16:51:26.733  [MIX]  INFO     HEARTBEAT 64c473611165 arrived after 47.7 ms
+16:51:26.733  [MIX]  INFO     Pool: 7/5  (new msg id=064abc4e  [heartbeat])
+16:51:26.733  [MIX]  INFO     Fresh heartbeat arrived 159 ms after the pool filled — releasing
+16:51:26.733  [MIX]  INFO     *** BATCH #7 FIRED — 7 messages (7 received + 0 mix dummies, shuffled) ***
+16:51:28.148  [MIX]  INFO     STATS {"honest": 24, "heartbeats_sent": 24, "heartbeats_arrived": 24, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 0, "batches": 7, "pool": 0, "pending_heartbeats": 0}
+16:51:28.438  [MIX]  INFO     HEARTBEAT e72812831148 sent via 127.0.0.1:9002 (niaj -> judy)
+16:51:28.483  [MIX]  INFO     Pool: 1/5  (new msg id=603cf0b5)
+16:51:28.497  [MIX]  INFO     HEARTBEAT e72812831148 arrived after 58.8 ms
+16:51:28.497  [MIX]  INFO     Pool: 2/5  (new msg id=7f6d77c5  [heartbeat])
+16:51:28.599  [MIX]  INFO     Pool: 3/5  (new msg id=6cdd8a86)
+16:51:28.605  [MIX]  INFO     Pool: 4/5  (new msg id=85675526)
+16:51:29.534  [MIX]  INFO     Pool: 5/5  (new msg id=1f7385f5)
+16:51:29.534  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:30.289  [MIX]  INFO     Pool: 6/5  (new msg id=7ab2a360)
+16:51:30.306  [MIX]  INFO     HEARTBEAT 57fa9b339332 sent via 127.0.0.1:9002 (olivia -> niaj)
+16:51:30.322  [MIX]  INFO     HEARTBEAT 57fa9b339332 arrived after 16.2 ms
+16:51:30.322  [MIX]  INFO     Pool: 7/5  (new msg id=2815ba5a  [heartbeat])
+16:51:30.322  [MIX]  INFO     Fresh heartbeat arrived 788 ms after the pool filled — releasing
+16:51:30.322  [MIX]  INFO     *** BATCH #8 FIRED — 7 messages (7 received + 0 mix dummies, shuffled) ***
+16:51:30.361  [MIX]  INFO     Pool: 1/5  (new msg id=82a60fd1)
+16:51:30.781  [MIX]  INFO     HEARTBEAT 3245b54d91c5 sent via 127.0.0.1:9002 (heidi -> olivia)
+16:51:30.829  [MIX]  INFO     Pool: 2/5  (new msg id=e03eefbd)
+16:51:30.905  [MIX]  INFO     Pool: 3/5  (new msg id=b1e3b989)
+16:51:31.060  [MIX]  INFO     HEARTBEAT c52939d9450b sent via 127.0.0.1:9002 (olivia -> judy)
+16:51:31.071  [MIX]  INFO     HEARTBEAT 3245b54d91c5 arrived after 290.3 ms
+16:51:31.072  [MIX]  INFO     Pool: 4/5  (new msg id=ac0b561f  [heartbeat])
+16:51:31.128  [MIX]  INFO     HEARTBEAT c52939d9450b arrived after 68.1 ms
+16:51:31.128  [MIX]  INFO     Pool: 5/5  (new msg id=36631a22  [heartbeat])
+16:51:31.128  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:31.327  [MIX]  INFO     HEARTBEAT e01555903d7a sent via 127.0.0.1:9002 (heidi -> niaj)
+16:51:31.373  [MIX]  INFO     HEARTBEAT e01555903d7a arrived after 46.1 ms
+16:51:31.373  [MIX]  INFO     Pool: 6/5  (new msg id=7180d387  [heartbeat])
+16:51:31.373  [MIX]  INFO     Fresh heartbeat arrived 245 ms after the pool filled — releasing
+16:51:31.373  [MIX]  INFO     *** BATCH #9 FIRED — 6 messages (6 received + 0 mix dummies, shuffled) ***
+16:51:31.573  [MIX]  INFO     Pool: 1/5  (new msg id=0f645e40)
+16:51:31.683  [MIX]  INFO     Pool: 2/5  (new msg id=141b7f71)
+16:51:32.308  [MIX]  INFO     HEARTBEAT 92673f6b1cc0 sent via 127.0.0.1:9002 (mallory -> ivan)
+16:51:32.453  [MIX]  INFO     HEARTBEAT 0df66e21d99e sent via 127.0.0.1:9002 (mallory -> heidi)
+16:51:32.515  [MIX]  INFO     HEARTBEAT 92673f6b1cc0 arrived after 207.2 ms
+16:51:32.515  [MIX]  INFO     Pool: 3/5  (new msg id=68b4a103  [heartbeat])
+16:51:32.571  [MIX]  INFO     HEARTBEAT 0df66e21d99e arrived after 118.0 ms
+16:51:32.571  [MIX]  INFO     Pool: 4/5  (new msg id=e01db4d7  [heartbeat])
+16:51:33.149  [MIX]  INFO     STATS {"honest": 34, "heartbeats_sent": 31, "heartbeats_arrived": 31, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 0, "batches": 9, "pool": 4, "pending_heartbeats": 0}
+16:51:33.401  [MIX]  INFO     Pool: 5/5  (new msg id=7ca9c37e)
+16:51:33.401  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:33.578  [MIX]  INFO     Pool: 6/5  (new msg id=b798af36)
+16:51:33.997  [MIX]  INFO     Pool: 7/5  (new msg id=4cc1f76c)
+16:51:34.137  [MIX]  INFO     HEARTBEAT 43f27f642621 sent via 127.0.0.1:9002 (niaj -> ivan)
+16:51:34.226  [MIX]  INFO     HEARTBEAT 43f27f642621 arrived after 89.7 ms
+16:51:34.227  [MIX]  INFO     Pool: 8/5  (new msg id=27f116b1  [heartbeat])
+16:51:34.227  [MIX]  INFO     Fresh heartbeat arrived 826 ms after the pool filled — releasing
+16:51:34.227  [MIX]  INFO     *** BATCH #10 FIRED — 8 messages (8 received + 0 mix dummies, shuffled) ***
+16:51:34.243  [MIX]  INFO     Pool: 1/5  (new msg id=9a17f568)
+16:51:35.097  [MIX]  INFO     Pool: 2/5  (new msg id=0d9ec7db)
+16:51:35.173  [MIX]  INFO     Pool: 3/5  (new msg id=ce4fec53)
+16:51:35.376  [MIX]  INFO     HEARTBEAT 17dd944b69a6 sent via 127.0.0.1:9002 (olivia -> ivan)
+16:51:35.425  [MIX]  INFO     HEARTBEAT 17dd944b69a6 arrived after 49.1 ms
+16:51:35.425  [MIX]  INFO     Pool: 4/5  (new msg id=f4a55889  [heartbeat])
+16:51:35.855  [MIX]  INFO     HEARTBEAT 2608278a4f7e sent via 127.0.0.1:9002 (mallory -> niaj)
+16:51:35.928  [MIX]  INFO     HEARTBEAT 2608278a4f7e arrived after 73.3 ms
+16:51:35.928  [MIX]  INFO     Pool: 5/5  (new msg id=e4beaaa3  [heartbeat])
+16:51:35.929  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:36.606  [MIX]  INFO     Pool: 6/5  (new msg id=be835ef3)
+16:51:36.611  [MIX]  INFO     HEARTBEAT a0ce257ecd24 sent via 127.0.0.1:9002 (ivan -> judy)
+16:51:36.644  [MIX]  INFO     Pool: 7/5  (new msg id=5bbeab04)
+16:51:36.816  [MIX]  INFO     Pool: 8/5  (new msg id=b2c51d3f)
+16:51:36.861  [MIX]  INFO     Pool: 9/5  (new msg id=f3b494ea)
+16:51:37.000  [MIX]  INFO     HEARTBEAT 30e1e5769f96 sent via 127.0.0.1:9002 (olivia -> niaj)
+16:51:37.003  [MIX]  INFO     HEARTBEAT a73e3199801e sent via 127.0.0.1:9002 (niaj -> olivia)
+16:51:37.045  [MIX]  INFO     HEARTBEAT 30e1e5769f96 arrived after 44.7 ms
+16:51:37.045  [MIX]  INFO     Pool: 10/5  (new msg id=7729f427  [heartbeat])
+16:51:37.045  [MIX]  INFO     Fresh heartbeat arrived 1116 ms after the pool filled — releasing
+16:51:37.045  [MIX]  INFO     *** BATCH #11 FIRED — 10 messages (10 received + 0 mix dummies, shuffled) ***
+16:51:37.126  [MIX]  WARNING  ALARM: heartbeat a0ce257ecd24 not received 515 ms after it was sent — traffic to the mix is being dropped (possible N-1 attack)
+16:51:37.244  [MIX]  INFO     HEARTBEAT bf966fe361f1 sent via 127.0.0.1:9002 (niaj -> olivia)
+16:51:37.250  [MIX]  INFO     HEARTBEAT a73e3199801e arrived after 246.6 ms
+16:51:37.250  [MIX]  INFO     Pool: 1/5  (new msg id=26161996  [heartbeat])
+16:51:37.387  [MIX]  INFO     HEARTBEAT 92ff71311eb9 sent via 127.0.0.1:9002 (mallory -> olivia)
+16:51:37.420  [MIX]  INFO     HEARTBEAT e8eaba2d6bd2 sent via 127.0.0.1:9002 (ivan -> mallory)
+16:51:37.427  [MIX]  WARNING  HEARTBEAT a0ce257ecd24 arrived LATE after 816 ms (its alarm was a false alarm if no one is dropping traffic)
+16:51:37.427  [MIX]  INFO     Pool: 2/5  (new msg id=64b6b869  [heartbeat])
+16:51:37.457  [MIX]  INFO     HEARTBEAT 92ff71311eb9 arrived after 70.4 ms
+16:51:37.458  [MIX]  INFO     Pool: 3/5  (new msg id=ee6d2d82  [heartbeat])
+16:51:37.550  [MIX]  INFO     HEARTBEAT bf966fe361f1 arrived after 306.9 ms
+16:51:37.551  [MIX]  INFO     Pool: 4/5  (new msg id=487078d2  [heartbeat])
+16:51:37.583  [MIX]  INFO     Pool: 5/5  (new msg id=8dddd08d)
+16:51:37.583  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:37.663  [MIX]  INFO     Pool: 6/5  (new msg id=48cafc72)
+16:51:37.831  [MIX]  INFO     HEARTBEAT 8c3298cd2e39 sent via 127.0.0.1:9002 (niaj -> heidi)
+16:51:37.882  [MIX]  INFO     HEARTBEAT 8c3298cd2e39 arrived after 51.3 ms
+16:51:37.882  [MIX]  INFO     Pool: 7/5  (new msg id=66757920  [heartbeat])
+16:51:37.882  [MIX]  INFO     Fresh heartbeat arrived 299 ms after the pool filled — releasing
+16:51:37.882  [MIX]  INFO     *** BATCH #12 FIRED — 7 messages (7 received + 0 mix dummies, shuffled) ***
+16:51:37.914  [MIX]  INFO     HEARTBEAT e8eaba2d6bd2 arrived after 494.0 ms
+16:51:37.914  [MIX]  INFO     Pool: 1/5  (new msg id=ee3b19fe  [heartbeat])
+16:51:38.008  [MIX]  INFO     HEARTBEAT f4a103018718 sent via 127.0.0.1:9002 (ivan -> olivia)
+16:51:38.149  [MIX]  INFO     STATS {"honest": 46, "heartbeats_sent": 42, "heartbeats_arrived": 41, "heartbeats_late": 1, "alarms": 1, "mix_dummies": 0, "batches": 12, "pool": 1, "pending_heartbeats": 1}
+16:51:38.228  [MIX]  INFO     HEARTBEAT f4a103018718 arrived after 219.9 ms
+16:51:38.228  [MIX]  INFO     Pool: 2/5  (new msg id=3d3601cb  [heartbeat])
+16:51:38.261  [MIX]  INFO     Pool: 3/5  (new msg id=792feaea)
+16:51:38.282  [MIX]  INFO     Pool: 4/5  (new msg id=b99645cf)
+16:51:38.357  [MIX]  INFO     HEARTBEAT c80537a791f1 sent via 127.0.0.1:9002 (olivia -> judy)
+16:51:38.428  [MIX]  INFO     HEARTBEAT a462e8057309 sent via 127.0.0.1:9002 (judy -> olivia)
+16:51:38.815  [MIX]  INFO     HEARTBEAT a462e8057309 arrived after 386.6 ms
+16:51:38.815  [MIX]  INFO     Pool: 5/5  (new msg id=2b79ec67  [heartbeat])
+16:51:38.815  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:38.825  [MIX]  INFO     HEARTBEAT c80537a791f1 arrived after 468.1 ms
+16:51:38.825  [MIX]  INFO     Pool: 6/5  (new msg id=b1074fac  [heartbeat])
+16:51:38.844  [MIX]  INFO     HEARTBEAT a4c99ad79682 sent via 127.0.0.1:9002 (heidi -> mallory)
+16:51:38.863  [MIX]  INFO     HEARTBEAT a4c99ad79682 arrived after 18.7 ms
+16:51:38.863  [MIX]  INFO     Pool: 7/5  (new msg id=ebde64ad  [heartbeat])
+16:51:38.863  [MIX]  INFO     Fresh heartbeat arrived 48 ms after the pool filled — releasing
+16:51:38.863  [MIX]  INFO     *** BATCH #13 FIRED — 7 messages (7 received + 0 mix dummies, shuffled) ***
+16:51:39.117  [MIX]  INFO     HEARTBEAT 07eb2e61540c sent via 127.0.0.1:9002 (judy -> niaj)
+16:51:39.154  [MIX]  INFO     HEARTBEAT 07eb2e61540c arrived after 37.4 ms
+16:51:39.154  [MIX]  INFO     Pool: 1/5  (new msg id=b9118bfa  [heartbeat])
+16:51:39.179  [MIX]  INFO     Pool: 2/5  (new msg id=0554b8e5)
+16:51:39.379  [MIX]  INFO     HEARTBEAT fe8dab85bd43 sent via 127.0.0.1:9002 (heidi -> ivan)
+16:51:39.806  [MIX]  INFO     HEARTBEAT fe8dab85bd43 arrived after 427.4 ms
+16:51:39.806  [MIX]  INFO     Pool: 3/5  (new msg id=44cbefc0  [heartbeat])
+16:51:40.009  [MIX]  INFO     Pool: 4/5  (new msg id=06b3a05c)
+16:51:40.026  [MIX]  INFO     Pool: 5/5  (new msg id=1e5188ef)
+16:51:40.026  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:40.218  [MIX]  INFO     Pool: 6/5  (new msg id=cfec3f12)
+16:51:40.287  [MIX]  INFO     Pool: 7/5  (new msg id=6834d85a)
+16:51:40.399  [MIX]  INFO     Pool: 8/5  (new msg id=92e1daae)
+16:51:40.714  [MIX]  INFO     HEARTBEAT c2ac8deeb99f sent via 127.0.0.1:9002 (heidi -> mallory)
+16:51:40.768  [MIX]  INFO     HEARTBEAT 0b7aef9cb510 sent via 127.0.0.1:9002 (mallory -> heidi)
+16:51:40.797  [MIX]  INFO     Pool: 9/5  (new msg id=4799e200)
+16:51:40.842  [MIX]  INFO     HEARTBEAT 0b7aef9cb510 arrived after 73.4 ms
+16:51:40.842  [MIX]  INFO     Pool: 10/5  (new msg id=fb7d17f3  [heartbeat])
+16:51:40.842  [MIX]  INFO     Fresh heartbeat arrived 816 ms after the pool filled — releasing
+16:51:40.842  [MIX]  INFO     *** BATCH #14 FIRED — 10 messages (10 received + 0 mix dummies, shuffled) ***
+16:51:40.851  [MIX]  INFO     HEARTBEAT c2ac8deeb99f arrived after 137.4 ms
+16:51:40.851  [MIX]  INFO     Pool: 1/5  (new msg id=b5ef3241  [heartbeat])
+16:51:41.036  [MIX]  INFO     Pool: 2/5  (new msg id=267010e6)
+16:51:41.315  [MIX]  INFO     HEARTBEAT b61b1ba4d39d sent via 127.0.0.1:9002 (judy -> niaj)
+16:51:41.357  [MIX]  INFO     HEARTBEAT b61b1ba4d39d arrived after 42.6 ms
+16:51:41.358  [MIX]  INFO     Pool: 3/5  (new msg id=3c586bde  [heartbeat])
+16:51:41.572  [MIX]  INFO     Pool: 4/5  (new msg id=07eaa295)
+16:51:41.698  [MIX]  INFO     Pool: 5/5  (new msg id=9fa7f673)
+16:51:41.698  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:41.850  [MIX]  INFO     HEARTBEAT c0ee879a902c sent via 127.0.0.1:9002 (heidi -> ivan)
+16:51:41.889  [MIX]  INFO     HEARTBEAT c0ee879a902c arrived after 39.0 ms
+16:51:41.889  [MIX]  INFO     Pool: 6/5  (new msg id=97638556  [heartbeat])
+16:51:41.889  [MIX]  INFO     Fresh heartbeat arrived 191 ms after the pool filled — releasing
+16:51:41.889  [MIX]  INFO     *** BATCH #15 FIRED — 6 messages (6 received + 0 mix dummies, shuffled) ***
+16:51:42.118  [MIX]  INFO     HEARTBEAT d460c1645f29 sent via 127.0.0.1:9002 (judy -> heidi)
+16:51:42.156  [MIX]  INFO     HEARTBEAT 8c7364368489 sent via 127.0.0.1:9002 (olivia -> mallory)
+16:51:42.219  [MIX]  INFO     HEARTBEAT 8c7364368489 arrived after 63.9 ms
+16:51:42.220  [MIX]  INFO     Pool: 1/5  (new msg id=ddcd946e  [heartbeat])
+16:51:42.237  [MIX]  INFO     Pool: 2/5  (new msg id=8473fa1b)
+16:51:42.328  [MIX]  INFO     Pool: 3/5  (new msg id=b7947383)
+16:51:42.466  [MIX]  INFO     HEARTBEAT d460c1645f29 arrived after 347.7 ms
+16:51:42.466  [MIX]  INFO     Pool: 4/5  (new msg id=118ea3dc  [heartbeat])
+16:51:42.740  [MIX]  INFO     HEARTBEAT 480807b3f4cc sent via 127.0.0.1:9002 (mallory -> ivan)
+16:51:42.755  [MIX]  INFO     HEARTBEAT 480807b3f4cc arrived after 15.3 ms
+16:51:42.755  [MIX]  INFO     Pool: 5/5  (new msg id=a536d39c  [heartbeat])
+16:51:42.755  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:42.936  [MIX]  INFO     HEARTBEAT 0b92423ea43c sent via 127.0.0.1:9002 (mallory -> judy)
+16:51:43.149  [MIX]  INFO     STATS {"honest": 60, "heartbeats_sent": 55, "heartbeats_arrived": 54, "heartbeats_late": 1, "alarms": 1, "mix_dummies": 0, "batches": 15, "pool": 5, "pending_heartbeats": 1}
+16:51:43.150  [MIX]  INFO     HEARTBEAT 9ae98d5bc5bf sent via 127.0.0.1:9002 (mallory -> judy)
+16:51:43.201  [MIX]  INFO     HEARTBEAT 0b92423ea43c arrived after 265.6 ms
+16:51:43.202  [MIX]  INFO     Pool: 6/5  (new msg id=4d0e789f  [heartbeat])
+16:51:43.202  [MIX]  INFO     Fresh heartbeat arrived 446 ms after the pool filled — releasing
+16:51:43.202  [MIX]  INFO     *** BATCH #16 FIRED — 6 messages (6 received + 0 mix dummies, shuffled) ***
+16:51:43.205  [MIX]  INFO     HEARTBEAT 9ae98d5bc5bf arrived after 55.2 ms
+16:51:43.205  [MIX]  INFO     Pool: 1/5  (new msg id=3027fd3d  [heartbeat])
+16:51:44.052  [MIX]  INFO     Pool: 2/5  (new msg id=087e4a32)
+16:51:44.250  [MIX]  INFO     HEARTBEAT 88156762fcdb sent via 127.0.0.1:9002 (niaj -> ivan)
+16:51:44.315  [MIX]  INFO     HEARTBEAT 88156762fcdb arrived after 64.4 ms
+16:51:44.315  [MIX]  INFO     Pool: 3/5  (new msg id=b4a0cdf4  [heartbeat])
+16:51:44.597  [MIX]  INFO     HEARTBEAT fd66421f7ff2 sent via 127.0.0.1:9002 (heidi -> niaj)
+16:51:44.709  [MIX]  INFO     HEARTBEAT fd66421f7ff2 arrived after 111.9 ms
+16:51:44.709  [MIX]  INFO     Pool: 4/5  (new msg id=a3025110  [heartbeat])
+16:51:44.774  [MIX]  INFO     Pool: 5/5  (new msg id=2280c0c7)
+16:51:44.774  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:44.788  [MIX]  INFO     Pool: 6/5  (new msg id=538d174b)
+16:51:45.498  [MIX]  INFO     Pool: 7/5  (new msg id=a4205d2f)
+16:51:45.902  [MIX]  INFO     HEARTBEAT bc1bdf338366 sent via 127.0.0.1:9002 (heidi -> mallory)
+16:51:45.935  [MIX]  INFO     HEARTBEAT bc1bdf338366 arrived after 33.3 ms
+16:51:45.935  [MIX]  INFO     Pool: 8/5  (new msg id=92044c84  [heartbeat])
+16:51:45.935  [MIX]  INFO     Fresh heartbeat arrived 1161 ms after the pool filled — releasing
+16:51:45.935  [MIX]  INFO     *** BATCH #17 FIRED — 8 messages (8 received + 0 mix dummies, shuffled) ***
+16:51:46.095  [MIX]  INFO     HEARTBEAT e3ac5d17fbe1 sent via 127.0.0.1:9002 (heidi -> judy)
+16:51:46.097  [MIX]  INFO     HEARTBEAT 2986bff706a9 sent via 127.0.0.1:9002 (ivan -> mallory)
+16:51:46.124  [MIX]  INFO     HEARTBEAT 2986bff706a9 arrived after 27.1 ms
+16:51:46.124  [MIX]  INFO     Pool: 1/5  (new msg id=396ecec0  [heartbeat])
+16:51:46.189  [MIX]  INFO     Pool: 2/5  (new msg id=deda2f6d)
+16:51:46.322  [MIX]  INFO     HEARTBEAT e3ac5d17fbe1 arrived after 227.1 ms
+16:51:46.323  [MIX]  INFO     Pool: 3/5  (new msg id=4161539a  [heartbeat])
+16:51:46.687  [MIX]  INFO     Pool: 4/5  (new msg id=fd79b959)
+16:51:46.872  [MIX]  INFO     HEARTBEAT 34244ed85ef9 sent via 127.0.0.1:9002 (niaj -> olivia)
+16:51:47.025  [MIX]  INFO     HEARTBEAT 34244ed85ef9 arrived after 152.3 ms
+16:51:47.025  [MIX]  INFO     Pool: 5/5  (new msg id=887eb04c  [heartbeat])
+16:51:47.025  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:47.051  [MIX]  INFO     Pool: 6/5  (new msg id=d9c57c1c)
+16:51:47.060  [MIX]  INFO     HEARTBEAT 97ec5d751408 sent via 127.0.0.1:9002 (mallory -> heidi)
+16:51:47.366  [MIX]  INFO     HEARTBEAT 97ec5d751408 arrived after 305.2 ms
+16:51:47.366  [MIX]  INFO     Pool: 7/5  (new msg id=db22adfa  [heartbeat])
+16:51:47.366  [MIX]  INFO     Fresh heartbeat arrived 341 ms after the pool filled — releasing
+16:51:47.366  [MIX]  INFO     *** BATCH #18 FIRED — 7 messages (7 received + 0 mix dummies, shuffled) ***
+16:51:47.567  [MIX]  INFO     Pool: 1/5  (new msg id=1ad2d8ad)
+16:51:47.711  [MIX]  INFO     Pool: 2/5  (new msg id=45f8fd6b)
+16:51:47.876  [MIX]  INFO     HEARTBEAT 196012bb597b sent via 127.0.0.1:9002 (ivan -> niaj)
+16:51:47.998  [MIX]  INFO     HEARTBEAT 196012bb597b arrived after 122.6 ms
+16:51:47.998  [MIX]  INFO     Pool: 3/5  (new msg id=d9cdb840  [heartbeat])
+16:51:48.150  [MIX]  INFO     STATS {"honest": 69, "heartbeats_sent": 64, "heartbeats_arrived": 64, "heartbeats_late": 1, "alarms": 1, "mix_dummies": 0, "batches": 18, "pool": 3, "pending_heartbeats": 0}
+16:51:48.190  [MIX]  INFO     HEARTBEAT 353a067d3c7a sent via 127.0.0.1:9002 (ivan -> niaj)
+16:51:48.269  [MIX]  INFO     HEARTBEAT 353a067d3c7a arrived after 78.6 ms
+16:51:48.269  [MIX]  INFO     Pool: 4/5  (new msg id=6434d6e0  [heartbeat])
+16:51:48.473  [MIX]  INFO     Pool: 5/5  (new msg id=70fe9e2b)
+16:51:48.473  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:48.622  [MIX]  INFO     HEARTBEAT 8be7b272e7fd sent via 127.0.0.1:9002 (ivan -> mallory)
+16:51:48.778  [MIX]  INFO     HEARTBEAT 8be7b272e7fd arrived after 156.7 ms
+16:51:48.779  [MIX]  INFO     Pool: 6/5  (new msg id=f1287f37  [heartbeat])
+16:51:48.779  [MIX]  INFO     Fresh heartbeat arrived 305 ms after the pool filled — releasing
+16:51:48.779  [MIX]  INFO     *** BATCH #19 FIRED — 6 messages (6 received + 0 mix dummies, shuffled) ***
+16:51:49.292  [MIX]  INFO     HEARTBEAT 31f489fac710 sent via 127.0.0.1:9002 (olivia -> heidi)
+16:51:49.329  [MIX]  INFO     Pool: 1/5  (new msg id=2fc7b304)
+16:51:49.369  [MIX]  INFO     HEARTBEAT 31f489fac710 arrived after 77.2 ms
+16:51:49.369  [MIX]  INFO     Pool: 2/5  (new msg id=0a945f98  [heartbeat])
+16:51:49.583  [MIX]  INFO     HEARTBEAT 5916ef81d9c4 sent via 127.0.0.1:9002 (mallory -> niaj)
+16:51:49.628  [MIX]  INFO     HEARTBEAT 5916ef81d9c4 arrived after 44.4 ms
+16:51:49.628  [MIX]  INFO     Pool: 3/5  (new msg id=deaba114  [heartbeat])
+16:51:50.448  [MIX]  INFO     Pool: 4/5  (new msg id=c106b5ba)
+16:51:50.577  [MIX]  INFO     HEARTBEAT b5970803ba00 sent via 127.0.0.1:9002 (heidi -> judy)
+16:51:50.603  [MIX]  INFO     HEARTBEAT a56cf8f225ac sent via 127.0.0.1:9002 (niaj -> judy)
+16:51:50.644  [MIX]  INFO     HEARTBEAT b5970803ba00 arrived after 66.9 ms
+16:51:50.644  [MIX]  INFO     Pool: 5/5  (new msg id=277b5c55  [heartbeat])
+16:51:50.644  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:50.716  [MIX]  INFO     HEARTBEAT a56cf8f225ac arrived after 113.0 ms
+16:51:50.716  [MIX]  INFO     Pool: 6/5  (new msg id=2743bb14  [heartbeat])
+16:51:50.999  [MIX]  INFO     HEARTBEAT aa3c618e2fda sent via 127.0.0.1:9002 (mallory -> heidi)
+16:51:51.032  [MIX]  INFO     Pool: 7/5  (new msg id=f80d5b3e)
+16:51:51.062  [MIX]  INFO     Pool: 8/5  (new msg id=1d86568a)
+16:51:51.253  [MIX]  INFO     HEARTBEAT 05a740914de2 sent via 127.0.0.1:9002 (niaj -> judy)
+16:51:51.330  [MIX]  INFO     HEARTBEAT aa3c618e2fda arrived after 331.1 ms
+16:51:51.330  [MIX]  INFO     Pool: 9/5  (new msg id=45731d5c  [heartbeat])
+16:51:51.330  [MIX]  INFO     Fresh heartbeat arrived 686 ms after the pool filled — releasing
+16:51:51.330  [MIX]  INFO     *** BATCH #20 FIRED — 9 messages (9 received + 0 mix dummies, shuffled) ***
+16:51:51.350  [MIX]  INFO     HEARTBEAT 05a740914de2 arrived after 97.7 ms
+16:51:51.351  [MIX]  INFO     Pool: 1/5  (new msg id=302220b9  [heartbeat])
+16:51:51.380  [MIX]  INFO     HEARTBEAT ae81aaaf6560 sent via 127.0.0.1:9002 (judy -> mallory)
+16:51:51.454  [MIX]  INFO     HEARTBEAT ae81aaaf6560 arrived after 74.1 ms
+16:51:51.454  [MIX]  INFO     Pool: 2/5  (new msg id=24cab113  [heartbeat])
+16:51:52.109  [MIX]  INFO     Pool: 3/5  (new msg id=d864e27b)
+16:51:52.885  [MIX]  INFO     HEARTBEAT 326e8cdf7c24 sent via 127.0.0.1:9002 (mallory -> niaj)
+16:51:53.005  [MIX]  INFO     HEARTBEAT 326e8cdf7c24 arrived after 120.5 ms
+16:51:53.005  [MIX]  INFO     Pool: 4/5  (new msg id=81cec2b5  [heartbeat])
+16:51:53.150  [MIX]  INFO     STATS {"honest": 75, "heartbeats_sent": 74, "heartbeats_arrived": 74, "heartbeats_late": 1, "alarms": 1, "mix_dummies": 0, "batches": 20, "pool": 4, "pending_heartbeats": 0}
+16:51:53.192  [MIX]  INFO     Pool: 5/5  (new msg id=dcdee012)
+16:51:53.192  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:53.431  [MIX]  INFO     Pool: 6/5  (new msg id=872506b5)
+16:51:53.666  [MIX]  INFO     HEARTBEAT d4ba4ccf62d0 sent via 127.0.0.1:9002 (olivia -> judy)
+16:51:53.918  [MIX]  INFO     Pool: 7/5  (new msg id=6a867f2e)
+16:51:53.941  [MIX]  INFO     HEARTBEAT d4ba4ccf62d0 arrived after 274.5 ms
+16:51:53.941  [MIX]  INFO     Pool: 8/5  (new msg id=5a79ac8b  [heartbeat])
+16:51:53.941  [MIX]  INFO     Fresh heartbeat arrived 749 ms after the pool filled — releasing
+16:51:53.941  [MIX]  INFO     *** BATCH #21 FIRED — 8 messages (8 received + 0 mix dummies, shuffled) ***
+16:51:54.040  [MIX]  INFO     HEARTBEAT 178b152a952e sent via 127.0.0.1:9002 (mallory -> olivia)
+16:51:54.090  [MIX]  INFO     HEARTBEAT 178b152a952e arrived after 49.7 ms
+16:51:54.090  [MIX]  INFO     Pool: 1/5  (new msg id=333cd619  [heartbeat])
+16:51:54.594  [MIX]  INFO     HEARTBEAT 24c02215b19a sent via 127.0.0.1:9002 (niaj -> mallory)
+16:51:54.628  [MIX]  INFO     HEARTBEAT 24c02215b19a arrived after 34.7 ms
+16:51:54.629  [MIX]  INFO     Pool: 2/5  (new msg id=cdbf2503  [heartbeat])
+16:51:54.804  [MIX]  INFO     HEARTBEAT 05845cc8e201 sent via 127.0.0.1:9002 (olivia -> niaj)
+16:51:54.811  [MIX]  INFO     HEARTBEAT fc0534f4ec40 sent via 127.0.0.1:9002 (olivia -> mallory)
+16:51:54.872  [MIX]  INFO     HEARTBEAT fc0534f4ec40 arrived after 61.2 ms
+16:51:54.872  [MIX]  INFO     Pool: 3/5  (new msg id=7bfff80c  [heartbeat])
+16:51:55.108  [MIX]  INFO     HEARTBEAT 05845cc8e201 arrived after 303.5 ms
+16:51:55.108  [MIX]  INFO     Pool: 4/5  (new msg id=e069f6ce  [heartbeat])
+16:51:55.940  [MIX]  INFO     HEARTBEAT 9d2561af69d6 sent via 127.0.0.1:9002 (mallory -> ivan)
+16:51:55.956  [MIX]  INFO     HEARTBEAT 9d2561af69d6 arrived after 15.1 ms
+16:51:55.956  [MIX]  INFO     Pool: 5/5  (new msg id=1a591e94  [heartbeat])
+16:51:55.956  [MIX]  INFO     Pool full — waiting for a heartbeat sent from now on before releasing
+16:51:56.414  [MIX]  INFO     HEARTBEAT 9563e06304c9 sent via 127.0.0.1:9002 (olivia -> niaj)
+16:51:56.563  [MIX]  INFO     HEARTBEAT be38dbb1c954 sent via 127.0.0.1:9002 (olivia -> niaj)
+16:51:56.815  [MIX]  INFO     HEARTBEAT be38dbb1c954 arrived after 251.6 ms
+16:51:56.815  [MIX]  INFO     Pool: 6/5  (new msg id=9f5d0f88  [heartbeat])
+16:51:56.815  [MIX]  INFO     Fresh heartbeat arrived 859 ms after the pool filled — releasing
+16:51:56.815  [MIX]  INFO     *** BATCH #22 FIRED — 6 messages (6 received + 0 mix dummies, shuffled) ***
+16:51:56.830  [MIX]  INFO     HEARTBEAT 9563e06304c9 arrived after 416.7 ms
+16:51:56.831  [MIX]  INFO     Pool: 1/5  (new msg id=4e291a6e  [heartbeat])
+16:51:56.958  [MIX]  INFO     STATS {"honest": 78, "heartbeats_sent": 82, "heartbeats_arrived": 82, "heartbeats_late": 1, "alarms": 1, "mix_dummies": 0, "batches": 22, "pool": 1, "pending_heartbeats": 0}

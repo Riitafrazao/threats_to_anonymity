@@ -1,0 +1,21 @@
+16:43:11  [PROXY]  INFO     Proxy listening on 127.0.0.1:9001
+16:43:11  [PROXY]  WARNING  Batch listener lost connection: [Errno 111] Connection refused — reconnecting
+16:43:11  [PROXY]  INFO     Forwarding to mix at 127.0.0.1:9000
+16:43:11  [PROXY]  INFO     Attack server at http://127.0.0.1:8080
+16:43:11  [PROXY]  INFO     Waiting for connections…
+16:43:12  [PROXY]  INFO     Batch listener registered with mix
+16:43:12  [PROXY]  INFO     INTERCEPT  from='eve'  to='bob'
+16:43:12  [PROXY]  INFO     → DROP     from='eve'
+16:43:12  [PROXY]  INFO     INTERCEPT  from='grace'  to='frank'
+16:43:12  [PROXY]  INFO     → DROP     from='grace'
+16:43:12  [PROXY]  INFO     INTERCEPT  from='dave'  to='eve'
+16:43:12  [PROXY]  INFO     → DROP     from='dave'
+16:43:12  [PROXY]  INFO     INTERCEPT  from='alice'  to='bob'
+16:43:12  [PROXY]  INFO     → FORWARD  from='alice'
+16:43:12  [PROXY]  INFO     Batch #1 received (6 messages) — notifying attack server
+16:43:13  [PROXY]  INFO     INTERCEPT  from='bob'  to='grace'
+16:43:13  [PROXY]  INFO     → FORWARD  from='bob'
+16:43:13  [PROXY]  INFO     INTERCEPT  from='carol'  to='bob'
+16:43:13  [PROXY]  INFO     → FORWARD  from='carol'
+16:43:13  [PROXY]  INFO     INTERCEPT  from='frank'  to='grace'
+16:43:13  [PROXY]  INFO     → FORWARD  from='frank'

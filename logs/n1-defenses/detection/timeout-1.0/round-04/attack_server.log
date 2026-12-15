@@ -1,0 +1,27 @@
+16:55:21  [ATTACK]  INFO     Attack server on 127.0.0.1:8080 — victim='alice', threshold=5, mix=127.0.0.1:9000
+16:55:22  [ATTACK]  INFO     Dropping message from 'niaj' (1 suppressed so far)
+16:55:22  [ATTACK]  INFO     Dropping message from 'ivan' (2 suppressed so far)
+16:55:22  [ATTACK]  INFO     Dropping message from 'judy' (3 suppressed so far)
+16:55:23  [ATTACK]  INFO     Dropping message from 'heidi' (4 suppressed so far)
+16:55:23  [ATTACK]  INFO     Dropping message from 'dave' (5 suppressed so far)
+16:55:23  [ATTACK]  INFO     Dropping message from 'judy' (6 suppressed so far)
+16:55:23  [ATTACK]  INFO     Victim 'alice' seen (to='bob') — forwarding; flood on next check
+16:55:23  [ATTACK]  INFO     Dropping message from 'grace' (7 suppressed so far)
+16:55:23  [ATTACK]  INFO     Flooding the mix with 4 dummies
+16:55:23  [ATTACK]  INFO     Dropping message from 'frank' (8 suppressed so far)
+16:55:23  [ATTACK]  INFO     Sent 4 dummies
+16:55:23  [ATTACK]  INFO     Dropping message from 'carol' (9 suppressed so far)
+16:55:23  [ATTACK]  INFO     Dropping message from 'eve' (10 suppressed so far)
+16:55:24  [ATTACK]  INFO     Dropping message from 'bob' (11 suppressed so far)
+16:55:24  [ATTACK]  INFO     Dropping message from 'ivan' (12 suppressed so far)
+16:55:24  [ATTACK]  INFO     Dropping message from 'ivan' (13 suppressed so far)
+16:55:25  [ATTACK]  INFO     Dropping message from 'judy' (14 suppressed so far)
+16:55:25  [ATTACK]  INFO     Dropping message from 'olivia' (15 suppressed so far)
+16:55:25  [ATTACK]  INFO     Dropping message from 'niaj' (16 suppressed so far)
+16:55:26  [ATTACK]  INFO     Dropping message from 'niaj' (17 suppressed so far)
+16:55:26  [ATTACK]  INFO     Dropping message from 'niaj' (18 suppressed so far)
+16:55:26  [ATTACK]  INFO     Dropping message from 'judy' (19 suppressed so far)
+16:55:27  [ATTACK]  INFO     Dropping message from 'niaj' (20 suppressed so far)
+16:55:27  [ATTACK]  INFO     Dropping message from 'olivia' (21 suppressed so far)
+16:55:27  [ATTACK]  INFO     Dropping message from 'heidi' (22 suppressed so far)
+16:55:30  [ATTACK]  INFO     Dropping message from 'heidi' (23 suppressed so far)

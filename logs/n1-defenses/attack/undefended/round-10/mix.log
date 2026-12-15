@@ -1,0 +1,32 @@
+16:42:51  [MIX]  INFO     Mix server listening on 127.0.0.1:9000  (threshold=5)
+16:42:51  [MIX]  INFO     Waiting for messages…
+16:42:52  [MIX]  INFO     Connection from 127.0.0.1:46844
+16:42:52  [MIX]  INFO     Waiter registered for recipient=_proxy_ (1 total waiters)
+16:42:52  [MIX]  INFO     Connection from 127.0.0.1:46846
+16:42:52  [MIX]  INFO     Waiter registered for recipient=bob (2 total waiters)
+16:42:52  [MIX]  INFO     Connection from 127.0.0.1:46848
+16:42:52  [MIX]  INFO     Pool: 1/5  (new msg id=76594376 from=alice to=bob)
+16:42:53  [MIX]  INFO     Connection from 127.0.0.1:59450
+16:42:53  [MIX]  INFO     Pool: 2/5  (new msg id=64c7e36d from=_d0 to=_d0)
+16:42:53  [MIX]  INFO     Connection from 127.0.0.1:59466
+16:42:53  [MIX]  INFO     Pool: 3/5  (new msg id=a04edd4d from=_d1 to=_d1)
+16:42:53  [MIX]  INFO     Connection from 127.0.0.1:59480
+16:42:53  [MIX]  INFO     Pool: 4/5  (new msg id=c68c14c9 from=_d2 to=_d2)
+16:42:53  [MIX]  INFO     Connection from 127.0.0.1:59482
+16:42:53  [MIX]  INFO     Pool: 5/5  (new msg id=2e5c34c1 from=_d3 to=_d3)
+16:42:53  [MIX]  INFO     *** BATCH #1 FIRED — 5 messages (shuffled order) ***
+16:42:53  [MIX]  INFO     Delivered batch of 5 msgs to recipient=_proxy_
+16:42:53  [MIX]  INFO     Delivered batch of 5 msgs to recipient=bob
+16:42:53  [MIX]  INFO     Connection from 127.0.0.1:59484
+16:42:53  [MIX]  INFO     Pool: 1/5  (new msg id=5fe09ddb from=carol to=dave)
+16:42:53  [MIX]  INFO     Connection from 127.0.0.1:59494
+16:42:53  [MIX]  INFO     Pool: 2/5  (new msg id=9788719f from=bob to=carol)
+16:42:53  [MIX]  INFO     Connection from 127.0.0.1:59506
+16:42:53  [MIX]  INFO     Pool: 3/5  (new msg id=430b0e5d from=dave to=bob)
+16:42:53  [MIX]  INFO     Connection from 127.0.0.1:59522
+16:42:53  [MIX]  INFO     Pool: 4/5  (new msg id=5c3cdea0 from=grace to=frank)
+16:42:54  [MIX]  INFO     Connection from 127.0.0.1:59534
+16:42:54  [MIX]  INFO     Pool: 5/5  (new msg id=6ea356df from=frank to=carol)
+16:42:54  [MIX]  INFO     *** BATCH #2 FIRED — 5 messages (shuffled order) ***
+16:42:54  [MIX]  INFO     Delivered batch of 5 msgs to recipient=_proxy_
+16:42:54  [MIX]  INFO     Delivered batch of 5 msgs to recipient=bob

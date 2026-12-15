@@ -1,0 +1,24 @@
+16:47:32.223 [grace] connected to the mix at 127.0.0.1:9000
+16:47:33.749 [grace] DELIVERED from='eve' latency_ms=1334 body='msg 2 from eve'
+16:47:33.749 [grace] DELIVERED from='eve' latency_ms=470 body='msg 4 from eve'
+16:47:33.749 [grace] batch of 6: 2 addressed to me, 2 delivered and 0 cover discarded so far
+16:47:38.114 [grace] batch of 6: 0 addressed to me, 2 delivered and 0 cover discarded so far
+16:47:42.042 [grace] DELIVERED from='eve' latency_ms=3554 body='msg 11 from eve'
+16:47:42.042 [grace] batch of 6: 1 addressed to me, 3 delivered and 0 cover discarded so far
+16:47:45.051 [grace] batch of 6: 0 addressed to me, 3 delivered and 0 cover discarded so far
+16:47:48.192 [grace] DELIVERED from='eve' latency_ms=1622 body='msg 23 from eve'
+16:47:48.192 [grace] batch of 6: 1 addressed to me, 4 delivered and 0 cover discarded so far
+16:47:50.060 [grace] DELIVERED from='frank' latency_ms=2 body='msg 30 from frank'
+16:47:50.060 [grace] batch of 6: 1 addressed to me, 5 delivered and 0 cover discarded so far
+16:47:52.979 [grace] DELIVERED from='frank' latency_ms=1659 body='msg 33 from frank'
+16:47:52.979 [grace] batch of 6: 1 addressed to me, 6 delivered and 0 cover discarded so far
+16:47:54.945 [grace] DELIVERED from='frank' latency_ms=119 body='msg 39 from frank'
+16:47:54.945 [grace] batch of 6: 1 addressed to me, 7 delivered and 0 cover discarded so far
+16:47:57.115 [grace] DELIVERED from='frank' latency_ms=493 body='msg 44 from frank'
+16:47:57.115 [grace] DELIVERED from='frank' latency_ms=1151 body='msg 41 from frank'
+16:47:57.115 [grace] batch of 6: 2 addressed to me, 9 delivered and 0 cover discarded so far
+16:47:59.747 [grace] DELIVERED from='frank' latency_ms=1824 body='msg 47 from frank'
+16:47:59.747 [grace] batch of 6: 1 addressed to me, 10 delivered and 0 cover discarded so far
+16:48:00.256 [grace] batch of 6: 0 addressed to me, 10 delivered and 0 cover discarded so far
+16:48:01.813 [grace] batch of 6: 0 addressed to me, 10 delivered and 0 cover discarded so far
+16:48:06.730 [grace] done: 10 delivered, 0 cover discarded

@@ -1,0 +1,86 @@
+16:47:31.931  [MIX]  INFO     Mix server listening on 127.0.0.1:9000  (threshold=5, dummies=1..1, heartbeats=off)
+16:47:31.971  [MIX]  INFO     Waiter registered for recipient=bob (1 total waiters)
+16:47:32.018  [MIX]  INFO     Waiter registered for recipient=carol (2 total waiters)
+16:47:32.071  [MIX]  INFO     Waiter registered for recipient=dave (3 total waiters)
+16:47:32.120  [MIX]  INFO     Waiter registered for recipient=eve (4 total waiters)
+16:47:32.172  [MIX]  INFO     Waiter registered for recipient=frank (5 total waiters)
+16:47:32.223  [MIX]  INFO     Waiter registered for recipient=grace (6 total waiters)
+16:47:32.354  [MIX]  INFO     Pool: 1/5  (new msg id=65d2eda2)
+16:47:32.416  [MIX]  INFO     Pool: 2/5  (new msg id=0faf5bbc)
+16:47:32.944  [MIX]  INFO     Pool: 3/5  (new msg id=fb6a2d9d)
+16:47:33.279  [MIX]  INFO     Pool: 4/5  (new msg id=89022f7c)
+16:47:33.748  [MIX]  INFO     Pool: 5/5  (new msg id=ea98e26d)
+16:47:33.748  [MIX]  INFO     *** BATCH #1 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:47:33.903  [MIX]  INFO     Pool: 1/5  (new msg id=61f19af3)
+16:47:36.358  [MIX]  INFO     Pool: 2/5  (new msg id=9996f56e)
+16:47:36.369  [MIX]  INFO     Pool: 3/5  (new msg id=3d7aa570)
+16:47:36.375  [MIX]  INFO     Pool: 4/5  (new msg id=dabdd9f1)
+16:47:37.932  [MIX]  INFO     STATS {"honest": 9, "heartbeats_sent": 0, "heartbeats_arrived": 0, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 1, "batches": 1, "pool": 4, "pending_heartbeats": 0}
+16:47:38.114  [MIX]  INFO     Pool: 5/5  (new msg id=09ef76e7)
+16:47:38.114  [MIX]  INFO     *** BATCH #2 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:47:38.489  [MIX]  INFO     Pool: 1/5  (new msg id=648e23be)
+16:47:38.892  [MIX]  INFO     Pool: 2/5  (new msg id=4ef69eb5)
+16:47:39.458  [MIX]  INFO     Pool: 3/5  (new msg id=95555f8a)
+16:47:40.764  [MIX]  INFO     Pool: 4/5  (new msg id=f8993c45)
+16:47:42.041  [MIX]  INFO     Pool: 5/5  (new msg id=b958d176)
+16:47:42.041  [MIX]  INFO     *** BATCH #3 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:47:42.538  [MIX]  INFO     Pool: 1/5  (new msg id=99f3eda7)
+16:47:42.603  [MIX]  INFO     Pool: 2/5  (new msg id=c6272ca1)
+16:47:42.933  [MIX]  INFO     STATS {"honest": 17, "heartbeats_sent": 0, "heartbeats_arrived": 0, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 3, "batches": 3, "pool": 2, "pending_heartbeats": 0}
+16:47:43.982  [MIX]  INFO     Pool: 3/5  (new msg id=e28ca85f)
+16:47:44.869  [MIX]  INFO     Pool: 4/5  (new msg id=4f770153)
+16:47:45.050  [MIX]  INFO     Pool: 5/5  (new msg id=76e523ed)
+16:47:45.051  [MIX]  INFO     *** BATCH #4 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:47:45.987  [MIX]  INFO     Pool: 1/5  (new msg id=3f1998da)
+16:47:46.433  [MIX]  INFO     Pool: 2/5  (new msg id=c9608353)
+16:47:46.572  [MIX]  INFO     Pool: 3/5  (new msg id=eb546254)
+16:47:47.119  [MIX]  INFO     Pool: 4/5  (new msg id=00ba9cfc)
+16:47:47.933  [MIX]  INFO     STATS {"honest": 24, "heartbeats_sent": 0, "heartbeats_arrived": 0, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 4, "batches": 4, "pool": 4, "pending_heartbeats": 0}
+16:47:48.192  [MIX]  INFO     Pool: 5/5  (new msg id=85e1be37)
+16:47:48.192  [MIX]  INFO     *** BATCH #5 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:47:48.238  [MIX]  INFO     Pool: 1/5  (new msg id=020f1f84)
+16:47:48.296  [MIX]  INFO     Pool: 2/5  (new msg id=2a1f418c)
+16:47:49.213  [MIX]  INFO     Pool: 3/5  (new msg id=9c1b153a)
+16:47:49.874  [MIX]  INFO     Pool: 4/5  (new msg id=95eaa6fd)
+16:47:50.059  [MIX]  INFO     Pool: 5/5  (new msg id=48f33287)
+16:47:50.059  [MIX]  INFO     *** BATCH #6 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:47:50.491  [MIX]  INFO     Pool: 1/5  (new msg id=7f9bd62b)
+16:47:50.584  [MIX]  INFO     Pool: 2/5  (new msg id=5b4bbef0)
+16:47:51.321  [MIX]  INFO     Pool: 3/5  (new msg id=b1dc8fec)
+16:47:51.453  [MIX]  INFO     Pool: 4/5  (new msg id=1aef34a2)
+16:47:52.933  [MIX]  INFO     STATS {"honest": 34, "heartbeats_sent": 0, "heartbeats_arrived": 0, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 6, "batches": 6, "pool": 4, "pending_heartbeats": 0}
+16:47:52.978  [MIX]  INFO     Pool: 5/5  (new msg id=c4ccd723)
+16:47:52.978  [MIX]  INFO     *** BATCH #7 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:47:53.286  [MIX]  INFO     Pool: 1/5  (new msg id=fe53e12b)
+16:47:53.756  [MIX]  INFO     Pool: 2/5  (new msg id=a8b8043e)
+16:47:53.998  [MIX]  INFO     Pool: 3/5  (new msg id=52e7ad13)
+16:47:54.829  [MIX]  INFO     Pool: 4/5  (new msg id=b3289a1a)
+16:47:54.944  [MIX]  INFO     Pool: 5/5  (new msg id=780dae14)
+16:47:54.945  [MIX]  INFO     *** BATCH #8 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:47:55.965  [MIX]  INFO     Pool: 1/5  (new msg id=7deaec36)
+16:47:56.077  [MIX]  INFO     Pool: 2/5  (new msg id=36759488)
+16:47:56.410  [MIX]  INFO     Pool: 3/5  (new msg id=af82bc3e)
+16:47:56.623  [MIX]  INFO     Pool: 4/5  (new msg id=2184b8f3)
+16:47:57.113  [MIX]  INFO     Pool: 5/5  (new msg id=21ba843d)
+16:47:57.114  [MIX]  INFO     *** BATCH #9 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:47:57.420  [MIX]  INFO     Pool: 1/5  (new msg id=0447f205)
+16:47:57.925  [MIX]  INFO     Pool: 2/5  (new msg id=6ba8bfdb)
+16:47:57.934  [MIX]  INFO     STATS {"honest": 47, "heartbeats_sent": 0, "heartbeats_arrived": 0, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 9, "batches": 9, "pool": 2, "pending_heartbeats": 0}
+16:47:58.025  [MIX]  INFO     Pool: 3/5  (new msg id=76ef2b80)
+16:47:58.824  [MIX]  INFO     Pool: 4/5  (new msg id=248a73b7)
+16:47:59.747  [MIX]  INFO     Pool: 5/5  (new msg id=0c74c47f)
+16:47:59.747  [MIX]  INFO     *** BATCH #10 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:47:59.791  [MIX]  INFO     Pool: 1/5  (new msg id=0f4a1b76)
+16:47:59.799  [MIX]  INFO     Pool: 2/5  (new msg id=d1c8f6fc)
+16:47:59.956  [MIX]  INFO     Pool: 3/5  (new msg id=c9177449)
+16:48:00.168  [MIX]  INFO     Pool: 4/5  (new msg id=37580759)
+16:48:00.256  [MIX]  INFO     Pool: 5/5  (new msg id=2ec0779b)
+16:48:00.256  [MIX]  INFO     *** BATCH #11 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:48:00.791  [MIX]  INFO     Pool: 1/5  (new msg id=939e7803)
+16:48:01.095  [MIX]  INFO     Pool: 2/5  (new msg id=3699e58a)
+16:48:01.417  [MIX]  INFO     Pool: 3/5  (new msg id=089c032c)
+16:48:01.662  [MIX]  INFO     Pool: 4/5  (new msg id=f5c87592)
+16:48:01.812  [MIX]  INFO     Pool: 5/5  (new msg id=e8638130)
+16:48:01.812  [MIX]  INFO     *** BATCH #12 FIRED — 6 messages (5 received + 1 mix dummies, shuffled) ***
+16:48:02.934  [MIX]  INFO     STATS {"honest": 60, "heartbeats_sent": 0, "heartbeats_arrived": 0, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 12, "batches": 12, "pool": 0, "pending_heartbeats": 0}
+16:48:06.730  [MIX]  INFO     STATS {"honest": 60, "heartbeats_sent": 0, "heartbeats_arrived": 0, "heartbeats_late": 0, "alarms": 0, "mix_dummies": 12, "batches": 12, "pool": 0, "pending_heartbeats": 0}

@@ -1,0 +1,25 @@
+16:48:06.941 [carol] connected to the mix at 127.0.0.1:9000
+16:48:09.653 [carol] batch of 7: 0 addressed to me, 0 delivered and 0 cover discarded so far
+16:48:13.018 [carol] DELIVERED from='eve' latency_ms=1740 body='msg 9 from eve'
+16:48:13.018 [carol] batch of 7: 1 addressed to me, 1 delivered and 0 cover discarded so far
+16:48:16.946 [carol] DELIVERED from='dave' latency_ms=3151 body='msg 12 from dave'
+16:48:16.946 [carol] DELIVERED from='bob' latency_ms=2 body='msg 15 from bob'
+16:48:16.946 [carol] batch of 7: 2 addressed to me, 3 delivered and 0 cover discarded so far
+16:48:19.955 [carol] DELIVERED from='grace' latency_ms=184 body='msg 19 from grace'
+16:48:19.956 [carol] batch of 7: 1 addressed to me, 4 delivered and 0 cover discarded so far
+16:48:23.096 [carol] batch of 7: 0 addressed to me, 4 delivered and 0 cover discarded so far
+16:48:24.963 [carol] batch of 7: 0 addressed to me, 4 delivered and 0 cover discarded so far
+16:48:27.882 [carol] DELIVERED from='grace' latency_ms=2488 body='msg 31 from grace'
+16:48:27.882 [carol] batch of 7: 1 addressed to me, 5 delivered and 0 cover discarded so far
+16:48:29.848 [carol] batch of 7: 0 addressed to me, 5 delivered and 0 cover discarded so far
+16:48:32.017 [carol] batch of 7: 0 addressed to me, 5 delivered and 0 cover discarded so far
+16:48:34.651 [carol] DELIVERED from='bob' latency_ms=2329 body='msg 46 from bob'
+16:48:34.651 [carol] batch of 7: 1 addressed to me, 6 delivered and 0 cover discarded so far
+16:48:35.160 [carol] DELIVERED from='frank' latency_ms=2 body='msg 55 from frank'
+16:48:35.160 [carol] DELIVERED from='bob' latency_ms=90 body='msg 54 from bob'
+16:48:35.160 [carol] DELIVERED from='frank' latency_ms=302 body='msg 53 from frank'
+16:48:35.160 [carol] DELIVERED from='dave' latency_ms=459 body='msg 52 from dave'
+16:48:35.160 [carol] batch of 7: 4 addressed to me, 10 delivered and 0 cover discarded so far
+16:48:36.717 [carol] DELIVERED from='eve' latency_ms=152 body='msg 59 from eve'
+16:48:36.717 [carol] batch of 7: 1 addressed to me, 11 delivered and 0 cover discarded so far
+16:48:42.642 [carol] done: 11 delivered, 0 cover discarded

@@ -1,0 +1,26 @@
+16:49:52.597 [bob] connected to the mix at 127.0.0.1:9000
+16:49:53.962 [bob] DELIVERED from='carol' latency_ms=361 body='msg 3 from carol'
+16:49:53.963 [bob] batch of 9: 1 addressed to me, 1 delivered and 0 cover discarded so far
+16:49:56.394 [bob] DELIVERED from='dave' latency_ms=379 body='msg 7 from dave'
+16:49:56.394 [bob] batch of 11: 1 addressed to me, 2 delivered and 0 cover discarded so far
+16:49:58.453 [bob] DELIVERED from='grace' latency_ms=683 body='msg 10 from grace'
+16:49:58.453 [bob] batch of 8: 1 addressed to me, 3 delivered and 0 cover discarded so far
+16:49:59.695 [bob] batch of 8: 0 addressed to me, 3 delivered and 0 cover discarded so far
+16:50:02.030 [bob] batch of 9: 0 addressed to me, 3 delivered and 0 cover discarded so far
+16:50:04.426 [bob] batch of 8: 1 addressed to me, 3 delivered and 1 cover discarded so far
+16:50:07.302 [bob] batch of 12: 0 addressed to me, 3 delivered and 1 cover discarded so far
+16:50:08.757 [bob] batch of 10: 1 addressed to me, 3 delivered and 2 cover discarded so far
+16:50:11.606 [bob] DELIVERED from='carol' latency_ms=1364 body='msg 32 from carol'
+16:50:11.606 [bob] DELIVERED from='eve' latency_ms=2075 body='msg 29 from eve'
+16:50:11.606 [bob] batch of 12: 2 addressed to me, 5 delivered and 2 cover discarded so far
+16:50:14.352 [bob] DELIVERED from='grace' latency_ms=939 body='msg 37 from grace'
+16:50:14.352 [bob] batch of 9: 1 addressed to me, 6 delivered and 2 cover discarded so far
+16:50:15.852 [bob] batch of 10: 0 addressed to me, 6 delivered and 2 cover discarded so far
+16:50:17.261 [bob] batch of 9: 0 addressed to me, 6 delivered and 2 cover discarded so far
+16:50:19.554 [bob] DELIVERED from='dave' latency_ms=1075 body='msg 49 from dave'
+16:50:19.554 [bob] DELIVERED from='grace' latency_ms=152 body='msg 50 from grace'
+16:50:19.554 [bob] batch of 10: 2 addressed to me, 8 delivered and 2 cover discarded so far
+16:50:21.990 [bob] batch of 9: 0 addressed to me, 8 delivered and 2 cover discarded so far
+16:50:24.130 [bob] batch of 8: 0 addressed to me, 8 delivered and 2 cover discarded so far
+16:50:25.712 [bob] batch of 8: 1 addressed to me, 8 delivered and 3 cover discarded so far
+16:50:27.383 [bob] done: 8 delivered, 3 cover discarded

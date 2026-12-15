@@ -1,0 +1,5 @@
+heartbeat_timeout_s,honest_sent,delivered,batches,mix_dummies,heartbeats_sent,extra_messages_per_honest,latency_mean_ms,latency_median_ms,latency_p95_ms,alarms,late_heartbeats,false_alarm_rate
+0.25,78,78,23,0,99,1.269,1020,831,2209,26,25,0.263
+0.5,78,78,22,0,82,1.051,1091,882,2413,1,1,0.012
+1.0,78,78,19,0,76,0.974,1365,1162,3218,0,0,0.0
+2.0,78,78,21,0,80,1.026,1331,1308,3142,0,0,0.0

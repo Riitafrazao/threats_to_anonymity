@@ -1,0 +1,94 @@
+Attack rounds
+  attack undefended round 1: succeeded
+  attack undefended round 2: succeeded
+  attack undefended round 3: succeeded
+  attack undefended round 4: succeeded
+  attack undefended round 5: succeeded
+  attack undefended round 6: succeeded
+  attack undefended round 7: succeeded
+  attack undefended round 8: succeeded
+  attack undefended round 9: succeeded
+  attack undefended round 10: succeeded
+  attack dummies-1 round 1: failed (extra unknown messages)
+  attack dummies-1 round 2: failed (extra unknown messages)
+  attack dummies-1 round 3: failed (extra unknown messages)
+  attack dummies-1 round 4: failed (extra unknown messages)
+  attack dummies-1 round 5: failed (extra unknown messages)
+  attack dummies-1 round 6: failed (extra unknown messages)
+  attack dummies-1 round 7: failed (extra unknown messages)
+  attack dummies-1 round 8: failed (extra unknown messages)
+  attack dummies-1 round 9: failed (extra unknown messages)
+  attack dummies-1 round 10: failed (extra unknown messages)
+  attack dummies-2 round 1: failed (extra unknown messages)
+  attack dummies-2 round 2: failed (extra unknown messages)
+  attack dummies-2 round 3: failed (extra unknown messages)
+  attack dummies-2 round 4: failed (extra unknown messages)
+  attack dummies-2 round 5: failed (extra unknown messages)
+  attack dummies-2 round 6: failed (extra unknown messages)
+  attack dummies-2 round 7: failed (extra unknown messages)
+  attack dummies-2 round 8: failed (extra unknown messages)
+  attack dummies-2 round 9: failed (extra unknown messages)
+  attack dummies-2 round 10: failed (extra unknown messages)
+  attack dummies-4 round 1: failed (extra unknown messages)
+  attack dummies-4 round 2: failed (extra unknown messages)
+  attack dummies-4 round 3: failed (extra unknown messages)
+  attack dummies-4 round 4: failed (extra unknown messages)
+  attack dummies-4 round 5: failed (extra unknown messages)
+  attack dummies-4 round 6: failed (extra unknown messages)
+  attack dummies-4 round 7: failed (extra unknown messages)
+  attack dummies-4 round 8: failed (extra unknown messages)
+  attack dummies-4 round 9: failed (extra unknown messages)
+  attack dummies-4 round 10: failed (extra unknown messages)
+  attack heartbeat round 1: no batch (held), alarm after 0.766 s
+  attack heartbeat round 2: no batch (held), alarm after 1.765 s
+  attack heartbeat round 3: no batch (held), alarm after 1.633 s
+  attack heartbeat round 4: no batch (held), alarm after 0.747 s
+  attack heartbeat round 5: no batch (held), alarm after 1.312 s
+  attack heartbeat round 6: no batch (held), alarm after 0.726 s
+  attack heartbeat round 7: no batch (held), alarm after 1.19 s
+  attack heartbeat round 8: no batch (held), alarm after 1.292 s
+  attack heartbeat round 9: no batch (held), alarm after 0.686 s
+  attack heartbeat round 10: no batch (held), alarm after 0.626 s
+  attack combined round 1: no batch (held), alarm after 1.492 s
+  attack combined round 2: no batch (held), alarm after 0.766 s
+  attack combined round 3: no batch (held), alarm after 1.009 s
+  attack combined round 4: no batch (held), alarm after 0.666 s
+  attack combined round 5: no batch (held), alarm after 0.605 s
+  attack combined round 6: no batch (held), alarm after 0.969 s
+  attack combined round 7: no batch (held), alarm after 1.291 s
+  attack combined round 8: no batch (held), alarm after 0.565 s
+  attack combined round 9: no batch (held), alarm after 1.332 s
+  attack combined round 10: no batch (held), alarm after 0.525 s
+Overhead without attacker
+  {'config': 'undefended', 'honest_sent': 60, 'delivered': 60, 'batches': 12, 'mix_dummies': 0, 'heartbeats_sent': 0, 'extra_messages_per_honest': 0.0, 'latency_mean_ms': 1172, 'latency_median_ms': 1030, 'latency_p95_ms': 2751, 'alarms': 0, 'late_heartbeats': 0, 'false_alarm_rate': ''}
+  {'config': 'dummies-1', 'honest_sent': 60, 'delivered': 60, 'batches': 12, 'mix_dummies': 12, 'heartbeats_sent': 0, 'extra_messages_per_honest': 0.2, 'latency_mean_ms': 1122, 'latency_median_ms': 1031, 'latency_p95_ms': 2585, 'alarms': 0, 'late_heartbeats': 0, 'false_alarm_rate': ''}
+  {'config': 'dummies-2', 'honest_sent': 60, 'delivered': 60, 'batches': 12, 'mix_dummies': 24, 'heartbeats_sent': 0, 'extra_messages_per_honest': 0.4, 'latency_mean_ms': 1122, 'latency_median_ms': 1030, 'latency_p95_ms': 2585, 'alarms': 0, 'late_heartbeats': 0, 'false_alarm_rate': ''}
+  {'config': 'dummies-4', 'honest_sent': 60, 'delivered': 60, 'batches': 12, 'mix_dummies': 48, 'heartbeats_sent': 0, 'extra_messages_per_honest': 0.8, 'latency_mean_ms': 1105, 'latency_median_ms': 1030, 'latency_p95_ms': 2587, 'alarms': 0, 'late_heartbeats': 0, 'false_alarm_rate': ''}
+  {'config': 'heartbeat', 'honest_sent': 60, 'delivered': 60, 'batches': 17, 'mix_dummies': 0, 'heartbeats_sent': 68, 'extra_messages_per_honest': 1.133, 'latency_mean_ms': 1056, 'latency_median_ms': 768, 'latency_p95_ms': 2722, 'alarms': 0, 'late_heartbeats': 0, 'false_alarm_rate': 0.0}
+  {'config': 'combined', 'honest_sent': 60, 'delivered': 60, 'batches': 16, 'mix_dummies': 32, 'heartbeats_sent': 60, 'extra_messages_per_honest': 1.533, 'latency_mean_ms': 1148, 'latency_median_ms': 1028, 'latency_p95_ms': 2378, 'alarms': 0, 'late_heartbeats': 0, 'false_alarm_rate': 0.0}
+False alarms over a slow link (median 100 ms, sigma 1.0)
+  {'heartbeat_timeout_s': 0.25, 'honest_sent': 78, 'delivered': 78, 'batches': 23, 'mix_dummies': 0, 'heartbeats_sent': 99, 'extra_messages_per_honest': 1.269, 'latency_mean_ms': 1020, 'latency_median_ms': 831, 'latency_p95_ms': 2209, 'alarms': 26, 'late_heartbeats': 25, 'false_alarm_rate': 0.263}
+  {'heartbeat_timeout_s': 0.5, 'honest_sent': 78, 'delivered': 78, 'batches': 22, 'mix_dummies': 0, 'heartbeats_sent': 82, 'extra_messages_per_honest': 1.051, 'latency_mean_ms': 1091, 'latency_median_ms': 882, 'latency_p95_ms': 2413, 'alarms': 1, 'late_heartbeats': 1, 'false_alarm_rate': 0.012}
+  {'heartbeat_timeout_s': 1.0, 'honest_sent': 78, 'delivered': 78, 'batches': 19, 'mix_dummies': 0, 'heartbeats_sent': 76, 'extra_messages_per_honest': 0.974, 'latency_mean_ms': 1365, 'latency_median_ms': 1162, 'latency_p95_ms': 3218, 'alarms': 0, 'late_heartbeats': 0, 'false_alarm_rate': 0.0}
+  {'heartbeat_timeout_s': 2.0, 'honest_sent': 78, 'delivered': 78, 'batches': 21, 'mix_dummies': 0, 'heartbeats_sent': 80, 'extra_messages_per_honest': 1.026, 'latency_mean_ms': 1331, 'latency_median_ms': 1308, 'latency_p95_ms': 3142, 'alarms': 0, 'late_heartbeats': 0, 'false_alarm_rate': 0.0}
+Detection time per timeout
+  detection timeout-0.25 round 1: no batch (held), alarm after 0.465 s
+  detection timeout-0.25 round 2: no batch (held), alarm after 1.574 s
+  detection timeout-0.25 round 3: no batch (held), alarm after 0.506 s
+  detection timeout-0.25 round 4: no batch (held), alarm after 1.352 s
+  detection timeout-0.25 round 5: no batch (held), alarm after 0.465 s
+  detection timeout-0.5 round 1: no batch (held), alarm after 0.626 s
+  detection timeout-0.5 round 2: no batch (held), alarm after 0.606 s
+  detection timeout-0.5 round 3: no batch (held), alarm after 0.708 s
+  detection timeout-0.5 round 4: no batch (held), alarm after 2.139 s
+  detection timeout-0.5 round 5: no batch (held), alarm after 1.171 s
+  detection timeout-1.0 round 1: no batch (held), alarm after 1.455 s
+  detection timeout-1.0 round 2: no batch (held), alarm after 1.292 s
+  detection timeout-1.0 round 3: no batch (held), alarm after 1.919 s
+  detection timeout-1.0 round 4: no batch (held), alarm after 1.222 s
+  detection timeout-1.0 round 5: no batch (held), alarm after 1.494 s
+  detection timeout-2.0 round 1: no batch (held), alarm after 2.119 s
+  detection timeout-2.0 round 2: no batch (held), alarm after 2.019 s
+  detection timeout-2.0 round 3: no batch (held), alarm after 2.123 s
+  detection timeout-2.0 round 4: no batch (held), alarm after 3.752 s
+  detection timeout-2.0 round 5: no batch (held), alarm after 2.282 s

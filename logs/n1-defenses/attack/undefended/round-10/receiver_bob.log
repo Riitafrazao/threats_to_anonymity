@@ -1,0 +1,6 @@
+16:42:52.847 [bob] connected to the mix at 127.0.0.1:9000
+16:42:53.181 [bob] DELIVERED from='alice' latency_ms=197 body='hello from alice'
+16:42:53.181 [bob] batch of 5: 1 addressed to me, 1 delivered and 0 cover discarded so far
+16:42:54.116 [bob] DELIVERED from='dave' latency_ms=516 body='hello from dave'
+16:42:54.116 [bob] batch of 5: 1 addressed to me, 2 delivered and 0 cover discarded so far
+16:42:54.217 [bob] done: 2 delivered, 0 cover discarded

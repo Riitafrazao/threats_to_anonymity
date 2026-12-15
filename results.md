@@ -235,6 +235,34 @@ Chaff was inserted into the client PCAPs of Docker, Shadow and tornettools (curl
 
 Adaptive padding defeats DTW with the least bandwidth, because it fills exactly the gaps DTW relies on. Constant-rate padding defeats all three methods at any overhead, but delays real packets. Random padding needs about 200% overhead in the simulated networks. Pearson and cross-correlation were already near chance without padding and stay there. Full table: [results/capture_padding_evaluation.txt](results/capture_padding_evaluation.txt).
 
+## 4e. Defending the mix against the N-1 attack (Part 3)
+
+The defended mix ([mixnet/defense/](mixnet/defense/)) runs against the course's proxy and our Lab 8 attack server, neither of them modified. There are two false-traffic defenses: **mix dummies** (K dummies added to every batch) and **heartbeats** (sealed messages the mix sends itself through the proxy every 0.5 s on average; a batch is released only after a heartbeat sent after the pool filled has arrived). Message bodies are sealed end-to-end, so the mix's dummies and heartbeats look like honest messages to the attacker. The design, the attacker model and how to run it are in [mixnet/defense/README.md](mixnet/defense/README.md). Each round has the victim alice → bob and 6 honest senders in a random order, with threshold 5.
+
+| Defense (10 rounds each) | Attack succeeded | Unknown messages left | P(guess recipient), sender hidden / readable | Detection | Extra messages per honest one | Median / p95 latency, no attacker |
+|---|---|---|---|---|---|---|
+| None (course mix) | **10 / 10** | 1 | 1.00 / 1.00 | — | 0 | 1.03 / 2.75 s |
+| Mix dummies, K = 1 | 0 / 10 | 2 | 0.55 / 0.95 | — | 0.2 | 1.03 / 2.59 s |
+| Mix dummies, K = 2 | 0 / 10 | 3 | 0.43 / 0.95 | — | 0.4 | 1.03 / 2.59 s |
+| Mix dummies, K = 4 | 0 / 10 | 5 | 0.20 / 0.85 | — | 0.8 | 1.03 / 2.59 s |
+| Heartbeats (timeout 0.5 s) | 0 / 10: no batch released | — | — | 1.07 s | 1.13 | 0.77 / 2.72 s |
+| Both (K = 2) | 0 / 10: no batch released | — | — | 0.92 s | 1.53 | 1.03 / 2.38 s |
+
+Heartbeat timeout, with no attacker and every message crossing a slow link (log-normal delay, median 100 ms):
+
+| Timeout | 0.25 s | 0.5 s | 1 s | 2 s |
+|---|---|---|---|---|
+| Heartbeats raising a **false alarm** | 26.3% (26 / 99) | 1.2% (1 / 82) | 0% (0 / 76) | 0% (0 / 80) |
+| **Detection time** under attack (mean of 5 rounds) | 0.87 s | 1.05 s | 1.48 s | 2.46 s |
+
+- **Against the attack server as written, both defenses stop the attack in every round.** With mix dummies the attack server logs `ATTACK FAILED`, because 1 + K unknown messages are left. With heartbeats it never sees a batch, because the mix holds the pool.
+- **Mix dummies are only as good as what the attacker can read in the output.** An attacker who cannot see who sent each output message guesses the victim's recipient with probability ≈ 1/(1 + K). The course mix still prints the `from` field in the output, though. An attacker who reads it finds alice's message unless a dummy happens to claim the same sender, which happened in 5 of 30 rounds. So under the course's format this defense is easy to break; it relies on the output hiding senders, as a real mixnet's does.
+- **Heartbeats detect the attack about T + 0.5 s after it starts** (the timeout plus the wait for the next heartbeat), and they never released the victim's batch. Their cost is about one extra message per honest message, at this traffic level. They add no latency: the heartbeats help fill the pool, and that saves about as much time as waiting for a fresh heartbeat costs. The price of a short timeout is false alarms. These only delay the batch until the slow heartbeat arrives (25 of the 26 at 0.25 s arrived later), so 0.5–1 s is the useful range for this link: 3% of its delays exceed 0.5 s and none exceed 1 s.
+- **Mix dummies add no latency.** The batch fires when the pool is full, exactly as before.
+- **Heartbeats turn the attack into denial of service.** While the attacker drops traffic, nothing is delivered. That cost is inherent: the mix can detect the isolation but cannot get around the attacker.
+
+Full tables: [results/n1_defenses.txt](results/n1_defenses.txt). The figure is [results/plots/n1_defenses.pdf](results/plots/n1_defenses.pdf), and the logs of every component and round are in [logs/n1-defenses/](logs/n1-defenses/).
+
 ## 5. Why the methods behave this way
 
 What links a client to its exit is the **pattern of pauses between fetches**. Both ends see the same pauses, but **at different positions** in the sequence. Session 01, gaps longer than 150 ms:
@@ -289,6 +317,7 @@ The first rows come from [scripts/validate_results.py](scripts/validate_results.
 | Unit tests (after merging Beatriz's Lab 8 and padding work) | 98 pass, 1 ignored (a PCAP generator run on demand) ✅ |
 | Padding of the captures: deterministic, and timestamps in order | Re-running gives identical output; the code rejects out-of-order padded traces and checks every real packet is kept ✅ |
 | Lab 8: N-1 attack with the course's mix and proxy | 10 / 10 rounds identify the victim's recipient; logs of every component in [logs/n1-attack/](logs/n1-attack/) ✅ |
+| Part 3: the same attack server and proxy, unmodified, against the defended mix | 0 / 50 rounds succeed against the defenses (and 0 / 20 in the timeout sweep), against 10 / 10 with the course mix in the same runner; the receivers open every honest message (360 / 360 in the overhead runs) and discard the cover; logs of every component in [logs/n1-defenses/](logs/n1-defenses/) ✅ |
 | Lab 6 network | All 6 relays in the consensus with the expected flags; the client's traffic goes guard1 → middle1 → exit1 ✅ |
 
 ## 7. Limitations and differences from the PDF
@@ -337,8 +366,8 @@ These belong in the report's evaluation section.
 | Part 2 deliverable: **README describing each padding strategy** | ✅ [PADDING.md](PADDING.md) |
 | Lab 8: client + **attack server**, N-1 attack run with the course's mix and proxy | ✅ Done: client [src/bin/client.rs](src/bin/client.rs) (Beatriz), attack server [mixnet/attack_server.py](mixnet/attack_server.py), course code in [mixnet/course/](mixnet/course/); the attack succeeds in **10 of 10** rounds ([logs/n1-attack/](logs/n1-attack/)) |
 | Lab 8 deliverable: **README for the client and the attack server** | ✅ [mixnet/README.md](mixnet/README.md) |
-| Part 3: N-1 defences (mix dummies + heartbeats) | ⚠️ Beatriz implemented both ([src/defense.rs](src/defense.rs), [src/heartbeat.rs](src/heartbeat.rs), [lab8_fixture/mix_server.py](lab8_fixture/mix_server.py)) and measured overhead, detection time and false alarms in offline models ([results/lab8/](results/lab8/)). **Still missing:** running the defended mix against the course's proxy and our attack server, and measuring how often the attack still succeeds compared with the undefended 10/10. The PDF requires this, and her fixture mix speaks a different receiver protocol (polling with a cursor), so the course's proxy cannot be pointed at it unchanged. |
-| Part 3 deliverable: **README on how to run the defences** | ❌ Missing |
+| Part 3: N-1 defences (mix dummies + heartbeats) against the **same proxy and attack server** | ✅ Done: [mixnet/defense/](mixnet/defense/) (the course mix + mix dummies + heartbeats, sealed client and receiver). The attack succeeds in 0 of 50 rounds against the defenses (0 of 20 more in the timeout sweep) and in 10 of 10 without them; overhead, latency, detection time and false alarms are measured (section 4e). This builds on Beatriz's design (dummies per batch, batch held until a heartbeat arrives; [src/defense.rs](src/defense.rs), [lab8_fixture/](lab8_fixture/)), but sends the heartbeats through the proxy and makes the false traffic look like real traffic |
+| Part 3 deliverable: **README on how to run the defences** | ✅ [mixnet/defense/README.md](mixnet/defense/README.md) |
 | Report (ACM `acmart`, ≤ 8 pages) | ❌ Not started |
 
 ## Reproducing

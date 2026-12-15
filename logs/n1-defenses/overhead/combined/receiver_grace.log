@@ -1,0 +1,28 @@
+16:49:52.884 [grace] connected to the mix at 127.0.0.1:9000
+16:49:53.963 [grace] DELIVERED from='eve' latency_ms=25 body='msg 4 from eve'
+16:49:53.963 [grace] DELIVERED from='eve' latency_ms=889 body='msg 2 from eve'
+16:49:53.963 [grace] batch of 9: 2 addressed to me, 2 delivered and 0 cover discarded so far
+16:49:56.394 [grace] batch of 11: 0 addressed to me, 2 delivered and 0 cover discarded so far
+16:49:58.454 [grace] DELIVERED from='eve' latency_ms=308 body='msg 11 from eve'
+16:49:58.454 [grace] batch of 8: 1 addressed to me, 3 delivered and 0 cover discarded so far
+16:49:59.696 [grace] batch of 8: 0 addressed to me, 3 delivered and 0 cover discarded so far
+16:50:02.030 [grace] batch of 9: 0 addressed to me, 3 delivered and 0 cover discarded so far
+16:50:04.426 [grace] batch of 8: 0 addressed to me, 3 delivered and 0 cover discarded so far
+16:50:07.303 [grace] DELIVERED from='eve' latency_ms=1073 body='msg 23 from eve'
+16:50:07.303 [grace] batch of 12: 1 addressed to me, 4 delivered and 0 cover discarded so far
+16:50:08.757 [grace] batch of 10: 0 addressed to me, 4 delivered and 0 cover discarded so far
+16:50:11.606 [grace] DELIVERED from='frank' latency_ms=629 body='msg 33 from frank'
+16:50:11.606 [grace] DELIVERED from='frank' latency_ms=1891 body='msg 30 from frank'
+16:50:11.606 [grace] batch of 12: 2 addressed to me, 6 delivered and 0 cover discarded so far
+16:50:14.352 [grace] batch of 9: 0 addressed to me, 6 delivered and 0 cover discarded so far
+16:50:15.852 [grace] DELIVERED from='frank' latency_ms=1369 body='msg 39 from frank'
+16:50:15.852 [grace] DELIVERED from='frank' latency_ms=232 body='msg 41 from frank'
+16:50:15.852 [grace] batch of 10: 2 addressed to me, 8 delivered and 0 cover discarded so far
+16:50:17.261 [grace] DELIVERED from='frank' latency_ms=983 body='msg 44 from frank'
+16:50:17.261 [grace] batch of 9: 1 addressed to me, 9 delivered and 0 cover discarded so far
+16:50:19.555 [grace] DELIVERED from='frank' latency_ms=1975 body='msg 47 from frank'
+16:50:19.555 [grace] batch of 10: 1 addressed to me, 10 delivered and 0 cover discarded so far
+16:50:21.990 [grace] batch of 9: 0 addressed to me, 10 delivered and 0 cover discarded so far
+16:50:24.130 [grace] batch of 8: 0 addressed to me, 10 delivered and 0 cover discarded so far
+16:50:25.713 [grace] batch of 8: 0 addressed to me, 10 delivered and 0 cover discarded so far
+16:50:27.383 [grace] done: 10 delivered, 0 cover discarded

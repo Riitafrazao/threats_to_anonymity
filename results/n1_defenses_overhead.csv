@@ -1,0 +1,7 @@
+config,honest_sent,delivered,batches,mix_dummies,heartbeats_sent,extra_messages_per_honest,latency_mean_ms,latency_median_ms,latency_p95_ms,alarms,late_heartbeats,false_alarm_rate
+undefended,60,60,12,0,0,0.0,1172,1030,2751,0,0,
+dummies-1,60,60,12,12,0,0.2,1122,1031,2585,0,0,
+dummies-2,60,60,12,24,0,0.4,1122,1030,2585,0,0,
+dummies-4,60,60,12,48,0,0.8,1105,1030,2587,0,0,
+heartbeat,60,60,17,0,68,1.133,1056,768,2722,0,0,0.0
+combined,60,60,16,32,60,1.533,1148,1028,2378,0,0,0.0

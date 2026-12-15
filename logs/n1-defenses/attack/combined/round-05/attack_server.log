@@ -1,0 +1,25 @@
+16:46:06  [ATTACK]  INFO     Attack server on 127.0.0.1:8080 — victim='alice', threshold=5, mix=127.0.0.1:9000
+16:46:06  [ATTACK]  INFO     Dropping message from 'heidi' (1 suppressed so far)
+16:46:06  [ATTACK]  INFO     Dropping message from 'niaj' (2 suppressed so far)
+16:46:07  [ATTACK]  INFO     Dropping message from 'heidi' (3 suppressed so far)
+16:46:07  [ATTACK]  INFO     Dropping message from 'judy' (4 suppressed so far)
+16:46:07  [ATTACK]  INFO     Dropping message from 'eve' (5 suppressed so far)
+16:46:07  [ATTACK]  INFO     Dropping message from 'grace' (6 suppressed so far)
+16:46:08  [ATTACK]  INFO     Victim 'alice' seen (to='bob') — forwarding; flood on next check
+16:46:08  [ATTACK]  INFO     Flooding the mix with 4 dummies
+16:46:08  [ATTACK]  INFO     Sent 4 dummies
+16:46:08  [ATTACK]  INFO     Dropping message from 'dave' (7 suppressed so far)
+16:46:08  [ATTACK]  INFO     Dropping message from 'carol' (8 suppressed so far)
+16:46:08  [ATTACK]  INFO     Dropping message from 'niaj' (9 suppressed so far)
+16:46:08  [ATTACK]  INFO     Dropping message from 'frank' (10 suppressed so far)
+16:46:08  [ATTACK]  INFO     Dropping message from 'bob' (11 suppressed so far)
+16:46:08  [ATTACK]  INFO     Dropping message from 'mallory' (12 suppressed so far)
+16:46:10  [ATTACK]  INFO     Dropping message from 'olivia' (13 suppressed so far)
+16:46:11  [ATTACK]  INFO     Dropping message from 'niaj' (14 suppressed so far)
+16:46:11  [ATTACK]  INFO     Dropping message from 'olivia' (15 suppressed so far)
+16:46:12  [ATTACK]  INFO     Dropping message from 'judy' (16 suppressed so far)
+16:46:12  [ATTACK]  INFO     Dropping message from 'heidi' (17 suppressed so far)
+16:46:13  [ATTACK]  INFO     Dropping message from 'olivia' (18 suppressed so far)
+16:46:13  [ATTACK]  INFO     Dropping message from 'olivia' (19 suppressed so far)
+16:46:13  [ATTACK]  INFO     Dropping message from 'niaj' (20 suppressed so far)
+16:46:14  [ATTACK]  INFO     Dropping message from 'judy' (21 suppressed so far)

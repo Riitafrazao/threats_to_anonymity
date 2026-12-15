@@ -1,0 +1,34 @@
+Part 3: Lab 8 N-1 attack (course proxy + our unmodified attack server) against the defended mix
+threshold 5, victim alice -> bob, 6 honest senders; heartbeats every 0.5 s on average (exponential), timeout 0.5 s unless stated
+
+Attack outcome per round (the attack server's own verdict)
+config       rounds succeeded extra unknown  held mean unknown P(guess) hidden P(guess) from detect s
+undefended       10        10             0     0         1.00            1.00          1.00        -
+dummies-1        10         0            10     0         2.00            0.55          0.95        -
+dummies-2        10         0            10     0         3.00            0.43          0.95        -
+dummies-4        10         0            10     0         5.00            0.20          0.85        -
+heartbeat        10         0             0    10            -               -             -     1.07
+combined         10         0             0    10            -               -             -     0.92
+P(guess) hidden: chance that an attacker who cannot read the sender of output messages picks
+  the victim's recipient among the unknown messages left in the batch (1.00 = attack succeeds).
+P(guess) from: the same for an attacker who reads the plaintext 'from' field of the output.
+detect s: seconds from the start of the isolation (the mix starts behind the attacker) to the
+  first heartbeat ALARM.
+
+Overhead without attacker (Poisson honest traffic, 2 msg/s, straight to the mix)
+config        sent delivered batches dummies heartbeats extra/honest median ms mean ms p95 ms
+undefended      60        60      12       0          0          0.0      1030    1172   2751
+dummies-1       60        60      12      12          0          0.2      1031    1122   2585
+dummies-2       60        60      12      24          0          0.4      1030    1122   2585
+dummies-4       60        60      12      48          0          0.8      1030    1105   2587
+heartbeat       60        60      17       0         68        1.133       768    1056   2722
+combined        60        60      16      32         60        1.533      1028    1148   2378
+
+Heartbeat false alarms without attacker: every message crosses a slow link with log-normal
+delay (median 100 ms, sigma 1.0); an alarm is a false alarm because nothing is dropped
+timeout s heartbeats alarms false alarm rate late arrived median ms p95 ms detect s (attack)
+     0.25         99     26            0.263           25       831   2209              0.87
+      0.5         82      1            0.012            1       882   2413              1.05
+      1.0         76      0              0.0            0      1162   3218              1.48
+      2.0         80      0              0.0            0      1308   3142              2.46
+detection rounds: attack held in 20 of 20 rounds

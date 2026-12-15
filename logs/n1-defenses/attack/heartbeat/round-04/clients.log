@@ -1,0 +1,7 @@
+16:44:32.335 alice -> bob: hello from alice  reply={'type': 'ok'}
+16:44:32.540 carol -> dave: hello from carol  reply={'type': 'ok'}
+16:44:32.743 frank -> bob: hello from frank  reply={'type': 'ok'}
+16:44:32.847 dave -> eve: hello from dave  reply={'type': 'ok'}
+16:44:32.951 grace -> carol: hello from grace  reply={'type': 'ok'}
+16:44:33.155 bob -> grace: hello from bob  reply={'type': 'ok'}
+16:44:33.159 eve -> frank: hello from eve  reply={'type': 'ok'}

@@ -1,0 +1,20 @@
+16:54:02  [ATTACK]  INFO     Attack server on 127.0.0.1:8080 — victim='alice', threshold=5, mix=127.0.0.1:9000
+16:54:03  [ATTACK]  INFO     Dropping message from 'olivia' (1 suppressed so far)
+16:54:03  [ATTACK]  INFO     Dropping message from 'carol' (2 suppressed so far)
+16:54:03  [ATTACK]  INFO     Dropping message from 'frank' (3 suppressed so far)
+16:54:04  [ATTACK]  INFO     Dropping message from 'eve' (4 suppressed so far)
+16:54:04  [ATTACK]  INFO     Dropping message from 'dave' (5 suppressed so far)
+16:54:04  [ATTACK]  INFO     Victim 'alice' seen (to='bob') — forwarding; flood on next check
+16:54:04  [ATTACK]  INFO     Dropping message from 'olivia' (6 suppressed so far)
+16:54:04  [ATTACK]  INFO     Dropping message from 'grace' (7 suppressed so far)
+16:54:04  [ATTACK]  INFO     Flooding the mix with 4 dummies
+16:54:04  [ATTACK]  INFO     Sent 4 dummies
+16:54:04  [ATTACK]  INFO     Dropping message from 'bob' (8 suppressed so far)
+16:54:06  [ATTACK]  INFO     Dropping message from 'niaj' (9 suppressed so far)
+16:54:06  [ATTACK]  INFO     Dropping message from 'judy' (10 suppressed so far)
+16:54:06  [ATTACK]  INFO     Dropping message from 'niaj' (11 suppressed so far)
+16:54:06  [ATTACK]  INFO     Dropping message from 'judy' (12 suppressed so far)
+16:54:08  [ATTACK]  INFO     Dropping message from 'olivia' (13 suppressed so far)
+16:54:08  [ATTACK]  INFO     Dropping message from 'ivan' (14 suppressed so far)
+16:54:09  [ATTACK]  INFO     Dropping message from 'heidi' (15 suppressed so far)
+16:54:10  [ATTACK]  INFO     Dropping message from 'judy' (16 suppressed so far)

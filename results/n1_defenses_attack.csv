@@ -1,0 +1,61 @@
+config,round,outcome,unknown,p_guess_recipient,p_guess_with_from,detection_s,detection_after_victim_s,mix_dummies,heartbeats_sent,suppressed
+undefended,1,succeeded,1,1.0,1.0,,,0,0,5
+undefended,2,succeeded,1,1.0,1.0,,,0,0,4
+undefended,3,succeeded,1,1.0,1.0,,,0,0,5
+undefended,4,succeeded,1,1.0,1.0,,,0,0,0
+undefended,5,succeeded,1,1.0,1.0,,,0,0,3
+undefended,6,succeeded,1,1.0,1.0,,,0,0,4
+undefended,7,succeeded,1,1.0,1.0,,,0,0,6
+undefended,8,succeeded,1,1.0,1.0,,,0,0,6
+undefended,9,succeeded,1,1.0,1.0,,,0,0,3
+undefended,10,succeeded,1,1.0,1.0,,,0,0,1
+dummies-1,1,failed (extra unknown messages),2,0.5,1.0,,,1,0,3
+dummies-1,2,failed (extra unknown messages),2,0.5,1.0,,,2,0,
+dummies-1,3,failed (extra unknown messages),2,0.5,0.5,,,2,0,
+dummies-1,4,failed (extra unknown messages),2,0.5,1.0,,,2,0,1
+dummies-1,5,failed (extra unknown messages),2,0.5,1.0,,,1,0,3
+dummies-1,6,failed (extra unknown messages),2,0.5,1.0,,,1,0,6
+dummies-1,7,failed (extra unknown messages),2,0.5,1.0,,,1,0,4
+dummies-1,8,failed (extra unknown messages),2,1.0,1.0,,,1,0,3
+dummies-1,9,failed (extra unknown messages),2,0.5,1.0,,,1,0,4
+dummies-1,10,failed (extra unknown messages),2,0.5,1.0,,,1,0,6
+dummies-2,1,failed (extra unknown messages),3,0.333,1.0,,,2,0,3
+dummies-2,2,failed (extra unknown messages),3,0.333,0.5,,,4,0,1
+dummies-2,3,failed (extra unknown messages),3,0.333,1.0,,,4,0,
+dummies-2,4,failed (extra unknown messages),3,0.333,1.0,,,4,0,1
+dummies-2,5,failed (extra unknown messages),3,0.667,1.0,,,2,0,3
+dummies-2,6,failed (extra unknown messages),3,0.333,1.0,,,2,0,6
+dummies-2,7,failed (extra unknown messages),3,0.333,1.0,,,2,0,4
+dummies-2,8,failed (extra unknown messages),3,0.667,1.0,,,2,0,3
+dummies-2,9,failed (extra unknown messages),3,0.333,1.0,,,2,0,4
+dummies-2,10,failed (extra unknown messages),3,0.667,1.0,,,2,0,6
+dummies-4,1,failed (extra unknown messages),5,0.2,1.0,,,4,0,3
+dummies-4,2,failed (extra unknown messages),5,0.2,0.5,,,8,0,1
+dummies-4,3,failed (extra unknown messages),5,0.2,1.0,,,8,0,
+dummies-4,4,failed (extra unknown messages),5,0.2,1.0,,,8,0,1
+dummies-4,5,failed (extra unknown messages),5,0.2,0.5,,,4,0,3
+dummies-4,6,failed (extra unknown messages),5,0.2,0.5,,,4,0,6
+dummies-4,7,failed (extra unknown messages),5,0.2,1.0,,,4,0,4
+dummies-4,8,failed (extra unknown messages),5,0.2,1.0,,,4,0,3
+dummies-4,9,failed (extra unknown messages),5,0.2,1.0,,,4,0,4
+dummies-4,10,failed (extra unknown messages),5,0.2,1.0,,,4,0,6
+heartbeat,1,no batch (held),,,,0.766,-0.349,0,16,22
+heartbeat,2,no batch (held),,,,1.765,-0.247,0,19,25
+heartbeat,3,no batch (held),,,,1.633,0.62,0,12,18
+heartbeat,4,no batch (held),,,,0.747,-0.266,0,14,20
+heartbeat,5,no batch (held),,,,1.312,0.345,0,15,21
+heartbeat,6,no batch (held),,,,0.726,-1.152,0,12,18
+heartbeat,7,no batch (held),,,,1.19,-0.334,0,18,24
+heartbeat,8,no batch (held),,,,1.292,0.072,0,11,17
+heartbeat,9,no batch (held),,,,0.686,-0.632,0,16,22
+heartbeat,10,no batch (held),,,,0.626,-0.698,0,21,27
+combined,1,no batch (held),,,,1.492,0.372,0,20,26
+combined,2,no batch (held),,,,0.766,-0.45,0,15,21
+combined,3,no batch (held),,,,1.009,-0.004,0,17,23
+combined,4,no batch (held),,,,0.666,-0.955,0,10,16
+combined,5,no batch (held),,,,0.605,-0.913,0,15,21
+combined,6,no batch (held),,,,0.969,-0.042,0,19,25
+combined,7,no batch (held),,,,1.291,-0.541,0,11,17
+combined,8,no batch (held),,,,0.565,-0.96,0,17,23
+combined,9,no batch (held),,,,1.332,0.008,0,17,23
+combined,10,no batch (held),,,,0.525,-0.592,0,22,28
